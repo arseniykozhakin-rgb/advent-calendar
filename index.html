@@ -521,6 +521,52 @@
     filter: blur(1px);
   }
 
+  /* Тряска стены при попадании */
+  .fort.shake .wall { animation: wallShake .4s ease-out; }
+  @keyframes wallShake {
+    0%, 100% { transform: translateX(0); }
+    25%      { transform: translateX(-4px) rotate(-1deg); }
+    55%      { transform: translateX(4px) rotate(1deg); }
+    80%      { transform: translateX(-2px); }
+  }
+
+  /* Развалившаяся крепость */
+  .fort.destroyed .wall,
+  .fort.destroyed .peeker { display: none; }
+
+  .fort.destroyed .flag {
+    animation: flagFall .8s ease-in forwards;
+    transform-origin: bottom center;
+  }
+  @keyframes flagFall {
+    to { transform: rotate(82deg) translateY(28px); opacity: .75; }
+  }
+
+  /* Руины: груда снежных глыб */
+  .ruins {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    left: 4%;
+    width: 92%;
+    height: 26px;
+  }
+  .fort.destroyed .ruins { display: block; }
+
+  .ruins span {
+    position: absolute;
+    bottom: 0;
+    background: linear-gradient(180deg, #ffffff, #dfe9f5);
+    border-radius: 4px;
+    box-shadow: inset 0 2px 4px rgba(160,190,220,.5);
+  }
+  .ruins .r1 { left: 0;    bottom: 0;  width: 34px; height: 18px; transform: rotate(-9deg); }
+  .ruins .r2 { left: 30px; bottom: -2px; width: 40px; height: 14px; transform: rotate(5deg); }
+  .ruins .r3 { left: 66px; bottom: 0;  width: 30px; height: 20px; transform: rotate(-4deg); }
+  .ruins .r4 { left: 92px; bottom: -3px; width: 38px; height: 13px; transform: rotate(10deg); }
+  .ruins .r5 { left: 20px; bottom: 14px; width: 24px; height: 10px; transform: rotate(-18deg); }
+  .ruins .r6 { left: 58px; bottom: 15px; width: 26px; height: 9px;  transform: rotate(14deg); }
+
   /* Флажок команды над крепостью */
   .flag {
     position: absolute;
@@ -715,16 +761,6 @@
     50%      { transform: rotate(-88deg) translateY(-2px); }
   }
 
-  /* Вздрогнуть от попадания (лёжа) */
-  .kid.lie.jolt { animation: lieJolt .5s ease-out; }
-  @keyframes lieJolt {
-    0%   { transform: rotate(-90deg); }
-    30%  { transform: rotate(-97deg) translateY(-4px); }
-    60%  { transform: rotate(-84deg) translateY(1px); }
-    100% { transform: rotate(-90deg); }
-  }
-
-  /* Снежная глыба на груди упавшего */
   .lump {
     display: none;
     position: absolute;
@@ -737,7 +773,6 @@
   }
   .lie .lump, .down .lump { display: block; }
 
-  /* Мини-сугроб под лежащим */
   .lie::after, .down::after {
     content: '';
     position: absolute;
@@ -748,7 +783,7 @@
     filter: blur(1px);
   }
 
-  /* ===== СИДЯЩИЕ ===== */
+  /* ===== СИДЯЩИЕ «МЕДИКИ» ===== */
   .kid.sit {
     height: 44px;
     bottom: 12px;
@@ -760,7 +795,6 @@
     100% { transform: translateY(-3px); }
   }
 
-  /* Ноги вытянуты вперёд */
   .sit .kid-legs {
     position: absolute;
     right: -14px;
@@ -774,26 +808,12 @@
     animation: none;
   }
 
-  /* Падение сидящего: навзничь именно его */
-  .kid.sit.fall { animation: sitFall .55s ease-in forwards; }
-  @keyframes sitFall {
-    0%   { transform: rotate(0) translateY(0); }
-    60%  { transform: rotate(-50deg) translateY(6px); }
-    100% { transform: rotate(-86deg) translateY(10px); }
-  }
-
-  /* Упал — лежит навзничь */
-  .kid.sit.down {
-    animation: none;
-    transform: rotate(-86deg) translateY(10px);
-    transform-origin: 50% 92%;
-  }
-
-  /* Подъём обратно */
-  .kid.sit.getup, .kid.getup { animation: kidGetup .7s ease-out forwards; }
-  @keyframes kidGetup {
-    0%   { transform: rotate(-86deg) translateY(10px); }
-    100% { transform: rotate(0) translateY(0); }
+  /* Лечение: наклоняется к лежащему, «возится» над ним */
+  .kid.sit.heal { animation: leanHeal 2.4s ease-in-out; }
+  @keyframes leanHeal {
+    0%, 100% { transform: rotate(0) translateY(0); }
+    28%, 72% { transform: rotate(-42deg) translateY(-2px); }
+    45%, 58% { transform: rotate(-50deg) translateY(0); }
   }
 
   /* ===== ВЫБЕГАЮЩИЙ БОЕЦ ===== */
@@ -810,6 +830,12 @@
     animation: none;
     transform: rotate(-86deg) translateY(9px);
     transform-origin: 50% 92%;
+  }
+
+  .kid.getup { animation: kidGetup .7s ease-out forwards; }
+  @keyframes kidGetup {
+    0%   { transform: rotate(-86deg) translateY(9px); }
+    100% { transform: rotate(0) translateY(0); }
   }
 
   /* ===== СНЕЖОК И ЧАСТИЦЫ ===== */
@@ -925,26 +951,28 @@
         </div>
       </div>
 
-      <!-- КРАСНАЯ КРЕПОСТЬ — слева -->
+      <!-- КРАСНАЯ КРЕПОСТЬ -->
       <div class="fort fort-left" id="fortLeft">
         <div class="peeker p1" style="--hat:#ef5350;"><div class="p-head"></div></div>
         <div class="peeker p2" style="--hat:#ef9a9a;"><div class="p-head"></div></div>
         <div class="flag" style="--flagc:#c62828;"></div>
+        <div class="ruins"><span class="r1"></span><span class="r2"></span><span class="r3"></span><span class="r4"></span><span class="r5"></span><span class="r6"></span></div>
         <div class="wall"></div>
       </div>
 
-      <!-- СИНЯЯ КРЕПОСТЬ — справа -->
+      <!-- СИНЯЯ КРЕПОСТЬ -->
       <div class="fort fort-right" id="fortRight">
         <div class="peeker p3" style="--hat:#1565c0;"><div class="p-head"></div></div>
         <div class="peeker p4" style="--hat:#64b5f6;"><div class="p-head"></div></div>
         <div class="flag" style="--flagc:#1565c0;"></div>
+        <div class="ruins"><span class="r1"></span><span class="r2"></span><span class="r3"></span><span class="r4"></span><span class="r5"></span><span class="r6"></span></div>
         <div class="wall"></div>
       </div>
     </div>
 
-    <!-- ПОЛЕ БОЯ: между крепостями -->
+    <!-- ПОЛЕ БОЯ: между крепостями — раненые и их «медики» -->
     <div class="battle" id="battle">
-      <!-- Лежащие -->
+      <!-- Лежащие (раненые) -->
       <div class="kid lie" id="lie1" style="left: 37%; bottom: 24px; --hat:#ef5350;">
         <div class="kid-head"><span class="kid-eyes">× ×</span></div>
         <div class="kid-body" style="background: linear-gradient(180deg, #ef5350, #b71c1c);">
@@ -962,14 +990,13 @@
         <div class="lump"></div>
       </div>
 
-      <!-- Сидящие -->
+      <!-- Сидящие «медики»: лечат лежащих рядом -->
       <div class="kid sit" id="sit1" style="left: 40.5%; bottom: 12px; --hat:#ab47bc;">
         <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
         <div class="kid-body" style="background: linear-gradient(180deg, #ce93d8, #6a1b9a);">
           <div class="kid-arms"><span></span><span></span></div>
         </div>
         <div class="kid-legs"><span></span><span></span></div>
-        <div class="lump"></div>
       </div>
       <div class="kid sit" id="sit2" style="left: 51%; bottom: 10px; --hat:#66bb6a;">
         <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
@@ -977,7 +1004,6 @@
           <div class="kid-arms"><span></span><span></span></div>
         </div>
         <div class="kid-legs"><span></span><span></span></div>
-        <div class="lump"></div>
       </div>
     </div>
   </div>
@@ -1020,8 +1046,6 @@
   const msg = document.getElementById('msg');
   const scene = document.querySelector('.scene');
   const battle = document.getElementById('battle');
-  const fortLeft = document.getElementById('fortLeft');
-  const fortRight = document.getElementById('fortRight');
 
   // ===== ЗВЁЗДНОЕ НЕБО И ЛУНА =====
   const sky = document.createElement('div');
@@ -1216,17 +1240,10 @@
     });
   }
 
-  // ===== СНЕЖКОВЫЙ БОЙ: ДВЕ КРЕПОСТИ =====
-  // Мишени: 2 сидящих, 2 лежащих и выбегающие бойцы
-  const FIELD = [
-    { el: document.getElementById('lie1'), type: 'lie', xFrac: 0.385, aimY: 36 },
-    { el: document.getElementById('lie2'), type: 'lie', xFrac: 0.485, aimY: 34 },
-    { el: document.getElementById('sit1'), type: 'sit', xFrac: 0.420, aimY: 46 },
-    { el: document.getElementById('sit2'), type: 'sit', xFrac: 0.525, aimY: 44 }
-  ];
-
-  // Геометрия крепостей в пикселях сцены
-  const geoms = { sw: 0, fLExit: 0, fREntr: 0 };
+  // ===== СНЕЖКОВЫЙ БОЙ: КРЕПОСТИ С HP =====
+  const geoms = { sw: 0, fLExit: 0, fREntr: 0, fLcx: 0, fRcx: 0 };
+  const fortLeft = document.getElementById('fortLeft');
+  const fortRight = document.getElementById('fortRight');
 
   function refreshGeoms() {
     const sw = scene.clientWidth;
@@ -1234,45 +1251,77 @@
     const rl = fortLeft.getBoundingClientRect();
     const rr = fortRight.getBoundingClientRect();
     geoms.sw = sw;
-    geoms.fLExit = rl.right - sRect.left - 14;  // правый край левой крепости
-    geoms.fREntr  = rr.left - sRect.left + 14;  // левый край правой крепости
+    geoms.fLExit = rl.right - sRect.left - 14;
+    geoms.fREntr = rr.left - sRect.left + 14;
+    geoms.fLcx = rl.left - sRect.left + rl.width / 2;
+    geoms.fRcx = rr.left - sRect.left + rr.width / 2;
   }
   refreshGeoms();
   window.addEventListener('resize', refreshGeoms);
+
+  // Крепости: 5 попаданий — развалилась
+  const FORT_HP = 5;
+  const forts = {
+    left:  { el: fortLeft,  side: 'left',  name: 'Красная',  hp: FORT_HP, alive: true },
+    right: { el: fortRight, side: 'right', name: 'Синяя', hp: FORT_HP, alive: true }
+  };
+  function enemyFort(side) { return forts[side === 'left' ? 'right' : 'left']; }
+  function fortCx(side) { return side === 'left' ? geoms.fLcx : geoms.fRcx; }
+
+  let gameOver = false;
 
   const projectiles = [];
   const particles = [];
   let lastTime = performance.now();
 
   function launchSnowball(startX, startY, target) {
-    const endX = target.xFrac * geoms.sw;
-
     const el = document.createElement('div');
     el.className = 'snowball';
     battle.appendChild(el);
 
-    projectiles.push({
+    const p = {
       el,
-      startX, endX,
-      startY, endY: target.aimY,
+      startX,
+      startY,
+      endX: target.type === 'runner' ? target.runner.x : target.x,
+      endY: target.type === 'runner' ? 46 : target.y,
       t: 0,
-      dur: 0.9 + Math.random() * 0.3,
+      dur: 0.85 + Math.random() * 0.25,
       trailTimer: 0,
       target
-    });
+    };
+    projectiles.push(p);
   }
 
   function updateProjectiles(dt) {
     for (let i = projectiles.length - 1; i >= 0; i--) {
       const p = projectiles[i];
+
+      // Самонаведение на бегуна: пока он на поле, снежок летит в его текущую позицию
+      if (p.target.type === 'runner') {
+        const r = p.target.runner;
+        if (r.state === 'runOut' || r.state === 'wait' || r.state === 'runBack') {
+          p.endX = r.x;
+        }
+      }
+
       p.t += dt / p.dur;
 
       if (p.t >= 1) {
         p.el.remove();
         projectiles.splice(i, 1);
-        // Попал именно в ЭТУ цель!
         spawnBurst(p.endX, p.endY);
-        resolveHit(p.target);
+
+        if (p.target.type === 'runner') {
+          const r = p.target.runner;
+          // Если бегунок успел убежать или уже лежит — это просто промах в снег
+          if (r.state === 'runOut' || r.state === 'wait' || r.state === 'runBack') {
+            runnerDown(r);
+            msg.textContent = '🎯 Попали в бегущего!';
+          }
+        } else {
+          hitFort(p.target.fort, p.endX, p.endY);
+        }
         continue;
       }
 
@@ -1291,61 +1340,34 @@
     }
   }
 
-  // Кидок из крепости: цель на противоположной стороне
-  function throwFromFort(side) {
-    const pool = availableTargets();
-    const opp = pool.filter(t => side === 'left' ? t.xFrac > 0.36 : t.xFrac < 0.56);
-    if (!opp.length) return;
-    const tgt = opp[Math.floor(Math.random() * opp.length)];
-    const startX = side === 'left' ? geoms.fLExit : geoms.fREntr;
-    launchSnowball(startX, 70, tgt);
+  // Попадание в крепость
+  function hitFort(fort, x, y) {
+    if (!fort.alive || gameOver) return;
+
+    fort.hp--;
+    fort.el.classList.remove('shake');
+    void fort.el.offsetWidth;
+    fort.el.classList.add('shake');
+    setTimeout(() => fort.el.classList.remove('shake'), 450);
+
+    msg.textContent = `💥 Попадание в ${fort.name.toLowerCase()} крепость! ${fort.hp}/5`;
+
+    if (fort.hp <= 0) destroyFort(fort);
   }
 
-  // Все живые мишени
-  function availableTargets() {
-    const list = [];
-    for (const f of FIELD) {
-      if (f.type === 'sit' && (f.el.classList.contains('down') || f.el.classList.contains('fall'))) continue;
-      list.push(f);
-    }
-    for (const r of runners) {
-      if (r.state === 'runOut' || r.state === 'wait' || r.state === 'runBack') {
-        list.push({ type: 'runner', runner: r, xFrac: r.x / geoms.sw, aimY: 46 });
-      }
-    }
-    return list;
-  }
+  function destroyFort(fort) {
+    fort.alive = false;
+    fort.el.classList.add('destroyed');
+    gameOver = true;
 
-  // ВАЖНО: падает именно тот, в кого попали
-  function resolveHit(t) {
-    if (!t) return;
-
-    if (t.type === 'sit') {
-      const el = t.el;
-      if (el.classList.contains('down') || el.classList.contains('fall')) return;
-      el.classList.remove('getup');
-      el.classList.add('fall');
-      setTimeout(() => {
-        el.classList.remove('fall');
-        el.classList.add('down');
-      }, 560);
-      setTimeout(() => {
-        el.classList.remove('down');
-        el.classList.add('getup');
-        setTimeout(() => el.classList.remove('getup'), 750);
-      }, 4200);
+    // Большой взрыв вдоль всей стены
+    const cx = fortCx(fort.side);
+    for (let k = 0; k < 5; k++) {
+      setTimeout(() => spawnBurst(cx - 60 + k * 30, 25 + Math.random() * 30), k * 120);
     }
 
-    else if (t.type === 'lie') {
-      t.el.classList.remove('jolt');
-      void t.el.offsetWidth;
-      t.el.classList.add('jolt');
-      setTimeout(() => t.el.classList.remove('jolt'), 520);
-    }
-
-    else if (t.type === 'runner') {
-      runnerDown(t.runner);
-    }
+    const winner = enemyFort(fort.side).name;
+    msg.textContent = `🏆 ${fort.name} крепость развалилась! Победила команда «${winner}»!`;
   }
 
   // ===== ВЫБЕГАЮЩИЕ БОЙЦЫ =====
@@ -1370,8 +1392,7 @@
       x: 0,
       homeX: 0,
       runX: 0,
-      state: 'hidden',
-      timers: []
+      state: 'hidden'
     };
   }
 
@@ -1381,6 +1402,7 @@
   ];
 
   function runnerRespawn(r) {
+    if (gameOver || !forts[r.side].alive) return;
     refreshGeoms();
     r.homeX = r.side === 'left' ? geoms.fLExit : geoms.fREntr;
     r.runX  = r.side === 'left' ? geoms.sw * 0.43 : geoms.sw * 0.46;
@@ -1396,6 +1418,7 @@
     r.el.classList.add('down');
 
     setTimeout(() => {
+      if (r.state !== 'down') return;
       r.el.classList.remove('down');
       r.el.classList.add('getup');
       setTimeout(() => {
@@ -1403,24 +1426,39 @@
         r.el.classList.add('runner');
         r.state = 'runBack';
       }, 750);
-    }, 2800);
+    }, 2400);
   }
 
-  // Бегун бросил снежок — в сторону противника
+  // Бегунок бросает: во вражеского бегунка ИЛИ в вражескую крепость
   function runnerThrow(r) {
-    const pool = availableTargets().filter(t => {
-      if (t.type === 'runner' && t.runner === r) return false;
-      if (t.type === 'runner' && t.runner.side === r.side) return false;
-      return r.side === 'left' ? t.xFrac > 0.5 : t.xFrac < 0.44;
-    });
-    if (!pool.length) return;
-    const tgt = pool[Math.floor(Math.random() * pool.length)];
-    launchSnowball(r.x, 50, tgt);
+    if (gameOver) return;
+
+    const enemyRunner = runners.find(o =>
+      o !== r && o.side !== r.side &&
+      (o.state === 'runOut' || o.state === 'wait' || o.state === 'runBack')
+    );
+    const enemyF = enemyFort(r.side);
+
+    let target;
+    if (enemyRunner && Math.random() < 0.6) {
+      target = { type: 'runner', runner: enemyRunner };
+    } else if (enemyF.alive) {
+      target = {
+        type: 'fort',
+        fort: enemyF,
+        x: fortCx(enemyF.side) + (Math.random() * 80 - 40),
+        y: 30 + Math.random() * 22
+      };
+    } else {
+      return;
+    }
+
+    launchSnowball(r.x, 50, target);
   }
 
-  // Планировщик выбегания
+  // Выбегание: ЧАЩЕ — каждые 1.2–2.6 секунды
   function scheduleRunner(r) {
-    const delay = 2000 + Math.random() * 3500;
+    const delay = 1200 + Math.random() * 1400;
     setTimeout(() => {
       if (r.state === 'hidden') runnerRespawn(r);
       scheduleRunner(r);
@@ -1429,26 +1467,57 @@
   scheduleRunner(runners[0]);
   scheduleRunner(runners[1]);
 
-  // Обстрел из крепостей
-  function fortFireLoop() {
-    throwFromFort(Math.random() < 0.5 ? 'left' : 'right');
-    setTimeout(fortFireLoop, 1100 + Math.random() * 900);
+  // Кидок из крепости: только в бегущего ИЛИ в вражескую крепость
+  function throwFromFort(side) {
+    if (gameOver || !forts[side].alive) return;
+
+    const enemyRunner = runners.find(o =>
+      o.side !== side &&
+      (o.state === 'runOut' || o.state === 'wait' || o.state === 'runBack')
+    );
+    const enemyF = enemyFort(side);
+
+    let target;
+    if (enemyRunner && Math.random() < 0.7) {
+      target = { type: 'runner', runner: enemyRunner };
+    } else if (enemyF.alive) {
+      target = {
+        type: 'fort',
+        fort: enemyF,
+        x: fortCx(enemyF.side) + (Math.random() * 80 - 40),
+        y: 30 + Math.random() * 22
+      };
+    } else {
+      return;
+    }
+
+    const startX = side === 'left' ? geoms.fLExit : geoms.fREntr;
+    launchSnowball(startX, 70, target);
   }
-  setTimeout(fortFireLoop, 900);
+
+  // Обстрел: чаще
+  function fortFireLoop() {
+    const alive = Object.values(forts).filter(f => f.alive);
+    if (alive.length && !gameOver) {
+      throwFromFort(alive[Math.floor(Math.random() * alive.length)].side);
+    }
+    setTimeout(fortFireLoop, 800 + Math.random() * 700);
+  }
+  setTimeout(fortFireLoop, 700);
 
   function updateRunners(dt) {
     for (const r of runners) {
       if (r.state === 'runOut') {
-        r.x += r.dir * 62 * dt;
-        if (Math.abs(r.x - r.runX) < 6) {
+        r.x += r.dir * 85 * dt;
+        if (Math.abs(r.x - r.runX) < 8) {
           r.state = 'wait';
           runnerThrow(r);
           setTimeout(() => {
             if (r.state === 'wait') r.state = 'runBack';
-          }, 1000 + Math.random() * 600);
+          }, 700 + Math.random() * 400);
         }
       } else if (r.state === 'runBack') {
-        r.x -= r.dir * 62 * dt;
+        r.x -= r.dir * 85 * dt;
         if (r.side === 'left' ? r.x <= r.homeX : r.x >= r.homeX) {
           r.state = 'hidden';
           r.el.style.display = 'none';
@@ -1457,6 +1526,22 @@
       r.el.style.left = r.x + 'px';
     }
   }
+
+  // ===== «МЕДИКИ»: сидящие лечат лежащих =====
+  const medics = [
+    { el: document.getElementById('sit1'), patient: document.getElementById('lie1') },
+    { el: document.getElementById('sit2'), patient: document.getElementById('lie2') }
+  ];
+
+  function healLoop() {
+    const m = medics[Math.floor(Math.random() * medics.length)];
+    if (!m.el.classList.contains('heal')) {
+      m.el.classList.add('heal');
+      setTimeout(() => m.el.classList.remove('heal'), 2450);
+    }
+    setTimeout(healLoop, 2600 + Math.random() * 1800);
+  }
+  setTimeout(healLoop, 1500);
 
   // ===== ЧАСТИЦЫ =====
   function spawnBurst(x, y) {
