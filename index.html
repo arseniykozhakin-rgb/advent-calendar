@@ -56,6 +56,65 @@
 
   .subtitle { opacity: .8; margin-bottom: 25px; }
 
+  /* ===== СЧЁТЧИК ДО НОВОГО ГОДА ===== */
+  .countdown {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+
+  .cd-cell {
+    min-width: 92px;
+    padding: 12px 10px 8px;
+    background: rgba(0,0,0,.5);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,.5);
+  }
+
+  .cd-num {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--accent);
+    text-shadow: 0 0 12px var(--accent);
+    font-variant-numeric: tabular-nums; /* цифры не «прыгают» */
+    line-height: 1;
+  }
+
+  .cd-label {
+    margin-top: 5px;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: .75;
+  }
+
+  /* Подсветка «сегодняшнего» шарика */
+  .ball.today .front {
+    border: 3px solid #fff;
+    animation: todayPulse 1.4s infinite;
+  }
+
+  .ball.today::after {
+    content: 'сегодня ✨';
+    position: absolute;
+    top: -20px; left: 50%;
+    transform: translateX(-50%);
+    font-size: .65rem;
+    color: #fff;
+    text-shadow: 0 0 6px #ffd700;
+    white-space: nowrap;
+    z-index: 5;
+  }
+
+  @keyframes todayPulse {
+    0%, 100% { box-shadow: 0 0 6px 2px rgba(255,215,0,.7); }
+    50%      { box-shadow: 0 0 18px 6px rgba(255,215,0,1); }
+  }
+
   /* ===== КНОПКИ ===== */
   .controls {
     display: flex; justify-content: center; gap: 12px;
@@ -119,7 +178,6 @@
     box-shadow: 0 20px 40px rgba(0,0,0,.6);
   }
 
-  /* Слой проволок гирлянд (SVG растягивается на всю ёлку) */
   .tree .wires {
     position: absolute;
     inset: 0;
@@ -129,7 +187,6 @@
     pointer-events: none;
   }
 
-  /* Лампочки гирлянды */
   .bulb {
     position: absolute;
     width: 13px; height: 13px;
@@ -249,6 +306,14 @@
   <h1 id="pageTitle">🎄 Адвент-Ёлка 🎄</h1>
   <p class="subtitle" id="pageSubtitle">Открывай шарики — внутри волшебство!</p>
 
+  <!-- ===== СЧЁТЧИК ДО НОВОГО ГОДА ===== -->
+  <div class="countdown">
+    <div class="cd-cell"><div class="cd-num" id="cdDays">0</div><div class="cd-label">дней</div></div>
+    <div class="cd-cell"><div class="cd-num" id="cdHours">0</div><div class="cd-label">часов</div></div>
+    <div class="cd-cell"><div class="cd-num" id="cdMins">0</div><div class="cd-label">минут</div></div>
+    <div class="cd-cell"><div class="cd-num" id="cdSecs">0</div><div class="cd-label">секунд</div></div>
+  </div>
+
   <div class="controls">
     <button class="btn active" data-theme="theme-zelda">🗡️ Zelda: OoT 2026</button>
     <button class="btn" data-theme="theme-hp">⚡ Harry Potter</button>
@@ -289,9 +354,8 @@
     }
   };
 
-  const TREE_W = 480;   // дизайн-ширина ёлки
-  const TREE_H = 620;   // дизайн-высота ёлки
-  const BALL = 52;
+  const TREE_W = 480;
+  const TREE_H = 620;
   const ROWS = [2, 3, 5, 6, 7, 8]; // 2+3+5+6+7+8 = 31 шарик
 
   let currentTheme = 'theme-zelda';
@@ -300,7 +364,59 @@
   const tree = document.getElementById('tree');
   const msg = document.getElementById('msg');
 
-  // Перемешивание номеров 1..31
+  // ===== СЧЁТЧИК ДО НОВОГО ГОДА =====
+  function nextNewYear() {
+    const now = new Date();
+    // Если сейчас январь и Новый год уже прошёл — цель следующий год
+    let year = now.getFullYear();
+    const target = new Date(year + 1, 0, 1, 0, 0, 0);
+    if (now.getMonth() === 0 && now.getDate() === 1) {
+      // Сам Новый год!
+      return null; // особый случай
+    }
+    return target;
+  }
+
+  function tickCountdown() {
+    const now = new Date();
+
+    // Если уже 1 января — праздник!
+    if (now.getMonth() === 0 && now.getDate() === 1) {
+      document.getElementById('cdDays').textContent = '🎉';
+      document.getElementById('cdHours').textContent = 'С';
+      document.getElementById('cdMins').textContent = 'НГ';
+      document.getElementById('cdSecs').textContent = '!';
+      return;
+    }
+
+    const target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+    let diff = target - now;
+    if (diff < 0) diff = 0;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor(diff / (1000 * 60 * 60)) % 24;
+    const mins = Math.floor(diff / (1000 * 60)) % 60;
+    const secs = Math.floor(diff / 1000) % 60;
+
+    document.getElementById('cdDays').textContent = days;
+    document.getElementById('cdHours').textContent = hours;
+    document.getElementById('cdMins').textContent = mins;
+    document.getElementById('cdSecs').textContent = secs;
+  }
+
+  tickCountdown();
+  setInterval(tickCountdown, 1000); // обновление каждую секунду
+
+  // Сегодняшний номер дня (для подсветки шарика)
+  function todayAdventNumber() {
+    const now = new Date();
+    if (now.getMonth() === 11) { // декабрь (месяцы с 0)
+      return now.getDate(); // 1..31
+    }
+    return null; // сейчас не декабрь
+  }
+
+  // ===== ПЕРЕМЕШИВАНИЕ =====
   function shuffledNums() {
     const nums = Array.from({length: 31}, (_, i) => i + 1);
     for (let i = nums.length - 1; i > 0; i--) {
@@ -310,7 +426,6 @@
     return nums;
   }
 
-  // Координаты 31 шарика по ярусам
   function ballPositions() {
     const positions = [];
     const usableTop = 0.12;
@@ -334,11 +449,9 @@
   }
 
   // ===== ГИРЛЯНДЫ =====
-  // Каждая гирлянда — провисающая нить (квадратичная кривая Безье)
-  // с лампочками вдоль неё. Нить рисуем в SVG, лампочки — div-ами.
   function buildGarlands(scale, garlandColors) {
     const GARLANDS = [
-      { yFrac: 0.20, sag: 26, step: 9 },  // верхний ярус — плотная намотка
+      { yFrac: 0.20, sag: 26, step: 9 },
       { yFrac: 0.34, sag: 30, step: 9 },
       { yFrac: 0.48, sag: 34, step: 10 },
       { yFrac: 0.62, sag: 38, step: 10 },
@@ -358,9 +471,8 @@
       const halfW = (TREE_W / 2) * g.yFrac * 0.97;
       const x0 = TREE_W / 2 - halfW;
       const x1 = TREE_W / 2 + halfW;
-      const cy = y + g.sag; // нижняя точка прогиба
+      const cy = y + g.sag;
 
-      // Проволока
       const path = document.createElementNS(svgNS, 'path');
       path.setAttribute('d', `M ${x0} ${y} Q ${TREE_W / 2} ${cy} ${x1} ${y}`);
       path.setAttribute('fill', 'none');
@@ -368,7 +480,6 @@
       path.setAttribute('stroke-width', '2');
       svg.appendChild(path);
 
-      // Лампочки вдоль кривой Безье: P(t) = (1-t)²·P0 + 2(1-t)t·Pc + t²·P1
       const n = Math.max(4, Math.round(halfW / (g.step * 1.4)));
       for (let k = 0; k <= n; k++) {
         const t = k / n;
@@ -393,15 +504,13 @@
   function buildTree() {
     tree.innerHTML = '';
     openedCount = 0;
-    msg.textContent = 'Выбери шарик, чтобы узнать сюрприз!';
 
     const t = themes[currentTheme];
     const scale = tree.clientWidth / TREE_W;
+    const todayNum = todayAdventNumber(); // чей сегодня день
 
-    // 1. Гирлянды (под шариками)
     buildGarlands(scale, t.garlandColors);
 
-    // 2. Шарики
     const nums = shuffledNums();
     const positions = ballPositions();
 
@@ -411,6 +520,8 @@
       ball.className = 'ball';
       ball.style.left = (p.x * scale) + 'px';
       ball.style.top = (p.y * scale) + 'px';
+
+      if (n === todayNum) ball.classList.add('today');
 
       ball.innerHTML = `
         <div class="ball-inner">
@@ -423,7 +534,9 @@
         ball.classList.toggle('open');
         if (!wasOpen) {
           openedCount++;
-          msg.textContent = `Шарик №${n}: твой сюрприз — ${t.surprises[n - 1]}`;
+          let text = `Шарик №${n}: твой сюрприз — ${t.surprises[n - 1]}`;
+          if (n === todayNum) text = '✨ Дневной шарик! ' + text;
+          msg.textContent = text;
           if (openedCount === 31) msg.textContent = t.finish;
         }
       });
@@ -446,7 +559,6 @@
     });
   });
 
-  // ===== СБРОС =====
   document.getElementById('resetBtn').addEventListener('click', buildTree);
 
   // ===== СНЕГ =====
