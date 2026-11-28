@@ -91,7 +91,6 @@
     align-items: center;
   }
 
-  /* Звезда на макушке */
   .star {
     font-size: 3.2rem;
     z-index: 5;
@@ -105,7 +104,6 @@
     50%      { transform: scale(1.15) rotate(3deg); }
   }
 
-  /* Ёлка: один сплошной треугольник с текстурой хвои */
   .tree {
     position: relative;
     width: min(480px, 92vw);
@@ -121,31 +119,42 @@
     box-shadow: 0 20px 40px rgba(0,0,0,.6);
   }
 
-  /* Гирлянда-огоньки (рисуются из JS) */
+  /* Слой проволок гирлянд (SVG растягивается на всю ёлку) */
+  .tree .wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Лампочки гирлянды */
   .bulb {
     position: absolute;
-    width: 10px; height: 10px;
+    width: 13px; height: 13px;
     border-radius: 50%;
     pointer-events: none;
+    z-index: 2;
     animation: twinkle 1.8s infinite;
+    box-shadow: 0 0 12px currentColor, 0 0 4px currentColor;
   }
 
   @keyframes twinkle {
-    0%, 100% { opacity: 1; box-shadow: 0 0 10px currentColor; }
-    50%      { opacity: .25; box-shadow: 0 0 3px currentColor; }
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: .3; transform: scale(.85); }
   }
 
   /* ===== ШАРИКИ ===== */
   .ball {
     position: absolute;
     width: 52px; height: 52px;
-    margin: -26px 0 0 -26px; /* центрируем по точке */
+    margin: -26px 0 0 -26px;
     perspective: 700px;
     cursor: pointer;
     z-index: 3;
   }
 
-  /* Ниточка к ветке */
   .ball::before {
     content: '';
     position: absolute;
@@ -266,6 +275,7 @@
       title: '🗡️ Ёлка Хайрула 🗡️',
       subtitle: '31 шарик — открой все, герой времени!',
       palette: ['#1b5e20', '#ffd700', '#2e7d32', '#c9a227', '#0e3312'],
+      garlandColors: ['#ffd700', '#69f0ae', '#4fc3f7', '#ff5252', '#ffab40', '#e0e0e0'],
       surprises: ['🛡️','🗡️','🧚','💎','⭐','🪈','💚','🏹','🎺','🔥','❄️','🌪️','🌌','🗝️','🥕','🐴','🎼','🏰','👑','⏳','🌙','💧','🍃','🔺','🎮','📜','🧪','🍄','⚔️','🥚','🦉'],
       finish: '🎉 ХАЙРУЛ СПАСЁН! С Новым годом, герой! 🎉'
     },
@@ -273,15 +283,16 @@
       title: '⚡ Ёлка Хогвартса ⚡',
       subtitle: '31 шарик — магия скрыта в каждом!',
       palette: ['#7b1113', '#e0b050', '#3b0d0d', '#1a1a2e', '#5c1a1a'],
+      garlandColors: ['#e0b050', '#ff5252', '#4fc3f7', '#b388ff', '#ffd700', '#69f0ae'],
       surprises: ['🪄','⚡','📚','🕯️','🔮','🧹','🎩','🐸','🍫','🗝️','🦉','🍬','🧪','🐉','🦡','🦁','🦅','🐍','📜','🔔','🏰','⭐','❤️','🎄','✨','🎯','🍪','🏆','🧦','☃️','🎉'],
       finish: '🎉 С Новым годом! Волшебство сработало! 🎉'
     }
   };
 
-  const TREE_W = 480;   // ширина ёлки в px (дизайн-размер)
-  const TREE_H = 620;   // высота ёлки
-  const BALL = 52;      // размер шарика
-  const ROWS = [2, 3, 5, 6, 7, 8]; // шариков в каждом ярусе: 2+3+5+6+7+8 = 31
+  const TREE_W = 480;   // дизайн-ширина ёлки
+  const TREE_H = 620;   // дизайн-высота ёлки
+  const BALL = 52;
+  const ROWS = [2, 3, 5, 6, 7, 8]; // 2+3+5+6+7+8 = 31 шарик
 
   let currentTheme = 'theme-zelda';
   let openedCount = 0;
@@ -299,15 +310,15 @@
     return nums;
   }
 
-  // Координаты 31 шарика по ярусам ёлки
+  // Координаты 31 шарика по ярусам
   function ballPositions() {
     const positions = [];
-    const usableTop = 0.12;   // не прижимаем к самой верхушке
+    const usableTop = 0.12;
     for (let r = 0; r < ROWS.length; r++) {
       const count = ROWS[r];
       const yFrac = usableTop + (r + 0.55) / ROWS.length * (1 - usableTop - 0.06);
       const y = yFrac * TREE_H;
-      const halfW = (TREE_W / 2) * yFrac * 0.82; // ширина ёлки на этой высоте
+      const halfW = (TREE_W / 2) * yFrac * 0.82;
       for (let k = 0; k < count; k++) {
         const x = TREE_W / 2 + (k - (count - 1) / 2) * (2 * halfW / Math.max(count, 1));
         positions.push({ x, y });
@@ -316,11 +327,67 @@
     return positions;
   }
 
-  // Случайный цвет шарика из палитры темы
   function ballColor(palette) {
     const a = palette[Math.floor(Math.random() * palette.length)];
     let b = palette[Math.floor(Math.random() * palette.length)];
     return `linear-gradient(145deg, ${a}, ${b})`;
+  }
+
+  // ===== ГИРЛЯНДЫ =====
+  // Каждая гирлянда — провисающая нить (квадратичная кривая Безье)
+  // с лампочками вдоль неё. Нить рисуем в SVG, лампочки — div-ами.
+  function buildGarlands(scale, garlandColors) {
+    const GARLANDS = [
+      { yFrac: 0.20, sag: 26, step: 9 },  // верхний ярус — плотная намотка
+      { yFrac: 0.34, sag: 30, step: 9 },
+      { yFrac: 0.48, sag: 34, step: 10 },
+      { yFrac: 0.62, sag: 38, step: 10 },
+      { yFrac: 0.76, sag: 42, step: 11 },
+      { yFrac: 0.90, sag: 46, step: 11 }
+    ];
+
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${TREE_W} ${TREE_H}`);
+    svg.setAttribute('class', 'wires');
+    svg.setAttribute('preserveAspectRatio', 'none');
+
+    GARLANDS.forEach((g, gi) => {
+      const color = garlandColors[gi % garlandColors.length];
+      const y = g.yFrac * TREE_H;
+      const halfW = (TREE_W / 2) * g.yFrac * 0.97;
+      const x0 = TREE_W / 2 - halfW;
+      const x1 = TREE_W / 2 + halfW;
+      const cy = y + g.sag; // нижняя точка прогиба
+
+      // Проволока
+      const path = document.createElementNS(svgNS, 'path');
+      path.setAttribute('d', `M ${x0} ${y} Q ${TREE_W / 2} ${cy} ${x1} ${y}`);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', 'rgba(40,40,40,.55)');
+      path.setAttribute('stroke-width', '2');
+      svg.appendChild(path);
+
+      // Лампочки вдоль кривой Безье: P(t) = (1-t)²·P0 + 2(1-t)t·Pc + t²·P1
+      const n = Math.max(4, Math.round(halfW / (g.step * 1.4)));
+      for (let k = 0; k <= n; k++) {
+        const t = k / n;
+        const bx = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * (TREE_W / 2) + t * t * x1;
+        const by = (1 - t) * (1 - t) * y  + 2 * (1 - t) * t * cy            + t * t * y;
+
+        const bulb = document.createElement('div');
+        bulb.className = 'bulb';
+        bulb.style.left = (bx * scale - 6.5) + 'px';
+        bulb.style.top  = (by * scale - 6.5) + 'px';
+        bulb.style.background = color;
+        bulb.style.color = color;
+        bulb.style.animationDelay = (Math.random() * 1.8).toFixed(2) + 's';
+        bulb.style.animationDuration = (1.4 + Math.random() * 1.2).toFixed(2) + 's';
+        tree.appendChild(bulb);
+      }
+    });
+
+    tree.appendChild(svg);
   }
 
   function buildTree() {
@@ -329,11 +396,14 @@
     msg.textContent = 'Выбери шарик, чтобы узнать сюрприз!';
 
     const t = themes[currentTheme];
+    const scale = tree.clientWidth / TREE_W;
+
+    // 1. Гирлянды (под шариками)
+    buildGarlands(scale, t.garlandColors);
+
+    // 2. Шарики
     const nums = shuffledNums();
     const positions = ballPositions();
-
-    // Масштаб под реальную ширину контейнера
-    const scale = tree.clientWidth / TREE_W;
 
     nums.forEach((n, idx) => {
       const p = positions[idx];
@@ -342,7 +412,6 @@
       ball.style.left = (p.x * scale) + 'px';
       ball.style.top = (p.y * scale) + 'px';
 
-      const front = ball.querySelector ? document.createElement('div') : null;
       ball.innerHTML = `
         <div class="ball-inner">
           <div class="face front" style="background:${ballColor(t.palette)}">${n}</div>
@@ -355,30 +424,12 @@
         if (!wasOpen) {
           openedCount++;
           msg.textContent = `Шарик №${n}: твой сюрприз — ${t.surprises[n - 1]}`;
-          if (openedCount === 31) {
-            msg.textContent = t.finish;
-          }
+          if (openedCount === 31) msg.textContent = t.finish;
         }
       });
 
       tree.appendChild(ball);
     });
-
-    // Гирлянда из мерцающих огоньков
-    const colors = ['#ffd700', '#ff5252', '#4fc3f7', '#69f0ae', '#ff4081'];
-    for (let i = 0; i < 36; i++) {
-      const bulb = document.createElement('div');
-      bulb.className = 'bulb';
-      const yFrac = 0.14 + Math.random() * 0.82;
-      const halfW = (TREE_W / 2) * yFrac * 0.92;
-      bulb.style.left = ((TREE_W / 2 + (Math.random() * 2 - 1) * halfW) * scale) + 'px';
-      bulb.style.top = (yFrac * TREE_H * scale) + 'px';
-      const c = colors[Math.floor(Math.random() * colors.length)];
-      bulb.style.background = c;
-      bulb.style.color = c;
-      bulb.style.animationDelay = (Math.random() * 2) + 's';
-      tree.appendChild(bulb);
-    }
   }
 
   // ===== ПЕРЕКЛЮЧЕНИЕ ТЕМ =====
@@ -409,7 +460,7 @@
   }
   resize();
   window.addEventListener('resize', resize);
-  window.addEventListener('resize', buildTree); // пересчитать позиции шариков
+  window.addEventListener('resize', buildTree);
 
   function makeSprite(size) {
     const c = document.createElement('canvas');
