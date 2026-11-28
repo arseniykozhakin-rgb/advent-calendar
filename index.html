@@ -1,393 +1,351 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Адвент-календарь: Zelda / Harry Potter</title>
-<style>
-  :root {
-    --bg1: #0f1b22;
-    --bg2: #1a2a3a;
-    --accent: #ffd700;
-    --accent2: #c0392b;
-    --front1: #8e0000;
-    --front2: #c0392b;
-    --text: #ffffff;
-    --text-soft: #cccccc;
-  }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адвент-Домик: Магия Праздника</title>
+    <style>
+        /* --- БАЗОВЫЕ СТИЛИ И ПЕРЕМЕННЫЕ --- */
+        :root {
+            --bg-gradient-start: #0f1b22;
+            --bg-gradient-end: #1a2a3a;
+            --accent-gold: #ffd700;
+            --wood-dark: #4a2a15;
+            --wood-light: #8b5a2b;
+            --brick-red: #5c1a1a;
+            --snow-color: rgba(255, 255, 255, 0.95);
+            --text-color: #ffffff;
+        }
 
-  body.theme-zelda {
-    --bg1: #0b1f14;
-    --bg2: #143d2b;
-    --accent: #ffd700;
-    --accent2: #4caf50;
-    --front1: #1b5e20;
-    --front2: #2e7d32;
-    --text: #fff8dc;
-  }
+        body.theme-zelda {
+            --bg-gradient-start: #0b1f14;
+            --bg-gradient-end: #143d2b;
+            --accent-gold: #ffd700;
+            --wood-dark: #2e4d2e;
+            --wood-light: #6b8e23;
+            --brick-red: #3e1f1f;
+        }
 
-  body.theme-hp {
-    --bg1: #0d0d1a;
-    --bg2: #2b1a3a;
-    --accent: #e0b050;
-    --accent2: #7b1113;
-    --front1: #3b0d0d;
-    --front2: #5c1a1a;
-    --text: #f3e9d2;
-  }
+        body.theme-hp {
+            --bg-gradient-start: #0d0d1a;
+            --bg-gradient-end: #1a0f2b;
+            --accent-gold: #e0b050;
+            --wood-dark: #1b0e0e;
+            --wood-light: #4b2f2f;
+            --brick-red: #2b1111;
+        }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+            color: var(--text-color);
+            overflow-x: hidden;
+            position: relative;
+        }
 
-  body {
-    font-family: 'Segoe UI', sans-serif;
-    min-height: 100vh;
-    background: linear-gradient(160deg, var(--bg1), var(--bg2));
-    color: var(--text);
-    text-align: center;
-    padding: 20px;
-    overflow-x: hidden;
-    transition: background 1s;
-  }
+        /* --- ИНТЕРФЕЙС --- */
+        header {
+            padding: 20px;
+            text-align: center;
+        }
 
-  h1 {
-    font-size: 2rem;
-    margin-bottom: 5px;
-    text-shadow: 0 0 20px var(--accent);
-    letter-spacing: 2px;
-  }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
 
-  .subtitle { color: var(--text-soft); margin-bottom: 20px; }
+        .subtitle {
+            opacity: 0.8;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
 
-  /* Переключатель тем */
-  .theme-switch {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    margin-bottom: 30px;
-    flex-wrap: wrap;
-  }
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
 
-  .theme-btn {
-    padding: 10px 22px;
-    border-radius: 25px;
-    border: 2px solid var(--accent);
-    background: transparent;
-    color: var(--accent);
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all .3s;
-  }
+        button.btn {
+            padding: 12px 24px;
+            border: 2px solid var(--accent-gold);
+            background: transparent;
+            color: var(--accent-gold);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
 
-  .theme-btn:hover { background: var(--accent); color: #111; }
-  .theme-btn.active {
-    background: var(--accent);
-    color: #111;
-    box-shadow: 0 0 15px var(--accent);
-  }
+        button.btn:hover {
+            background: var(--accent-gold);
+            color: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
 
-  /* Домик */
-  .house-wrapper {
-    position: relative;
-    max-width: 860px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
+        button.btn.active {
+            background: var(--accent-gold);
+            color: #000;
+        }
 
-  .roof {
-    width: 460px;
-    max-width: 90vw;
-    height: 190px;
-    clip-path: polygon(50% 0, 0 100%, 100% 100%);
-    background: linear-gradient(to bottom right, var(--front2), var(--front1));
-    margin-bottom: -95px;
-    z-index: 2;
-    position: relative;
-  }
+        /* --- ДОМ (CSS ART) --- */
+        .house-scene {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            perspective: 1000px; /* Для 3D эффекта */
+            padding-bottom: 100px; /* Место под дым и снег */
+        }
 
-  /* Снег на крыше */
-  .roof::after {
-    content: '';
-    position: absolute;
-    bottom: -2px; left: 8%; right: 8%;
-    height: 12px;
-    background: #fff;
-    border-radius: 12px;
-    opacity: .9;
-  }
+        /* Крыша */
+        .roof {
+            width: 500px;
+            height: 250px;
+            clip-path: polygon(50% 0, 0 100%, 100% 100%);
+            background: linear-gradient(to bottom, var(--wood-light), var(--wood-dark));
+            border: 6px solid rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 3;
+            box-shadow: -10px -10px 30px rgba(0,0,0,0.5), inset 0 0 20px rgba(0,0,0,0.2);
+            margin-bottom: -120px; /* Наложение на стены */
+            animation: breathe 10s infinite alternate;
+        }
 
-  .walls {
-    width: 560px;
-    max-width: 95vw;
-    background: linear-gradient(180deg, #4a1c1c, #331313);
-    border: 4px solid var(--accent);
-    border-radius: 6px;
-    box-shadow: 0 12px 30px rgba(0,0,0,.7);
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 7px;
-    padding: 12px;
-    position: relative;
-    z-index: 1;
-  }
+        /* Снег на крыше */
+        .snow-layer {
+            position: absolute;
+            bottom: 0;
+            left: 5%; right: 5%;
+            height: 30px;
+            background: #fff;
+            filter: blur(8px);
+            opacity: 0.9;
+            border-radius: 20px 20px 0 0;
+            z-index: 4;
+        }
 
-  .door { aspect-ratio: 1; perspective: 700px; cursor: pointer; position: relative; }
+        /* Труба */
+        .chimney {
+            position: absolute;
+            top: -40px; left: 55%;
+            width: 60px; height: 80px;
+            background: #333;
+            border-bottom: 10px solid #222;
+            z-index: 5;
+        }
+        .chimney::after { content: ''; position: absolute; top: -20px; right: -10px; width: 20px; height: 40px; background: #333; }
 
-  .door-inner {
-    width: 100%; height: 100%;
-    transition: transform .6s;
-    transform-style: preserve-3d;
-  }
+        /* Дым */
+        .smoke-container {
+            position: absolute;
+            top: -60px; left: 65%;
+            z-index: 6;
+        }
+        .smoke {
+            position: absolute;
+            width: 40px; height: 40px;
+            background: rgba(255,255,255,0.6);
+            filter: blur(15px);
+            border-radius: 50%;
+            animation: float 3s infinite ease-in-out;
+            opacity: 0;
+        }
+        .s1 { animation-delay: 0s; }
+        .s2 { animation-delay: 1s; width: 50px; height: 50px; }
+        .s3 { animation-delay: 2s; width: 60px; height: 60px; opacity: 0.4; }
 
-  .door.open .door-inner { transform: rotateY(180deg); }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); opacity: 0.6; }
+            100% { transform: translateY(-100px) scale(1.5); opacity: 0.2; }
+        }
+        @keyframes breathe { 0% { transform: scale(1); } 100% { transform: scale(1.01); } }
 
-  .front, .back {
-    position: absolute; inset: 0;
-    backface-visibility: hidden;
-    border-radius: 5px;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: bold;
-  }
+        /* Стены */
+        .walls {
+            width: 500px;
+            background-color: var(--brick-red);
+            border: 4px solid #000;
+            border-top: none;
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            padding: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+            /* Текстура кирпича через CSS */
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
 
-  .front {
-    background: linear-gradient(145deg, var(--front2), var(--front1));
-    border: 2px solid var(--accent);
-    box-shadow: inset 0 0 10px rgba(0,0,0,.5);
-    font-size: 1.2rem;
-    color: var(--accent);
-  }
+        /* Окошки */
+        .door {
+            aspect-ratio: 1;
+            perspective: 800px;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+        }
 
-  .back {
-    transform: rotateY(180deg);
-    background: #fffbe6;
-    color: #333;
-    font-size: 1.5rem;
-    border: 2px solid var(--accent);
-  }
+        .door-inner {
+            width: 100%; height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Пружинистый эффект */
+        }
 
-  /* Иконки тем на лицевой стороне (декор) */
-  .theme-zelda .front::before {
-    content: '🔺';
-    position: absolute;
-    top: 4px; right: 6px;
-    font-size: .6rem;
-    opacity: .7;
-  }
+        .door.open .door-inner { transform: rotateY(180deg); }
 
-  .theme-hp .front::before {
-    content: '⚡';
-    position: absolute;
-    top: 4px; right: 6px;
-    font-size: .7rem;
-    opacity: .7;
-  }
+        .face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900;
+            font-size: 1.4rem;
+            box-shadow: inset 5px 5px 15px rgba(0,0,0,0.5);
+        }
 
-  .foundation {
-    margin-top: 18px;
-    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
-  }
+        .front {
+            background: radial-gradient(circle at 20% 20%, #ffeb3b, #c62828);
+            border: 3px solid #fff;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
 
-  .light {
-    width: 16px; height: 16px;
-    background: var(--accent);
-    border-radius: 50%;
-    box-shadow: 0 0 12px var(--accent);
-    animation: pulse 1.6s infinite;
-  }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+        .back {
+            transform: rotateY(180deg);
+            background: #fffbe6;
+            color: #333;
+            font-size: 1.6rem;
+            border: 3px solid var(--accent-gold);
+        }
 
-  .message {
-    margin-top: 25px;
-    min-height: 40px;
-    font-size: 1.3rem;
-    color: var(--accent);
-    text-shadow: 0 0 8px var(--accent);
-  }
+        /* Фундамент и гирлянда */
+        .foundation {
+            margin-top: 20px;
+            display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+        }
+        .light-bulb {
+            width: 20px; height: 20px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--accent-gold);
+            animation: twinkle 2s infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.9); }
+        }
 
-  #snow {
-    position: fixed; inset: 0; width: 100%; height: 100%;
-    pointer-events: none; z-index: 9998;
-  }
-</style>
+        /* Сообщение */
+        .status-bar {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid var(--accent-gold);
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            text-align: left;
+            backdrop-filter: blur(5px);
+        }
+
+        /* --- СНЕГ (CANVAS) --- */
+        #snow-canvas {
+            position: fixed; inset: 0; pointer-events: none; z-index: 1;
+        }
+    </style>
 </head>
 <body class="theme-zelda">
 
-  <h1 id="mainTitle">⚔️ Домик Адвента ⚔️</h1>
-  <p class="subtitle" id="subtitle">Открывай окошки — внутри волшебство!</p>
+    <header>
+        <h1 id="page-title">🎄 Адвент-Домик 🎄</h1>
+        <p class="subtitle" id="page-subtitle">Открой 31 окошко до Нового года!</p>
+        
+        <div class="controls">
+            <button class="btn active" data-theme="theme-zelda" onclick="switchTheme(this)">🗡️ Zelda Style</button>
+            <button class="btn" data-theme="theme-hp" onclick="switchTheme(this)">⚡ Harry Potter Style</button>
+            <button class="btn" onclick="resetDoors()">🔄 Сбросить всё</button>
+        </div>
+    </header>
 
-  <div class="theme-switch">
-    <button class="theme-btn active" data-theme="theme-zelda">⚔️ Zelda: OoT 2026</button>
-    <button class="theme-btn" data-theme="theme-hp">⚡ Harry Potter</button>
-  </div>
+    <div class="house-scene">
+        <!-- Крыша -->
+        <div class="roof">
+            <div class="snow-layer"></div>
+            <div class="chimney">
+                <div class="smoke-container">
+                    <div class="smoke s1"></div>
+                    <div class="smoke s2"></div>
+                    <div class="smoke s3"></div>
+                </div>
+            </div>
+        </div>
 
-  <div class="house-wrapper">
-    <div class="roof"></div>
-    <div class="walls" id="grid"></div>
-    <div class="foundation">
-      <div class="light"></div><div class="light"></div><div class="light"></div>
-      <div class="light"></div><div class="light"></div><div class="light"></div>
-      <div class="light"></div>
+        <!-- Стены с сеткой -->
+        <div class="walls" id="grid"></div>
+
+        <!-- Фундамент -->
+        <div class="foundation">
+            <!-- Генерируется JS или можно добавить вручную 7 штук -->
+            <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+            <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+            <div class="light-bulb"></div>
+        </div>
     </div>
-  </div>
 
-  <div class="message" id="msg"></div>
-  <canvas id="snow"></canvas>
+    <div class="status-bar">
+        <span id="msg">Выбери окошко, чтобы узнать сюрприз!</span>
+    </div>
+
+    <canvas id="snow-canvas"></canvas>
 
 <script>
-  // ===== НАСТРОЙКИ ТЕМ =====
-  const themes = {
-    'theme-zelda': {
-      title: '⚔️ Домик Адвента Хайрула ⚔️',
-      subtitle: '31 окошко — открывай, герой времени!',
-      surprises: ['🛡️','🗡️','🧚','💎','⭐','🪈','💚','🏹','🎺','🔥','❄️','🌪️','🌌','🗝️','🥕','🐴','🎼','🏰','👑','⏳','🌙','🗡️','💧','🍃','🔺','🎮','📜','🧪','🍄','⚔️','🥚'],
-      finish: 'HYRULE СПАСЕН! С Новым годом, герой!'
-    },
-    'theme-hp': {
-      title: '⚡ Хогвартс-календарь ⚡',
-      subtitle: '31 окошко — Волшебство начинается здесь!',
-      surprises: ['🪄','⚡','📚','🕯️','🔮','🧹','🎩','🐸','🍫','🗝️','🦉','🍬','🧪','🐉','🦡','🦁','🦅','🐍','📜','🔔','🏰','⭐','❤️','🎄','✨','🎯','🍪','🏆','🧦','☃️','🎉'],
-      finish: 'С Новым годом! Олливандер одобряет ✨'
-    }
-  };
-
-  let currentTheme = 'theme-zelda';
-
-  // ===== СОЗДАНИЕ ОКОШЕК (номера вразброс) =====
-  const grid = document.getElementById('grid');
-  const msg = document.getElementById('msg');
-  let openedCount = 0;
-
-  function buildWindows() {
-    grid.innerHTML = '';
-    openedCount = 0;
-
-    const nums = Array.from({length: 31}, (_, i) => i + 1);
-    for (let i = nums.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [nums[i], nums[j]] = [nums[j], nums[i]];
-    }
-
-    nums.forEach((n) => {
-      const door = document.createElement('div');
-      door.className = 'door';
-      door.dataset.num = n;
-      door.innerHTML = `
-        <div class="door-inner">
-          <div class="front">${n}</div>
-          <div class="back"></div>
-        </div>`;
-      door.onclick = () => {
-        const t = themes[currentTheme];
-        const wasOpen = door.classList.contains('open');
-        door.classList.toggle('open');
-        if (!wasOpen) {
-          openedCount++;
-          msg.textContent = `Окошко №${n}: ${t.surprises[n - 1]}`;
-          if (openedCount === 31) {
-            msg.textContent = '🎉 ' + t.finish + ' 🎉';
-          }
+    // === ДАННЫЕ И КОНФИГУРАЦИЯ ===
+    const themes = {
+        'theme-zelda': {
+            title: '🗡️ Адвент-Домик Хайрула',
+            subtitle: 'Герой времени, открой 31 врата!',
+            colors: { accent: '#ffd700', wood: '#6b8e23' },
+            surprises: ['🛡️','🗡️','🧚','💎','⭐','🪈','💚','🏹','🔥','❄️','🌪️','🗝️','🥕','🐴','🎼','🏰','👑','⏳','🌙','💧','🍃','🔺','🎮','📜','🧪','🍄','⚔️','🥚','🦉','🧱','🧵']
+        },
+        'theme-hp': {
+            title: '⚡ Хогвартс-Календарь',
+            subtitle: 'Магия скрыта за каждой дверью!',
+            colors: { accent: '#e0b050', wood: '#4b2f2f' },
+            surprises: ['🪄','⚡','📚','🕯️','🔮','🧹','🎩','🐸','🍫','🗝️','🦉','🍬','🧪','🐉','🦡','🦁','🦅','🐍','📜','🔔','🏰','⭐','❤️','🎄','✨','🎯','🍪','🏆','🧦','☃️','🎉']
         }
-      };
-      grid.appendChild(door);
-    });
-  }
-
-  buildWindows();
-
-  // ===== ПЕРЕКЛЮЧЕНИЕ ТЕМ =====
-  const buttons = document.querySelectorAll('.theme-btn');
-
-  buttons.forEach(btn => {
-    btn.onclick = () => {
-      buttons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      currentTheme = btn.dataset.theme;
-      document.body.className = currentTheme;
-
-      const t = themes[currentTheme];
-      document.getElementById('mainTitle').textContent = t.title;
-      document.getElementById('subtitle').textContent = t.subtitle;
-
-      buildWindows(); // пересоздаем окошки с новыми сюрпризами
-      msg.textContent = '';
     };
-  });
 
-  // ===== СНЕГ =====
-  const canvas = document.getElementById('snow');
-  const ctx = canvas.getContext('2d');
-  let W, H;
+    let currentTheme = 'theme-zelda';
+    let openedCount = 0;
+    const totalDoors = 31;
 
-  function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  function makeSprite(size) {
-    const c = document.createElement('canvas');
-    const s = size * 2;
-    c.width = c.height = s;
-    const g = c.getContext('2d');
-    const grad = g.createRadialGradient(size, size, 0, size, size, size);
-    grad.addColorStop(0, 'rgba(255,255,255,1)');
-    grad.addColorStop(0.5, 'rgba(255,255,255,.45)');
-    grad.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = grad;
-    g.beginPath();
-    g.arc(size, size, size, 0, Math.PI * 2);
-    g.fill();
-    return c;
-  }
-
-  const flakes = [];
-  const COUNT = 110;
-
-  function spawnFlake(anywhere) {
-    const size = 1 + Math.random() * 3.5;
-    return {
-      x: Math.random() * W,
-      y: anywhere ? Math.random() * H : -10,
-      size,
-      sprite: makeSprite(Math.ceil(size * 3)),
-      speed: 0.4 + size * 0.5,
-      sway: Math.random() * Math.PI * 2,
-      swaySpeed: 0.008 + Math.random() * 0.02,
-      swayAmp: 0.4 + Math.random() * 1.2,
-      opacity: 0.4 + Math.random() * 0.6
-    };
-  }
-
-  for (let i = 0; i < COUNT; i++) flakes.push(spawnFlake(true));
-
-  let wind = 0, t = 0;
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    t += 0.002;
-    const windTarget = Math.sin(t * 3) * 0.5 + Math.sin(t * 1.3) * 0.4;
-    wind += (windTarget - wind) * 0.005;
-
-    for (const f of flakes) {
-      f.sway += f.swaySpeed;
-      f.x += Math.sin(f.sway) * f.swayAmp + wind * (f.size / 3);
-      f.y += f.speed;
-      if (f.y > H + 10) Object.assign(f, spawnFlake(false));
-      if (f.x < -20) f.x = W + 20;
-      if (f.x > W + 20) f.x = -20;
-
-      ctx.save();
-      ctx.globalAlpha = f.opacity;
-      ctx.drawImage(f.sprite, f.x - f.sprite.width / 2, f.y - f.sprite.height / 2);
-      ctx.restore();
+    // === ИНИЦИАЛИЗАЦИЯ ===
+    function init() {
+        createDoors();
+        setupSnow();
     }
-    requestAnimationFrame(draw);
-  }
-  draw();
-</script>
-</body>
-</html>
+
+    // === СОЗДАНИЕ ОКОШЕК ===
+    function createDoors() {
+        const grid = document.getElementById('grid');
+        grid.innerHTML = '';
+        openedCount = 0;
+
+        // Перемешивание номеров
