@@ -42,7 +42,7 @@
     background: linear-gradient(160deg, var(--bg1), var(--bg2));
     color: var(--text);
     text-align: center;
-    padding: 20px 10px 60px;
+    padding: 20px 10px 80px;
     overflow-x: hidden;
     transition: background 1s;
   }
@@ -56,23 +56,51 @@
 
   .subtitle { opacity: .8; margin-bottom: 25px; }
 
-  /* ===== СЧЁТЧИК ДО НОВОГО ГОДА ===== */
+  /* ===== ЗИМНИЙ СЧЁТЧИК ===== */
   .countdown {
     display: flex;
     justify-content: center;
-    gap: 12px;
+    gap: 14px;
     flex-wrap: wrap;
     margin-bottom: 30px;
+    padding-top: 14px;
   }
 
   .cd-cell {
-    min-width: 92px;
-    padding: 12px 10px 8px;
-    background: rgba(0,0,0,.5);
+    position: relative;
+    min-width: 96px;
+    padding: 14px 10px 10px;
+    background: linear-gradient(180deg, #3d5a80, #1c2e45);
     border: 2px solid var(--accent);
     border-radius: 14px;
     backdrop-filter: blur(5px);
     box-shadow: 0 4px 15px rgba(0,0,0,.5);
+    overflow: visible;
+  }
+
+  /* Иней-кайма внутри таблички */
+  .cd-cell::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.25);
+    pointer-events: none;
+  }
+
+  /* Сугроб на табличке */
+  .cd-cell::before {
+    content: '';
+    position: absolute;
+    top: -13px; left: -6px; right: -6px;
+    height: 18px;
+    background: #f4f9ff;
+    border-radius: 14px 18px 4px 4px / 18px 14px 4px 4px;
+    box-shadow:
+      2px -3px 0 -2px #f4f9ff,
+      -4px -2px 0 -3px #eef4ff,
+      8px -1px 0 -5px #f4f9ff;
+    z-index: 2;
   }
 
   .cd-num {
@@ -80,7 +108,7 @@
     font-weight: 900;
     color: var(--accent);
     text-shadow: 0 0 12px var(--accent);
-    font-variant-numeric: tabular-nums; /* цифры не «прыгают» */
+    font-variant-numeric: tabular-nums;
     line-height: 1;
   }
 
@@ -90,6 +118,7 @@
     text-transform: uppercase;
     letter-spacing: 1px;
     opacity: .75;
+    color: #dfe9ff;
   }
 
   /* Подсветка «сегодняшнего» шарика */
@@ -259,7 +288,7 @@
     border: 2px solid var(--accent);
   }
 
-  /* ===== СТВОЛ И СУГРОБ ===== */
+  /* ===== СТВОЛ ===== */
   .trunk {
     width: 70px; height: 65px;
     background: linear-gradient(180deg, #7a4a24, var(--trunk));
@@ -268,20 +297,246 @@
     z-index: 1;
   }
 
+  /* ===== ЗЕМЛЯ ===== */
   .ground {
-    width: min(620px, 96vw);
-    height: 34px;
-    background: #eaf4ff;
+    position: relative;
+    width: min(700px, 100vw);
+    height: 44px;
+    background: linear-gradient(180deg, #f4f9ff, #dce9fa);
     border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-    filter: blur(3px);
-    opacity: .9;
-    margin-top: -8px;
+    filter: blur(1px);
+    margin-top: -10px;
     z-index: 0;
+  }
+
+  /* Большие сугробы по краям */
+  .drift {
+    position: absolute;
+    background: #f4f9ff;
+    border-radius: 50%;
+    filter: blur(1px);
+    z-index: 1;
+  }
+  .drift.d1 { width: 180px; height: 70px; left: 0;   bottom: -18px; }
+  .drift.d2 { width: 150px; height: 60px; right: 0;  bottom: -14px; }
+  .drift.d3 { width: 110px; height: 46px; left: 22%; bottom: -10px; opacity: .8; }
+  .drift.d4 { width: 120px; height: 50px; right: 24%;bottom: -12px; opacity: .8; }
+
+  /* ===== РЕБЯТА НА ПЛОЩАДКЕ ===== */
+  .kids-layer {
+    position: absolute;
+    inset: auto 0 -40px 0;
+    height: 130px;
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  .kid {
+    position: absolute;
+    bottom: 12px;
+    width: 34px;
+    height: 58px;
+  }
+
+  /* Бег: подпрыгивание + наклон */
+  .kid.run { animation: run 0.7s infinite alternate ease-in-out; }
+
+  @keyframes run {
+    0%   { transform: translateY(0) rotate(-3deg); }
+    100% { transform: translateY(-8px) rotate(3deg); }
+  }
+
+  /* Замах для броска */
+  .kid.throw { animation: throwAnim 1.6s infinite; }
+  @keyframes throwAnim {
+    0%, 55%  { transform: rotate(0deg) translateY(0); }
+    70%      { transform: rotate(-12deg) translateY(-4px); } /* замах */
+    85%      { transform: rotate(10deg) translateY(-6px); }  /* бросок */
+    100%     { transform: rotate(0deg) translateY(0); }
+  }
+
+  .kid-head {
+    width: 20px; height: 20px;
+    background: #ffd9b3;
+    border-radius: 50%;
+    margin: 0 auto 2px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Шапка */
+  .kid-head::before {
+    content: '';
+    position: absolute;
+    top: -8px; left: -2px; right: -2px;
+    height: 11px;
+    background: #c62828;
+    border-radius: 10px 10px 2px 2px;
+  }
+
+  /* Помпон */
+  .kid-head::after {
+    content: '';
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    width: 8px; height: 8px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(255,255,255,.8);
+  }
+
+  .kid-body {
+    width: 26px; height: 32px;
+    margin: 0 auto;
+    border-radius: 10px 10px 4px 4px;
+    box-shadow: inset 0 -4px 6px rgba(0,0,0,.2);
+  }
+
+  /* Шарф */
+  .kid-body::before {
+    content: '';
+    position: absolute;
+    margin-top: -4px;
+    left: 4px; right: 4px;
+    height: 5px;
+    background: #ffd700;
+    border-radius: 3px;
+  }
+
+  .kid-legs {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .kid-legs span {
+    width: 7px; height: 14px;
+    background: #35495e;
+    border-radius: 2px;
+    animation: legs .5s infinite alternate;
+  }
+
+  .kid-legs span:last-child { animation-delay: .25s; }
+
+  @keyframes legs {
+    0%   { transform: rotate(-14deg); }
+    100% { transform: rotate(14deg); }
+  }
+
+  /* Позиции ребят вокруг ёлки */
+  .kid.k1 { left: 4%;  animation-delay: 0s; }
+  .kid.k2 { right: 5%; animation-delay: .35s; }
+  .kid.k3 { left: 14%; bottom: 4px; }
+
+  .kid.k1 .kid-body { background: linear-gradient(180deg, #ef5350, #b71c1c); }
+  .kid.k2 .kid-body { background: linear-gradient(180deg, #42a5f5, #1565c0); }
+  .kid.k3 .kid-body { background: linear-gradient(180deg, #66bb6a, #2e7d32); }
+
+  /* Снежинки-снежки, летящие по дуге */
+  .snowball {
+    position: absolute;
+    width: 10px; height: 10px;
+    background: radial-gradient(circle at 35% 30%, #fff, #cfe4f7);
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(255,255,255,.8);
+    animation: throwArc 1.6s infinite;
+    opacity: 0;
+  }
+
+  /* Дуга: слева направо */
+  @keyframes throwArc {
+    0%   { left: 8%;  bottom: 60px; opacity: 0; transform: scale(.6); }
+    10%  { opacity: 1; }
+    50%  { left: 50%; bottom: 105px; }
+    90%  { opacity: 1; }
+    100% { left: 88%; bottom: 55px; opacity: 0; transform: scale(1); }
+  }
+
+  /* Обратная дуга: справа налево */
+  .snowball.rev { animation-name: throwArcRev; animation-delay: .8s; }
+  @keyframes throwArcRev {
+    0%   { left: 88%; bottom: 55px; opacity: 0; transform: scale(.6); }
+    10%  { opacity: 1; }
+    50%  { left: 50%; bottom: 100px; }
+    90%  { opacity: 1; }
+    100% { left: 8%;  bottom: 60px; opacity: 0; transform: scale(1); }
+  }
+
+  /* Плюх — снежок «приземляется» */
+  .splash {
+    position: absolute;
+    width: 16px; height: 6px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0;
+    animation: splashAnim 1.6s infinite;
+  }
+  @keyframes splashAnim {
+    0%, 92% { opacity: 0; transform: scaleX(.4); }
+    96%     { opacity: .9; transform: scaleX(1); }
+    100%    { opacity: 0; transform: scaleX(1.4); }
+  }
+  .splash.sp1 { left: 6%;  bottom: 48px; animation-delay: 1.55s; }
+  .splash.sp2 { left: 86%; bottom: 44px; animation-delay: .8s; }
+
+  /* ===== СНЕГОВИК ===== */
+  .snowman {
+    position: absolute;
+    right: 16%;
+    bottom: 8px;
+    width: 40px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .snowman .sm-body {
+    width: 34px; height: 34px;
+    background: radial-gradient(circle at 35% 30%, #fff, #dbe8f5);
+    border-radius: 50%;
+    margin: 0 auto;
+  }
+
+  .snowman .sm-head {
+    width: 22px; height: 22px;
+    background: radial-gradient(circle at 35% 30%, #fff, #e8f2fb);
+    border-radius: 50%;
+    margin: -6px auto 0;
+    position: relative;
+  }
+
+  /* Морковка */
+  .snowman .sm-head::before {
+    content: '';
+    position: absolute;
+    top: 9px; left: 16px;
+    width: 10px; height: 4px;
+    background: #ff9800;
+    border-radius: 2px;
+    transform: rotate(12deg);
+  }
+
+  /* Глазки-угольки */
+  .snowman .sm-head::after {
+    content: '👁 👁';
+    font-size: 7px;
+    position: absolute;
+    top: 2px; left: 3px;
+    letter-spacing: 1px;
+  }
+
+  /* Ведро на голове */
+  .snowman .sm-hat {
+    width: 18px; height: 10px;
+    background: #37474f;
+    margin: 0 auto -4px;
+    border-radius: 3px 3px 0 0;
   }
 
   /* ===== СТАТУС ===== */
   .status-bar {
-    margin: 35px auto 0;
+    margin: 45px auto 0;
     max-width: 620px;
     padding: 15px 20px;
     background: rgba(0,0,0,.55);
@@ -306,7 +561,7 @@
   <h1 id="pageTitle">🎄 Адвент-Ёлка 🎄</h1>
   <p class="subtitle" id="pageSubtitle">Открывай шарики — внутри волшебство!</p>
 
-  <!-- ===== СЧЁТЧИК ДО НОВОГО ГОДА ===== -->
+  <!-- ===== ЗИМНИЙ СЧЁТЧИК ===== -->
   <div class="countdown">
     <div class="cd-cell"><div class="cd-num" id="cdDays">0</div><div class="cd-label">дней</div></div>
     <div class="cd-cell"><div class="cd-num" id="cdHours">0</div><div class="cd-label">часов</div></div>
@@ -324,7 +579,45 @@
     <div class="star">⭐</div>
     <div class="tree" id="tree"></div>
     <div class="trunk"></div>
-    <div class="ground"></div>
+
+    <div class="ground">
+      <div class="drift d1"></div>
+      <div class="drift d2"></div>
+      <div class="drift d3"></div>
+      <div class="drift d4"></div>
+
+      <!-- Снеговик -->
+      <div class="snowman">
+        <div class="sm-hat"></div>
+        <div class="sm-head"></div>
+        <div class="sm-body"></div>
+      </div>
+
+      <!-- Ребята -->
+      <div class="kids-layer">
+        <div class="kid run k1">
+          <div class="kid-head"></div>
+          <div class="kid-body"></div>
+          <div class="kid-legs"><span></span><span></span></div>
+        </div>
+        <div class="kid throw k2">
+          <div class="kid-head"></div>
+          <div class="kid-body"></div>
+          <div class="kid-legs"><span></span><span></span></div>
+        </div>
+        <div class="kid run k3">
+          <div class="kid-head"></div>
+          <div class="kid-body"></div>
+          <div class="kid-legs"><span></span><span></span></div>
+        </div>
+
+        <!-- Летящие снежки (дуга туда и обратно) -->
+        <div class="snowball"></div>
+        <div class="snowball rev"></div>
+        <div class="splash sp1"></div>
+        <div class="splash sp2"></div>
+      </div>
+    </div>
   </div>
 
   <div class="status-bar">
@@ -356,7 +649,7 @@
 
   const TREE_W = 480;
   const TREE_H = 620;
-  const ROWS = [2, 3, 5, 6, 7, 8]; // 2+3+5+6+7+8 = 31 шарик
+  const ROWS = [2, 3, 5, 6, 7, 8];
 
   let currentTheme = 'theme-zelda';
   let openedCount = 0;
@@ -365,22 +658,9 @@
   const msg = document.getElementById('msg');
 
   // ===== СЧЁТЧИК ДО НОВОГО ГОДА =====
-  function nextNewYear() {
-    const now = new Date();
-    // Если сейчас январь и Новый год уже прошёл — цель следующий год
-    let year = now.getFullYear();
-    const target = new Date(year + 1, 0, 1, 0, 0, 0);
-    if (now.getMonth() === 0 && now.getDate() === 1) {
-      // Сам Новый год!
-      return null; // особый случай
-    }
-    return target;
-  }
-
   function tickCountdown() {
     const now = new Date();
 
-    // Если уже 1 января — праздник!
     if (now.getMonth() === 0 && now.getDate() === 1) {
       document.getElementById('cdDays').textContent = '🎉';
       document.getElementById('cdHours').textContent = 'С';
@@ -393,27 +673,18 @@
     let diff = target - now;
     if (diff < 0) diff = 0;
 
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor(diff / (1000 * 60 * 60)) % 24;
-    const mins = Math.floor(diff / (1000 * 60)) % 60;
-    const secs = Math.floor(diff / 1000) % 60;
-
-    document.getElementById('cdDays').textContent = days;
-    document.getElementById('cdHours').textContent = hours;
-    document.getElementById('cdMins').textContent = mins;
-    document.getElementById('cdSecs').textContent = secs;
+    document.getElementById('cdDays').textContent = Math.floor(diff / 86400000);
+    document.getElementById('cdHours').textContent = Math.floor(diff / 3600000) % 24;
+    document.getElementById('cdMins').textContent = Math.floor(diff / 60000) % 60;
+    document.getElementById('cdSecs').textContent = Math.floor(diff / 1000) % 60;
   }
 
   tickCountdown();
-  setInterval(tickCountdown, 1000); // обновление каждую секунду
+  setInterval(tickCountdown, 1000);
 
-  // Сегодняшний номер дня (для подсветки шарика)
   function todayAdventNumber() {
     const now = new Date();
-    if (now.getMonth() === 11) { // декабрь (месяцы с 0)
-      return now.getDate(); // 1..31
-    }
-    return null; // сейчас не декабрь
+    return now.getMonth() === 11 ? now.getDate() : null;
   }
 
   // ===== ПЕРЕМЕШИВАНИЕ =====
@@ -507,7 +778,7 @@
 
     const t = themes[currentTheme];
     const scale = tree.clientWidth / TREE_W;
-    const todayNum = todayAdventNumber(); // чей сегодня день
+    const todayNum = todayAdventNumber();
 
     buildGarlands(scale, t.garlandColors);
 
