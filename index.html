@@ -78,7 +78,6 @@
     overflow: visible;
   }
 
-  /* Иней-кайма внутри таблички */
   .cd-cell::after {
     content: '';
     position: absolute;
@@ -88,7 +87,6 @@
     pointer-events: none;
   }
 
-  /* Сугроб на табличке */
   .cd-cell::before {
     content: '';
     position: absolute;
@@ -121,7 +119,6 @@
     color: #dfe9ff;
   }
 
-  /* Подсветка «сегодняшнего» шарика */
   .ball.today .front {
     border: 3px solid #fff;
     animation: todayPulse 1.4s infinite;
@@ -172,7 +169,7 @@
   /* ===== СЦЕНА ===== */
   .scene {
     position: relative;
-    max-width: 700px;
+    max-width: 860px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -205,6 +202,7 @@
       linear-gradient(180deg, var(--needle1), var(--needle2));
     clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
     box-shadow: 0 20px 40px rgba(0,0,0,.6);
+    z-index: 3;
   }
 
   .tree .wires {
@@ -294,51 +292,152 @@
     background: linear-gradient(180deg, #7a4a24, var(--trunk));
     border-radius: 6px 6px 2px 2px;
     box-shadow: 0 6px 12px rgba(0,0,0,.6);
-    z-index: 1;
+    z-index: 2;
   }
 
   /* ===== ЗЕМЛЯ ===== */
   .ground {
     position: relative;
-    width: min(700px, 100vw);
-    height: 44px;
+    width: min(860px, 100vw);
+    height: 150px;
     background: linear-gradient(180deg, #f4f9ff, #dce9fa);
-    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-    filter: blur(1px);
+    border-radius: 50% 50% 0 0 / 26px 26px 0 0;
     margin-top: -10px;
-    z-index: 0;
+    z-index: 1;
   }
 
-  /* Большие сугробы по краям */
   .drift {
     position: absolute;
     background: #f4f9ff;
     border-radius: 50%;
     filter: blur(1px);
-    z-index: 1;
   }
-  .drift.d1 { width: 180px; height: 70px; left: 0;   bottom: -18px; }
-  .drift.d2 { width: 150px; height: 60px; right: 0;  bottom: -14px; }
-  .drift.d3 { width: 110px; height: 46px; left: 22%; bottom: -10px; opacity: .8; }
-  .drift.d4 { width: 120px; height: 50px; right: 24%;bottom: -12px; opacity: .8; }
+  .drift.d1 { width: 180px; height: 70px; left: 0;    bottom: -20px; }
+  .drift.d2 { width: 150px; height: 60px; right: 0;   bottom: -16px; }
+  .drift.d3 { width: 110px; height: 46px; left: 22%;  bottom: -10px; opacity: .8; }
+  .drift.d4 { width: 120px; height: 50px; right: 22%; bottom: -12px; opacity: .8; }
 
-  /* ===== РЕБЯТА НА ПЛОЩАДКЕ ===== */
-  .kids-layer {
+  /* ===== ГОРКА С САНОЧКАМИ ===== */
+  .hill {
     position: absolute;
-    inset: auto 0 -40px 0;
+    left: 0;
+    bottom: 0;
+    width: 190px;
     height: 130px;
-    z-index: 6;
+    z-index: 2;
     pointer-events: none;
   }
 
+  /* Сама горка — наклонный снежный склон */
+  .hill .slope {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(200deg, #ffffff, #e2edf9);
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+    border-radius: 0 0 0 24px;
+    box-shadow: inset -8px 0 12px rgba(160,190,220,.35);
+  }
+
+  /* Верхушка горки — сугроб-пик */
+  .hill::before {
+    content: '';
+    position: absolute;
+    top: -14px; left: -8px;
+    width: 70px; height: 30px;
+    background: #f8fbff;
+    border-radius: 50%;
+  }
+
+  /* Саночник: ребёнок сидит на санках */
+  .sled-kid {
+    position: absolute;
+    width: 40px;
+    top: 6px; left: 4px;
+    transform-origin: center bottom;
+    animation: sledDown 4s ease-in infinite;
+  }
+
+  /* Траектория съезда: вдоль склона, с лёгким «отрывом» в конце */
+  @keyframes sledDown {
+    0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    62%  { transform: translate(128px, 108px) rotate(8deg); opacity: 1; }
+    72%  { transform: translate(158px, 120px) rotate(12deg); opacity: 1; } /* прыжок с горки */
+    86%  { transform: translate(178px, 116px) rotate(4deg); opacity: 0; } /* укатился */
+    87%  { transform: translate(0, 0) rotate(0deg); opacity: 0; }          /* снова наверх */
+    100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  }
+
+  .sled {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 34px; height: 12px;
+    z-index: 1;
+  }
+
+  /* Полозья */
+  .sled::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #c62828, #8e0000);
+    border-radius: 2px;
+  }
+  /* Загнутый нос */
+  .sled::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: -4px;
+    width: 8px; height: 8px;
+    border: 3px solid #8e0000;
+    border-left: none;
+    border-bottom: none;
+    border-top-right-radius: 8px;
+  }
+
+  /* Сиденье */
+  .sled .sled-seat {
+    position: absolute;
+    bottom: 3px; left: 2px; right: 2px;
+    height: 5px;
+    background: #a0522d;
+    border-radius: 2px;
+  }
+
+  /* Сидящий ребёнок: голова + тело над санками */
+  .sled-kid .kid-head {
+    margin: 0 0 -6px 8px;
+    transform: scale(.9);
+  }
+
+  .sled-kid .kid-body {
+    width: 30px; height: 26px;
+    border-radius: 12px 12px 6px 6px;
+    background: linear-gradient(180deg, #7e57c2, #4527a0);
+    margin: 0 0 -4px 2px;
+    transform: rotate(-6deg);
+  }
+
+  /* Поднятая рука «ууп-ууп!» */
+  .sled-kid .kid-body::after {
+    content: '';
+    position: absolute;
+    top: -10px; right: -4px;
+    width: 5px; height: 16px;
+    background: #7e57c2;
+    border-radius: 3px;
+    transform: rotate(-35deg);
+  }
+
+  /* ===== РЕБЯТА ===== */
   .kid {
     position: absolute;
     bottom: 12px;
     width: 34px;
     height: 58px;
+    pointer-events: none;
   }
 
-  /* Бег: подпрыгивание + наклон */
   .kid.run { animation: run 0.7s infinite alternate ease-in-out; }
 
   @keyframes run {
@@ -346,13 +445,31 @@
     100% { transform: translateY(-8px) rotate(3deg); }
   }
 
-  /* Замах для броска */
+  /* Замах и бросок */
   .kid.throw { animation: throwAnim 1.6s infinite; }
   @keyframes throwAnim {
     0%, 55%  { transform: rotate(0deg) translateY(0); }
-    70%      { transform: rotate(-12deg) translateY(-4px); } /* замах */
-    85%      { transform: rotate(10deg) translateY(-6px); }  /* бросок */
+    70%      { transform: rotate(-12deg) translateY(-4px); }
+    85%      { transform: rotate(10deg) translateY(-6px); }
     100%     { transform: rotate(0deg) translateY(0); }
+  }
+
+  /* Уклонение от снежка */
+  .kid.dodge { animation: dodgeAnim 1.6s infinite; }
+  @keyframes dodgeAnim {
+    0%, 60%  { transform: translateY(0) rotate(0); }
+    70%      { transform: translateY(-12px) rotate(-14deg); }
+    82%      { transform: translateY(-2px) rotate(8deg); }
+    100%     { transform: translateY(0) rotate(0); }
+  }
+
+  /* Хоровод: дети шагают, держась за руки */
+  .kid.circle {
+    animation: carouselStep 0.9s infinite alternate ease-in-out;
+  }
+  @keyframes carouselStep {
+    0%   { transform: translateY(0) rotate(-4deg); }
+    100% { transform: translateY(-6px) rotate(4deg); }
   }
 
   .kid-head {
@@ -364,7 +481,6 @@
     z-index: 2;
   }
 
-  /* Шапка */
   .kid-head::before {
     content: '';
     position: absolute;
@@ -374,7 +490,6 @@
     border-radius: 10px 10px 2px 2px;
   }
 
-  /* Помпон */
   .kid-head::after {
     content: '';
     position: absolute;
@@ -387,13 +502,13 @@
   }
 
   .kid-body {
+    position: relative;
     width: 26px; height: 32px;
     margin: 0 auto;
     border-radius: 10px 10px 4px 4px;
     box-shadow: inset 0 -4px 6px rgba(0,0,0,.2);
   }
 
-  /* Шарф */
   .kid-body::before {
     content: '';
     position: absolute;
@@ -425,16 +540,12 @@
     100% { transform: rotate(14deg); }
   }
 
-  /* Позиции ребят вокруг ёлки */
-  .kid.k1 { left: 4%;  animation-delay: 0s; }
-  .kid.k2 { right: 5%; animation-delay: .35s; }
-  .kid.k3 { left: 14%; bottom: 4px; }
-
+  /* Цвета курток участников снежного боя */
   .kid.k1 .kid-body { background: linear-gradient(180deg, #ef5350, #b71c1c); }
   .kid.k2 .kid-body { background: linear-gradient(180deg, #42a5f5, #1565c0); }
-  .kid.k3 .kid-body { background: linear-gradient(180deg, #66bb6a, #2e7d32); }
+  .kid.k4 .kid-body { background: linear-gradient(180deg, #ffa726, #e65100); }
 
-  /* Снежинки-снежки, летящие по дуге */
+  /* ===== СНЕЖКИ ===== */
   .snowball {
     position: absolute;
     width: 10px; height: 10px;
@@ -445,7 +556,6 @@
     opacity: 0;
   }
 
-  /* Дуга: слева направо */
   @keyframes throwArc {
     0%   { left: 8%;  bottom: 60px; opacity: 0; transform: scale(.6); }
     10%  { opacity: 1; }
@@ -454,7 +564,6 @@
     100% { left: 88%; bottom: 55px; opacity: 0; transform: scale(1); }
   }
 
-  /* Обратная дуга: справа налево */
   .snowball.rev { animation-name: throwArcRev; animation-delay: .8s; }
   @keyframes throwArcRev {
     0%   { left: 88%; bottom: 55px; opacity: 0; transform: scale(.6); }
@@ -464,7 +573,6 @@
     100% { left: 8%;  bottom: 60px; opacity: 0; transform: scale(1); }
   }
 
-  /* Плюх — снежок «приземляется» */
   .splash {
     position: absolute;
     width: 16px; height: 6px;
@@ -506,7 +614,6 @@
     position: relative;
   }
 
-  /* Морковка */
   .snowman .sm-head::before {
     content: '';
     position: absolute;
@@ -517,7 +624,6 @@
     transform: rotate(12deg);
   }
 
-  /* Глазки-угольки */
   .snowman .sm-head::after {
     content: '👁 👁';
     font-size: 7px;
@@ -526,12 +632,25 @@
     letter-spacing: 1px;
   }
 
-  /* Ведро на голове */
   .snowman .sm-hat {
     width: 18px; height: 10px;
     background: #37474f;
     margin: 0 auto -4px;
     border-radius: 3px 3px 0 0;
+  }
+
+  /* ===== ХОРОВОД ===== */
+  /* Два слоя: задний (за ёлкой) и передний */
+  .kids-back, .kids-front {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .kids-back  { z-index: 2; }  /* за ёлкой (ёлка z-index 3) */
+  .kids-front { z-index: 6; }  /* перед ёлкой */
+
+  .kids-front .kid, .kids-back .kid {
+    margin-left: -17px; /* центр по точке */
   }
 
   /* ===== СТАТУС ===== */
@@ -546,6 +665,8 @@
     color: var(--accent);
     min-height: 54px;
     backdrop-filter: blur(5px);
+    position: relative;
+    z-index: 7;
   }
 
   #snow-canvas {
@@ -576,6 +697,9 @@
   </div>
 
   <div class="scene">
+    <!-- Задний слой хоровода (за ёлкой) -->
+    <div class="kids-back" id="kidsBack"></div>
+
     <div class="star">⭐</div>
     <div class="tree" id="tree"></div>
     <div class="trunk"></div>
@@ -586,6 +710,16 @@
       <div class="drift d3"></div>
       <div class="drift d4"></div>
 
+      <!-- Горка с саночками -->
+      <div class="hill">
+        <div class="slope"></div>
+        <div class="sled-kid">
+          <div class="kid-head"></div>
+          <div class="kid-body"></div>
+          <div class="sled"><div class="sled-seat"></div></div>
+        </div>
+      </div>
+
       <!-- Снеговик -->
       <div class="snowman">
         <div class="sm-hat"></div>
@@ -593,9 +727,14 @@
         <div class="sm-body"></div>
       </div>
 
-      <!-- Ребята -->
-      <div class="kids-layer">
-        <div class="kid run k1">
+      <!-- Снежный бой (передний слой) -->
+      <div class="kids-front" id="battleLayer">
+        <div class="kid throw k1">
+          <div class="kid-head"></div>
+          <div class="kid-body"></div>
+          <div class="kid-legs"><span></span><span></span></div>
+        </div>
+        <div class="kid dodge k4">
           <div class="kid-head"></div>
           <div class="kid-body"></div>
           <div class="kid-legs"><span></span><span></span></div>
@@ -605,19 +744,16 @@
           <div class="kid-body"></div>
           <div class="kid-legs"><span></span><span></span></div>
         </div>
-        <div class="kid run k3">
-          <div class="kid-head"></div>
-          <div class="kid-body"></div>
-          <div class="kid-legs"><span></span><span></span></div>
-        </div>
 
-        <!-- Летящие снежки (дуга туда и обратно) -->
         <div class="snowball"></div>
         <div class="snowball rev"></div>
         <div class="splash sp1"></div>
         <div class="splash sp2"></div>
       </div>
     </div>
+
+    <!-- Передний слой хоровода -->
+    <div class="kids-front" id="kidsFront"></div>
   </div>
 
   <div class="status-bar">
@@ -815,6 +951,69 @@
       tree.appendChild(ball);
     });
   }
+
+  // ===== ХОРОВОД ВОКРУГ ЁЛКИ =====
+  const kidsBack = document.getElementById('kidsBack');
+  const kidsFront = document.getElementById('kidsFront');
+
+  const CAROUSEL_KIDS = ['#ef5350', '#42a5f5', '#66bb6a', '#ffa726', '#ab47bc'];
+  const carouselKids = [];
+
+  function makeKid(color, circle) {
+    const kid = document.createElement('div');
+    kid.className = 'kid circle';
+    kid.innerHTML = `
+      <div class="kid-head"></div>
+      <div class="kid-body"></div>
+      <div class="kid-legs"><span></span><span></span></div>`;
+    kid.querySelector('.kid-body').style.background =
+      `linear-gradient(180deg, ${color}, ${color}88)`;
+    kid.style.animationDelay = (Math.random() * 0.9).toFixed(2) + 's';
+    return kid;
+  }
+
+  // Пять ребят кружатся по эллипсу вокруг основания ёлки
+  const CAROUSEL_N = 5;
+  for (let i = 0; i < CAROUSEL_N; i++) {
+    const kid = makeKid(CAROUSEL_KIDS[i]);
+    carouselKids.push({ el: kid, phase: (i / CAROUSEL_N) * Math.PI * 2 });
+    kidsFront.appendChild(kid);
+  }
+
+  function updateCarousel(ts) {
+    const scene = document.querySelector('.scene');
+    const sw = scene.clientWidth;
+    const sh = scene.clientHeight;
+    const cx = sw / 2;
+    const baseY = sh - 20;          // нижняя точка орбиты (перед ёлкой)
+    const Rx = Math.min(300, sw * 0.42); // горизонтальный радиус
+    const Ry = 46;                  // «глубина» орбиты
+
+    carouselKids.forEach(k => {
+      k.phase += 0.008; // скорость кружения
+      const a = k.phase;
+      const x = cx + Rx * Math.cos(a);
+      const depth = Math.sin(a); // +1 = перед ёлкой, -1 = за ёлкой
+      const y = baseY - (depth + 1) / 2 * Ry * 2 + 10;
+
+      k.el.style.left = x + 'px';
+      k.el.style.bottom = 'auto';
+      k.el.style.top = (y - 58) + 'px';
+
+      // Псевдо-3D: дальние меньше и выше
+      const s = 0.72 + (depth + 1) / 2 * 0.35;
+      k.el.style.transform = `scale(${s.toFixed(3)})`;
+      k.el.style.transformOrigin = 'center bottom';
+
+      // Перекладываем между слоями: за ёлкой / перед ёлкой
+      const target = depth < 0 ? kidsBack : kidsFront;
+      if (k.el.parentElement !== target) target.appendChild(k.el);
+      k.el.style.zIndex = depth > 0 ? Math.round(3 + depth * 3) : 1;
+    });
+
+    requestAnimationFrame(updateCarousel);
+  }
+  requestAnimationFrame(updateCarousel);
 
   // ===== ПЕРЕКЛЮЧЕНИЕ ТЕМ =====
   document.querySelectorAll('.controls .btn[data-theme]').forEach(btn => {
