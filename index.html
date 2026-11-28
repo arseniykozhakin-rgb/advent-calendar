@@ -351,16 +351,16 @@
   }
   .drift.d1 { width: 200px; height: 76px; left: 6%;    bottom: -20px; }
   .drift.d2 { width: 170px; height: 64px; right: 6%;   bottom: -16px; }
-  .drift.d3 { width: 120px; height: 48px; left: 34%;   bottom: -10px; opacity: .8; }
-  .drift.d4 { width: 130px; height: 54px; right: 36%;  bottom: -12px; opacity: .8; }
+  .drift.d3 { width: 120px; height: 48px; left: 44%;   bottom: -10px; opacity: .8; }
+  .drift.d4 { width: 130px; height: 54px; left: 56%;   bottom: -12px; opacity: .8; }
 
   /* ===== ГОРКА: ЛЕВЫЙ УГОЛ ===== */
   .hill {
     position: absolute;
     left: 0;
     bottom: 0;
-    width: min(300px, 26vw);
-    height: 190px;
+    width: min(280px, 24vw);
+    height: 185px;
     z-index: 2;
     pointer-events: none;
   }
@@ -409,9 +409,9 @@
 
   @keyframes sledDown {
     0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
-    58%  { transform: translate(200px, 152px) rotate(8deg); opacity: 1; }
-    70%  { transform: translate(244px, 168px) rotate(14deg); opacity: 1; }
-    84%  { transform: translate(268px, 164px) rotate(6deg); opacity: 0; }
+    58%  { transform: translate(186px, 148px) rotate(8deg); opacity: 1; }
+    70%  { transform: translate(226px, 164px) rotate(14deg); opacity: 1; }
+    84%  { transform: translate(248px, 160px) rotate(6deg); opacity: 0; }
     86%  { transform: translate(0, 0) rotate(0deg); opacity: 0; }
     90%  { transform: translate(0, 0) rotate(0deg); opacity: 1; }
     100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
@@ -479,63 +479,82 @@
   .sled-kid.s2 .kid-body { background: linear-gradient(180deg, #ec407a, #ad1457); }
   .sled-kid.s3 .kid-body { background: linear-gradient(180deg, #26c6da, #00838f); }
 
-  /* ===== СНЕЖНАЯ КРЕПОСТЬ ===== */
+  /* ===== ДВЕ МАЛЕНЬКИЕ КРЕПОСТИ ===== */
   .fort {
     position: absolute;
-    right: 0;
-    bottom: 4px;
-    width: min(240px, 24vw);
+    width: 150px;
     z-index: 4;
     pointer-events: none;
   }
+  .fort-left  { left: 26%; bottom: 2px; }
+  .fort-right { right: 1%; bottom: 2px; }
 
   .fort .wall {
     position: relative;
-    height: 58px;
+    height: 48px;
     background:
-      repeating-linear-gradient(0deg, rgba(140,170,200,.22) 0 1.5px, transparent 1.5px 19px),
-      repeating-linear-gradient(90deg, rgba(140,170,200,.22) 0 1.5px, transparent 1.5px 41px),
+      repeating-linear-gradient(0deg, rgba(140,170,200,.22) 0 1.5px, transparent 1.5px 16px),
+      repeating-linear-gradient(90deg, rgba(140,170,200,.22) 0 1.5px, transparent 1.5px 34px),
       linear-gradient(180deg, #ffffff 0%, #e8f0fa 60%, #cfdff0 100%);
     border-radius: 6px 6px 4px 4px;
     box-shadow:
-      inset 0 10px 14px rgba(160,190,220,.45),
-      inset 0 -6px 8px rgba(120,150,185,.35),
-      0 5px 10px rgba(0,0,0,.2);
+      inset 0 8px 12px rgba(160,190,220,.45),
+      inset 0 -5px 7px rgba(120,150,185,.35),
+      0 4px 8px rgba(0,0,0,.2);
   }
 
   .fort .wall::before {
     content: '';
     position: absolute;
-    top: -13px; left: 0; right: 0;
-    height: 13px;
-    background: repeating-linear-gradient(90deg, #ffffff 0 26px, transparent 26px 44px);
+    top: -11px; left: 0; right: 0;
+    height: 11px;
+    background: repeating-linear-gradient(90deg, #ffffff 0 22px, transparent 22px 38px);
   }
 
   .fort .wall::after {
     content: '';
     position: absolute;
-    top: -16px; left: 2%; right: 2%;
-    height: 7px;
+    top: -14px; left: 2%; right: 2%;
+    height: 6px;
     background: #fbfdff;
     border-radius: 6px;
     filter: blur(1px);
   }
 
+  /* Флажок команды над крепостью */
+  .flag {
+    position: absolute;
+    top: -40px;
+    width: 3px; height: 24px;
+    background: #5a4a3a;
+  }
+  .flag::after {
+    content: '';
+    position: absolute;
+    left: 3px; top: 1px;
+    width: 18px; height: 11px;
+    background: var(--flagc, #c62828);
+    clip-path: polygon(0 0, 100% 25%, 0 50%, 100% 75%, 0 100%);
+  }
+  .fort-left  .flag { right: 12px; }
+  .fort-right .flag { left: 12px; }
+
   .peeker {
     position: absolute;
-    bottom: 52px;
+    bottom: 44px;
     width: 24px;
-    transform: translateY(26px);
-    animation: peek 3.2s infinite ease-in-out;
+    transform: translateY(22px);
+    animation: peek 3.4s infinite ease-in-out;
   }
-  .peeker.p1 { left: 20px; }
-  .peeker.p2 { left: 96px;  animation-delay: -1.1s; }
-  .peeker.p3 { left: 172px; animation-delay: -2.2s; }
+  .peeker.p1 { left: 18px; }
+  .peeker.p2 { left: 78px;  animation-delay: -1.7s; }
+  .peeker.p3 { left: 18px;  animation-delay: -0.8s; }
+  .peeker.p4 { left: 78px;  animation-delay: -2.5s; }
 
   @keyframes peek {
-    0%, 52%  { transform: translateY(26px); }
+    0%, 52%  { transform: translateY(22px); }
     68%, 86% { transform: translateY(0); }
-    100%     { transform: translateY(26px); }
+    100%     { transform: translateY(22px); }
   }
 
   .p-head {
@@ -568,113 +587,9 @@
   /* ===== РЕБЯТА ===== */
   .kid {
     position: absolute;
-    bottom: 12px;
     width: 34px;
     height: 58px;
     pointer-events: none;
-  }
-
-  .kid.stand { animation: idleBob 2.2s infinite alternate ease-in-out; }
-  @keyframes idleBob {
-    0%   { transform: translateY(0); }
-    100% { transform: translateY(-4px); }
-  }
-
-  .kid.dodgeFort { animation: dodgeFortAnim 2.1s infinite; }
-  @keyframes dodgeFortAnim {
-    0%, 78%  { transform: translateY(0) rotate(0); }
-    86%      { transform: translate(-16px, -12px) rotate(-12deg); }
-    96%      { transform: translate(-2px, -2px) rotate(4deg); }
-    100%     { transform: translateY(0) rotate(0); }
-  }
-
-  .kid.hit { animation: hitShake .45s ease-out; }
-  @keyframes hitShake {
-    0%   { transform: translate(0,0) rotate(0); }
-    25%  { transform: translate(-7px,-6px) rotate(-14deg); }
-    55%  { transform: translate(5px,0) rotate(9deg); }
-    80%  { transform: translate(-3px,-2px) rotate(-5deg); }
-    100% { transform: translate(0,0) rotate(0); }
-  }
-
-  /* ===== ЛЕЖАЩИЕ НА ПОЛЕ ===== */
-  .kid.lie {
-    bottom: 16px;
-    transform: rotate(-90deg);
-    transform-origin: 50% 92%;
-    animation: lieWiggle 5s infinite ease-in-out;
-  }
-
-  @keyframes lieWiggle {
-    0%, 100% { transform: rotate(-90deg) translateY(0); }
-    50%      { transform: rotate(-88deg) translateY(-2px); }
-  }
-
-  /* Снежная глыба на груди лежащего */
-  .lump {
-    display: none;
-    position: absolute;
-    top: 34%; left: 22%;
-    width: 15px; height: 9px;
-    background: radial-gradient(circle at 35% 30%, #fff, #dcebfa);
-    border-radius: 50%;
-    box-shadow: 0 1px 3px rgba(120,150,185,.5);
-    z-index: 4;
-  }
-  .lie .lump, .down .lump { display: block; }
-
-  /* Мини-сугроб под лежащим */
-  .lie::after, .down::after {
-    content: '';
-    position: absolute;
-    bottom: -4px; left: 6%;
-    width: 30px; height: 9px;
-    background: radial-gradient(ellipse, rgba(210,228,248,.9), transparent 75%);
-    border-radius: 50%;
-    filter: blur(1px);
-  }
-
-  /* ===== СИДЯЩИЕ ===== */
-  .kid.sit {
-    height: 44px;
-    bottom: 6px;
-    animation: idleBob 2.6s infinite alternate ease-in-out;
-  }
-
-  /* Ноги вытянуты вперёд */
-  .sit .kid-legs {
-    position: absolute;
-    right: -14px;
-    bottom: 1px;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .sit .kid-legs span {
-    width: 15px; height: 7px;
-    border-radius: 0 4px 4px 0;
-    animation: none;
-  }
-
-  /* Падение сидящего после попадания */
-  .kid.sit.fall { animation: sitFall .55s ease-in forwards; }
-  @keyframes sitFall {
-    0%   { transform: rotate(0) translateY(0); }
-    60%  { transform: rotate(-50deg) translateY(6px); }
-    100% { transform: rotate(-86deg) translateY(12px); }
-  }
-
-  /* Уже упал — лежит и ждёт */
-  .kid.sit.down {
-    animation: none;
-    transform: rotate(-86deg) translateY(12px);
-    transform-origin: 50% 92%;
-  }
-
-  /* Подъём обратно */
-  .kid.sit.getup { animation: sitGetup .7s ease-out forwards; }
-  @keyframes sitGetup {
-    0%   { transform: rotate(-86deg) translateY(12px); }
-    100% { transform: rotate(0) translateY(0); }
   }
 
   .kid-head {
@@ -779,16 +694,122 @@
     width: 7px; height: 14px;
     background: #35495e;
     border-radius: 2px 2px 1px 1px;
+    animation: legs .5s infinite alternate;
+  }
+  .kid-legs span:last-child { animation-delay: .25s; }
+
+  @keyframes legs {
+    0%   { transform: rotate(-14deg); }
+    100% { transform: rotate(14deg); }
   }
 
-  .kid-legs span::after {
+  /* ===== ЛЕЖАЩИЕ НА ПОЛЕ ===== */
+  .kid.lie {
+    transform: rotate(-90deg);
+    transform-origin: 50% 92%;
+    animation: lieWiggle 5s infinite ease-in-out;
+  }
+
+  @keyframes lieWiggle {
+    0%, 100% { transform: rotate(-90deg) translateY(0); }
+    50%      { transform: rotate(-88deg) translateY(-2px); }
+  }
+
+  /* Вздрогнуть от попадания (лёжа) */
+  .kid.lie.jolt { animation: lieJolt .5s ease-out; }
+  @keyframes lieJolt {
+    0%   { transform: rotate(-90deg); }
+    30%  { transform: rotate(-97deg) translateY(-4px); }
+    60%  { transform: rotate(-84deg) translateY(1px); }
+    100% { transform: rotate(-90deg); }
+  }
+
+  /* Снежная глыба на груди упавшего */
+  .lump {
+    display: none;
+    position: absolute;
+    top: 34%; left: 22%;
+    width: 15px; height: 9px;
+    background: radial-gradient(circle at 35% 30%, #fff, #dcebfa);
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(120,150,185,.5);
+    z-index: 4;
+  }
+  .lie .lump, .down .lump { display: block; }
+
+  /* Мини-сугроб под лежащим */
+  .lie::after, .down::after {
     content: '';
     position: absolute;
-    margin-top: 10px;
-    margin-left: -1px;
-    width: 9px; height: 5px;
-    background: #22283a;
-    border-radius: 3px 3px 2px 2px;
+    bottom: -4px; left: 6%;
+    width: 30px; height: 9px;
+    background: radial-gradient(ellipse, rgba(210,228,248,.9), transparent 75%);
+    border-radius: 50%;
+    filter: blur(1px);
+  }
+
+  /* ===== СИДЯЩИЕ ===== */
+  .kid.sit {
+    height: 44px;
+    bottom: 12px;
+    animation: idleBob 2.6s infinite alternate ease-in-out;
+  }
+
+  @keyframes idleBob {
+    0%   { transform: translateY(0); }
+    100% { transform: translateY(-3px); }
+  }
+
+  /* Ноги вытянуты вперёд */
+  .sit .kid-legs {
+    position: absolute;
+    right: -14px;
+    bottom: 1px;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .sit .kid-legs span {
+    width: 15px; height: 7px;
+    border-radius: 0 4px 4px 0;
+    animation: none;
+  }
+
+  /* Падение сидящего: навзничь именно его */
+  .kid.sit.fall { animation: sitFall .55s ease-in forwards; }
+  @keyframes sitFall {
+    0%   { transform: rotate(0) translateY(0); }
+    60%  { transform: rotate(-50deg) translateY(6px); }
+    100% { transform: rotate(-86deg) translateY(10px); }
+  }
+
+  /* Упал — лежит навзничь */
+  .kid.sit.down {
+    animation: none;
+    transform: rotate(-86deg) translateY(10px);
+    transform-origin: 50% 92%;
+  }
+
+  /* Подъём обратно */
+  .kid.sit.getup, .kid.getup { animation: kidGetup .7s ease-out forwards; }
+  @keyframes kidGetup {
+    0%   { transform: rotate(-86deg) translateY(10px); }
+    100% { transform: rotate(0) translateY(0); }
+  }
+
+  /* ===== ВЫБЕГАЮЩИЙ БОЕЦ ===== */
+  .kid.runner {
+    bottom: 16px;
+    animation: carouselStep .38s infinite alternate ease-in-out;
+  }
+  @keyframes carouselStep {
+    0%   { transform: translateY(0) rotate(-4deg); }
+    100% { transform: translateY(-7px) rotate(4deg); }
+  }
+
+  .kid.runner.down {
+    animation: none;
+    transform: rotate(-86deg) translateY(9px);
+    transform-origin: 50% 92%;
   }
 
   /* ===== СНЕЖОК И ЧАСТИЦЫ ===== */
@@ -822,69 +843,8 @@
     animation: puffFade .55s ease-out forwards;
   }
   @keyframes puffFade {
-    0%   { opacity: .95; transform: scale(.4) translateX(-4px); }
-    100% { opacity: 0;   transform: scale(1.7) translateX(6px); }
-  }
-
-  /* ===== СНЕГОВИК ===== */
-  .snowman {
-    position: absolute;
-    left: 29%;
-    bottom: 8px;
-    width: 40px;
-    z-index: 2;
-    pointer-events: none;
-  }
-
-  .snowman .sm-body {
-    width: 34px; height: 34px;
-    background: radial-gradient(circle at 35% 30%, #fff, #dbe8f5);
-    border-radius: 50%;
-    margin: 0 auto;
-    box-shadow: inset -4px -6px 8px rgba(150,180,210,.5), 0 4px 8px rgba(0,0,0,.25);
-  }
-
-  .snowman .sm-head {
-    width: 22px; height: 22px;
-    background: radial-gradient(circle at 35% 30%, #fff, #e8f2fb);
-    border-radius: 50%;
-    margin: -6px auto 0;
-    position: relative;
-    box-shadow: inset -3px -4px 6px rgba(150,180,210,.5);
-  }
-
-  .snowman .sm-head::before {
-    content: '';
-    position: absolute;
-    top: 9px; left: 16px;
-    width: 10px; height: 4px;
-    background: #ff9800;
-    border-radius: 2px;
-    transform: rotate(12deg);
-  }
-
-  .snowman .sm-head::after {
-    content: '👁 👁';
-    font-size: 7px;
-    position: absolute;
-    top: 2px; left: 3px;
-    letter-spacing: 1px;
-  }
-
-  .snowman .sm-hat {
-    width: 18px; height: 10px;
-    background: #37474f;
-    margin: 0 auto -4px;
-    border-radius: 3px 3px 0 0;
-  }
-
-  .snowman .sm-scarf {
-    width: 20px; height: 4px;
-    background: #c62828;
-    border-radius: 2px;
-    margin: -3px auto 0;
-    z-index: 3;
-    position: relative;
+    0%   { opacity: .95; transform: scale(.4); }
+    100% { opacity: 0;   transform: scale(1.7); }
   }
 
   /* ===== СТАТУС ===== */
@@ -911,7 +871,7 @@
   }
 
   @media (max-width: 760px) {
-    .fort, .battle, .hill, .snowman, .lie, .sit { display: none; }
+    .fort, .battle, .hill { display: none; }
   }
 </style>
 </head>
@@ -965,8 +925,27 @@
         </div>
       </div>
 
-      <!-- КОМАНДА ЛЕЖАЩИХ: повержены в бою, лежат на снегу -->
-      <div class="kid lie" style="left: 37%; --hat:#ef5350;">
+      <!-- КРАСНАЯ КРЕПОСТЬ — слева -->
+      <div class="fort fort-left" id="fortLeft">
+        <div class="peeker p1" style="--hat:#ef5350;"><div class="p-head"></div></div>
+        <div class="peeker p2" style="--hat:#ef9a9a;"><div class="p-head"></div></div>
+        <div class="flag" style="--flagc:#c62828;"></div>
+        <div class="wall"></div>
+      </div>
+
+      <!-- СИНЯЯ КРЕПОСТЬ — справа -->
+      <div class="fort fort-right" id="fortRight">
+        <div class="peeker p3" style="--hat:#1565c0;"><div class="p-head"></div></div>
+        <div class="peeker p4" style="--hat:#64b5f6;"><div class="p-head"></div></div>
+        <div class="flag" style="--flagc:#1565c0;"></div>
+        <div class="wall"></div>
+      </div>
+    </div>
+
+    <!-- ПОЛЕ БОЯ: между крепостями -->
+    <div class="battle" id="battle">
+      <!-- Лежащие -->
+      <div class="kid lie" id="lie1" style="left: 37%; bottom: 24px; --hat:#ef5350;">
         <div class="kid-head"><span class="kid-eyes">× ×</span></div>
         <div class="kid-body" style="background: linear-gradient(180deg, #ef5350, #b71c1c);">
           <div class="kid-arms"><span></span><span></span></div>
@@ -974,15 +953,7 @@
         <div class="kid-legs"><span></span><span></span></div>
         <div class="lump"></div>
       </div>
-      <div class="kid lie" style="left: 45%; --hat:#42a5f5;">
-        <div class="kid-head"><span class="kid-eyes">× ×</span></div>
-        <div class="kid-body" style="background: linear-gradient(180deg, #42a5f5, #1565c0);">
-          <div class="kid-arms"><span></span><span></span></div>
-        </div>
-        <div class="kid-legs"><span></span><span></span></div>
-        <div class="lump"></div>
-      </div>
-      <div class="kid lie" style="left: 60%; --hat:#26c6da;">
+      <div class="kid lie" id="lie2" style="left: 47%; bottom: 22px; --hat:#26c6da;">
         <div class="kid-head"><span class="kid-eyes">× ×</span></div>
         <div class="kid-body" style="background: linear-gradient(180deg, #26c6da, #00838f);">
           <div class="kid-arms"><span></span><span></span></div>
@@ -991,8 +962,8 @@
         <div class="lump"></div>
       </div>
 
-      <!-- КОМАНДА СИДЯЩИХ: отдыхают на снегу между крепостью и ёлкой -->
-      <div class="kid sit" id="sit1" style="left: 41%; --hat:#ab47bc;">
+      <!-- Сидящие -->
+      <div class="kid sit" id="sit1" style="left: 40.5%; bottom: 12px; --hat:#ab47bc;">
         <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
         <div class="kid-body" style="background: linear-gradient(180deg, #ce93d8, #6a1b9a);">
           <div class="kid-arms"><span></span><span></span></div>
@@ -1000,78 +971,13 @@
         <div class="kid-legs"><span></span><span></span></div>
         <div class="lump"></div>
       </div>
-      <div class="kid sit" id="sit2" style="left: 47%; --hat:#66bb6a;">
+      <div class="kid sit" id="sit2" style="left: 51%; bottom: 10px; --hat:#66bb6a;">
         <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
         <div class="kid-body" style="background: linear-gradient(180deg, #9ccc65, #558b2f);">
           <div class="kid-arms"><span></span><span></span></div>
         </div>
         <div class="kid-legs"><span></span><span></span></div>
         <div class="lump"></div>
-      </div>
-      <div class="kid sit" id="sit3" style="left: 52%; --hat:#ffa726;">
-        <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
-        <div class="kid-body" style="background: linear-gradient(180deg, #ffcc80, #e65100);">
-          <div class="kid-arms"><span></span><span></span></div>
-        </div>
-        <div class="kid-legs"><span></span><span></span></div>
-        <div class="lump"></div>
-      </div>
-
-      <!-- Зрители -->
-      <div class="kid stand" style="left: 17%; bottom: 16px; --hat:#00897b;">
-        <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
-        <div class="kid-body" style="background: linear-gradient(180deg, #26a69a, #00695c);">
-          <div class="kid-arms"><span></span><span></span></div>
-        </div>
-        <div class="kid-legs"><span></span><span></span></div>
-      </div>
-      <div class="kid stand" style="left: 66%; bottom: 16px; --hat:#7cb342;">
-        <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
-        <div class="kid-body" style="background: linear-gradient(180deg, #9ccc65, #558b2f);">
-          <div class="kid-arms"><span></span><span></span></div>
-        </div>
-        <div class="kid-legs"><span></span><span></span></div>
-      </div>
-      <div class="kid stand" style="right: 20%; bottom: 16px; --hat:#8e24aa;">
-        <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
-        <div class="kid-body" style="background: linear-gradient(180deg, #ce93d8, #6a1b9a);">
-          <div class="kid-arms"><span></span><span></span></div>
-        </div>
-        <div class="kid-legs"><span></span><span></span></div>
-      </div>
-
-      <!-- Снеговик и его лепщик -->
-      <div class="snowman">
-        <div class="sm-hat"></div>
-        <div class="sm-head"></div>
-        <div class="sm-scarf"></div>
-        <div class="sm-body"></div>
-      </div>
-      <div class="kid stand" style="left: 27.5%; bottom: 6px; --hat:#f06292;">
-        <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
-        <div class="kid-body" style="background: linear-gradient(180deg, #f48fb1, #ad1457);">
-          <div class="kid-arms"><span></span><span></span></div>
-        </div>
-        <div class="kid-legs"><span></span><span></span></div>
-      </div>
-
-      <!-- КРЕПОСТЬ — правый угол -->
-      <div class="fort">
-        <div class="peeker p1" style="--hat:#c62828;"><div class="p-head"></div></div>
-        <div class="peeker p2" style="--hat:#1565c0;"><div class="p-head"></div></div>
-        <div class="peeker p3" style="--hat:#e65100;"><div class="p-head"></div></div>
-        <div class="wall"></div>
-      </div>
-    </div>
-
-    <!-- Бой: снежки летят из крепости, при попадании разлетаются на частицы -->
-    <div class="battle" id="battle">
-      <div class="kid dodgeFort" id="targetKid" style="left: 55%; bottom: 56px; --hat:#f9a825;">
-        <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
-        <div class="kid-body" style="background: linear-gradient(180deg, #ffee58, #f9a825);">
-          <div class="kid-arms"><span></span><span></span></div>
-        </div>
-        <div class="kid-legs"><span></span><span></span></div>
       </div>
     </div>
   </div>
@@ -1114,7 +1020,8 @@
   const msg = document.getElementById('msg');
   const scene = document.querySelector('.scene');
   const battle = document.getElementById('battle');
-  const targetKid = document.getElementById('targetKid');
+  const fortLeft = document.getElementById('fortLeft');
+  const fortRight = document.getElementById('fortRight');
 
   // ===== ЗВЁЗДНОЕ НЕБО И ЛУНА =====
   const sky = document.createElement('div');
@@ -1309,28 +1216,36 @@
     });
   }
 
-  // ===== СНЕЖКОВЫЙ БОЙ =====
-  const THROWER_XS = [-60, -134, -210];
-  const THROW_Y = 100;
-  const TARGET_X_FRAC = 0.555;
-  const TARGET_Y = 92;
+  // ===== СНЕЖКОВЫЙ БОЙ: ДВЕ КРЕПОСТИ =====
+  // Мишени: 2 сидящих, 2 лежащих и выбегающие бойцы
+  const FIELD = [
+    { el: document.getElementById('lie1'), type: 'lie', xFrac: 0.385, aimY: 36 },
+    { el: document.getElementById('lie2'), type: 'lie', xFrac: 0.485, aimY: 34 },
+    { el: document.getElementById('sit1'), type: 'sit', xFrac: 0.420, aimY: 46 },
+    { el: document.getElementById('sit2'), type: 'sit', xFrac: 0.525, aimY: 44 }
+  ];
+
+  // Геометрия крепостей в пикселях сцены
+  const geoms = { sw: 0, fLExit: 0, fREntr: 0 };
+
+  function refreshGeoms() {
+    const sw = scene.clientWidth;
+    const sRect = scene.getBoundingClientRect();
+    const rl = fortLeft.getBoundingClientRect();
+    const rr = fortRight.getBoundingClientRect();
+    geoms.sw = sw;
+    geoms.fLExit = rl.right - sRect.left - 14;  // правый край левой крепости
+    geoms.fREntr  = rr.left - sRect.left + 14;  // левый край правой крепости
+  }
+  refreshGeoms();
+  window.addEventListener('resize', refreshGeoms);
 
   const projectiles = [];
   const particles = [];
   let lastTime = performance.now();
 
-  // Сидящие — их может «уронить» снежок
-  const sitters = [
-    document.getElementById('sit1'),
-    document.getElementById('sit2'),
-    document.getElementById('sit3')
-  ];
-
-  function launchSnowball() {
-    const sw = scene.clientWidth;
-
-    const startX = sw + THROWER_XS[Math.floor(Math.random() * THROWER_XS.length)];
-    const endX = sw * TARGET_X_FRAC;
+  function launchSnowball(startX, startY, target) {
+    const endX = target.xFrac * geoms.sw;
 
     const el = document.createElement('div');
     el.className = 'snowball';
@@ -1339,11 +1254,11 @@
     projectiles.push({
       el,
       startX, endX,
-      startY: THROW_Y,
-      endY: TARGET_Y,
+      startY, endY: target.aimY,
       t: 0,
-      dur: 1.05 + Math.random() * 0.2,
-      trailTimer: 0
+      dur: 0.9 + Math.random() * 0.3,
+      trailTimer: 0,
+      target
     });
   }
 
@@ -1355,14 +1270,14 @@
       if (p.t >= 1) {
         p.el.remove();
         projectiles.splice(i, 1);
+        // Попал именно в ЭТУ цель!
         spawnBurst(p.endX, p.endY);
-        hitTargetKid();
-        knockDownSitter();
+        resolveHit(p.target);
         continue;
       }
 
       const x = p.startX + (p.endX - p.startX) * p.t;
-      const arc = Math.sin(Math.PI * p.t) * 72;
+      const arc = Math.sin(Math.PI * p.t) * (60 + Math.abs(p.endX - p.startX) * 0.12);
       const y = p.startY + (p.endY - p.startY) * p.t + arc;
 
       p.el.style.left = (x - 5) + 'px';
@@ -1376,6 +1291,174 @@
     }
   }
 
+  // Кидок из крепости: цель на противоположной стороне
+  function throwFromFort(side) {
+    const pool = availableTargets();
+    const opp = pool.filter(t => side === 'left' ? t.xFrac > 0.36 : t.xFrac < 0.56);
+    if (!opp.length) return;
+    const tgt = opp[Math.floor(Math.random() * opp.length)];
+    const startX = side === 'left' ? geoms.fLExit : geoms.fREntr;
+    launchSnowball(startX, 70, tgt);
+  }
+
+  // Все живые мишени
+  function availableTargets() {
+    const list = [];
+    for (const f of FIELD) {
+      if (f.type === 'sit' && (f.el.classList.contains('down') || f.el.classList.contains('fall'))) continue;
+      list.push(f);
+    }
+    for (const r of runners) {
+      if (r.state === 'runOut' || r.state === 'wait' || r.state === 'runBack') {
+        list.push({ type: 'runner', runner: r, xFrac: r.x / geoms.sw, aimY: 46 });
+      }
+    }
+    return list;
+  }
+
+  // ВАЖНО: падает именно тот, в кого попали
+  function resolveHit(t) {
+    if (!t) return;
+
+    if (t.type === 'sit') {
+      const el = t.el;
+      if (el.classList.contains('down') || el.classList.contains('fall')) return;
+      el.classList.remove('getup');
+      el.classList.add('fall');
+      setTimeout(() => {
+        el.classList.remove('fall');
+        el.classList.add('down');
+      }, 560);
+      setTimeout(() => {
+        el.classList.remove('down');
+        el.classList.add('getup');
+        setTimeout(() => el.classList.remove('getup'), 750);
+      }, 4200);
+    }
+
+    else if (t.type === 'lie') {
+      t.el.classList.remove('jolt');
+      void t.el.offsetWidth;
+      t.el.classList.add('jolt');
+      setTimeout(() => t.el.classList.remove('jolt'), 520);
+    }
+
+    else if (t.type === 'runner') {
+      runnerDown(t.runner);
+    }
+  }
+
+  // ===== ВЫБЕГАЮЩИЕ БОЙЦЫ =====
+  function makeRunner(side, hatColor, jacket) {
+    const el = document.createElement('div');
+    el.className = 'kid runner';
+    el.style.display = 'none';
+    el.style.setProperty('--hat', hatColor);
+    el.innerHTML = `
+      <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
+      <div class="kid-body" style="background: ${jacket};">
+        <div class="kid-arms"><span></span><span></span></div>
+      </div>
+      <div class="kid-legs"><span></span><span></span></div>
+      <div class="lump"></div>`;
+    battle.appendChild(el);
+
+    return {
+      el,
+      side,
+      dir: side === 'left' ? 1 : -1,
+      x: 0,
+      homeX: 0,
+      runX: 0,
+      state: 'hidden',
+      timers: []
+    };
+  }
+
+  const runners = [
+    makeRunner('left',  '#ef9a9a', 'linear-gradient(180deg, #ef5350, #b71c1c)'),
+    makeRunner('right', '#64b5f6', 'linear-gradient(180deg, #42a5f5, #1565c0)')
+  ];
+
+  function runnerRespawn(r) {
+    refreshGeoms();
+    r.homeX = r.side === 'left' ? geoms.fLExit : geoms.fREntr;
+    r.runX  = r.side === 'left' ? geoms.sw * 0.43 : geoms.sw * 0.46;
+    r.x = r.homeX;
+    r.state = 'runOut';
+    r.el.style.display = 'block';
+  }
+
+  function runnerDown(r) {
+    if (r.state === 'down') return;
+    r.state = 'down';
+    r.el.classList.remove('runner');
+    r.el.classList.add('down');
+
+    setTimeout(() => {
+      r.el.classList.remove('down');
+      r.el.classList.add('getup');
+      setTimeout(() => {
+        r.el.classList.remove('getup');
+        r.el.classList.add('runner');
+        r.state = 'runBack';
+      }, 750);
+    }, 2800);
+  }
+
+  // Бегун бросил снежок — в сторону противника
+  function runnerThrow(r) {
+    const pool = availableTargets().filter(t => {
+      if (t.type === 'runner' && t.runner === r) return false;
+      if (t.type === 'runner' && t.runner.side === r.side) return false;
+      return r.side === 'left' ? t.xFrac > 0.5 : t.xFrac < 0.44;
+    });
+    if (!pool.length) return;
+    const tgt = pool[Math.floor(Math.random() * pool.length)];
+    launchSnowball(r.x, 50, tgt);
+  }
+
+  // Планировщик выбегания
+  function scheduleRunner(r) {
+    const delay = 2000 + Math.random() * 3500;
+    setTimeout(() => {
+      if (r.state === 'hidden') runnerRespawn(r);
+      scheduleRunner(r);
+    }, delay);
+  }
+  scheduleRunner(runners[0]);
+  scheduleRunner(runners[1]);
+
+  // Обстрел из крепостей
+  function fortFireLoop() {
+    throwFromFort(Math.random() < 0.5 ? 'left' : 'right');
+    setTimeout(fortFireLoop, 1100 + Math.random() * 900);
+  }
+  setTimeout(fortFireLoop, 900);
+
+  function updateRunners(dt) {
+    for (const r of runners) {
+      if (r.state === 'runOut') {
+        r.x += r.dir * 62 * dt;
+        if (Math.abs(r.x - r.runX) < 6) {
+          r.state = 'wait';
+          runnerThrow(r);
+          setTimeout(() => {
+            if (r.state === 'wait') r.state = 'runBack';
+          }, 1000 + Math.random() * 600);
+        }
+      } else if (r.state === 'runBack') {
+        r.x -= r.dir * 62 * dt;
+        if (r.side === 'left' ? r.x <= r.homeX : r.x >= r.homeX) {
+          r.state = 'hidden';
+          r.el.style.display = 'none';
+        }
+      }
+      r.el.style.left = r.x + 'px';
+    }
+  }
+
+  // ===== ЧАСТИЦЫ =====
   function spawnBurst(x, y) {
     const puff = document.createElement('div');
     puff.className = 'puff';
@@ -1443,45 +1526,11 @@
     }
   }
 
-  function hitTargetKid() {
-    targetKid.classList.remove('hit');
-    void targetKid.offsetWidth;
-    targetKid.classList.add('hit');
-    setTimeout(() => targetKid.classList.remove('hit'), 500);
-  }
-
-  // Сидящего снежок валит с ног: падает, лежит, встаёт
-  function knockDownSitter() {
-    const free = sitters.filter(s => !s.classList.contains('down') && !s.classList.contains('fall'));
-    if (!free.length) return;
-
-    const victim = free[Math.floor(Math.random() * free.length)];
-
-    victim.classList.remove('getup');
-    victim.classList.add('fall');
-
-    setTimeout(() => {
-      victim.classList.remove('fall');
-      victim.classList.add('down');
-    }, 560);
-
-    setTimeout(() => {
-      victim.classList.remove('down');
-      victim.classList.add('getup');
-      setTimeout(() => victim.classList.remove('getup'), 720);
-    }, 4600);
-  }
-
-  function throwLoop() {
-    launchSnowball();
-    setTimeout(throwLoop, 1200 + Math.random() * 600);
-  }
-  setTimeout(throwLoop, 800);
-
   function gameLoop(now) {
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
     updateProjectiles(dt);
+    updateRunners(dt);
     updateParticles(dt);
     requestAnimationFrame(gameLoop);
   }
