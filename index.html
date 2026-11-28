@@ -189,7 +189,6 @@
     50%      { transform: scale(1.15) rotate(3deg); }
   }
 
-  /* Тёплое сияние вокруг ёлки — свет от гирлянд на снегу */
   .scene::before {
     content: '';
     position: absolute;
@@ -480,7 +479,7 @@
   .sled-kid.s2 .kid-body { background: linear-gradient(180deg, #ec407a, #ad1457); }
   .sled-kid.s3 .kid-body { background: linear-gradient(180deg, #26c6da, #00838f); }
 
-  /* ===== СНЕЖНАЯ КРЕПОСТЬ: ПРАВЫЙ УГОЛ ===== */
+  /* ===== СНЕЖНАЯ КРЕПОСТЬ ===== */
   .fort {
     position: absolute;
     right: 0;
@@ -589,7 +588,6 @@
     100%     { transform: translateY(0) rotate(0); }
   }
 
-  /* Вздрагивание при прямом попадании */
   .kid.hit { animation: hitShake .45s ease-out; }
   @keyframes hitShake {
     0%   { transform: translate(0,0) rotate(0); }
@@ -597,6 +595,86 @@
     55%  { transform: translate(5px,0) rotate(9deg); }
     80%  { transform: translate(-3px,-2px) rotate(-5deg); }
     100% { transform: translate(0,0) rotate(0); }
+  }
+
+  /* ===== ЛЕЖАЩИЕ НА ПОЛЕ ===== */
+  .kid.lie {
+    bottom: 16px;
+    transform: rotate(-90deg);
+    transform-origin: 50% 92%;
+    animation: lieWiggle 5s infinite ease-in-out;
+  }
+
+  @keyframes lieWiggle {
+    0%, 100% { transform: rotate(-90deg) translateY(0); }
+    50%      { transform: rotate(-88deg) translateY(-2px); }
+  }
+
+  /* Снежная глыба на груди лежащего */
+  .lump {
+    display: none;
+    position: absolute;
+    top: 34%; left: 22%;
+    width: 15px; height: 9px;
+    background: radial-gradient(circle at 35% 30%, #fff, #dcebfa);
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(120,150,185,.5);
+    z-index: 4;
+  }
+  .lie .lump, .down .lump { display: block; }
+
+  /* Мини-сугроб под лежащим */
+  .lie::after, .down::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 6%;
+    width: 30px; height: 9px;
+    background: radial-gradient(ellipse, rgba(210,228,248,.9), transparent 75%);
+    border-radius: 50%;
+    filter: blur(1px);
+  }
+
+  /* ===== СИДЯЩИЕ ===== */
+  .kid.sit {
+    height: 44px;
+    bottom: 6px;
+    animation: idleBob 2.6s infinite alternate ease-in-out;
+  }
+
+  /* Ноги вытянуты вперёд */
+  .sit .kid-legs {
+    position: absolute;
+    right: -14px;
+    bottom: 1px;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .sit .kid-legs span {
+    width: 15px; height: 7px;
+    border-radius: 0 4px 4px 0;
+    animation: none;
+  }
+
+  /* Падение сидящего после попадания */
+  .kid.sit.fall { animation: sitFall .55s ease-in forwards; }
+  @keyframes sitFall {
+    0%   { transform: rotate(0) translateY(0); }
+    60%  { transform: rotate(-50deg) translateY(6px); }
+    100% { transform: rotate(-86deg) translateY(12px); }
+  }
+
+  /* Уже упал — лежит и ждёт */
+  .kid.sit.down {
+    animation: none;
+    transform: rotate(-86deg) translateY(12px);
+    transform-origin: 50% 92%;
+  }
+
+  /* Подъём обратно */
+  .kid.sit.getup { animation: sitGetup .7s ease-out forwards; }
+  @keyframes sitGetup {
+    0%   { transform: rotate(-86deg) translateY(12px); }
+    100% { transform: rotate(0) translateY(0); }
   }
 
   .kid-head {
@@ -724,7 +802,6 @@
     pointer-events: none;
   }
 
-  /* Осколок снега при разлёте */
   .chip {
     position: absolute;
     width: 4px; height: 4px;
@@ -735,7 +812,6 @@
     pointer-events: none;
   }
 
-  /* Снежное облачко при ударе */
   .puff {
     position: absolute;
     width: 34px; height: 14px;
@@ -835,7 +911,7 @@
   }
 
   @media (max-width: 760px) {
-    .fort, .battle, .hill, .snowman { display: none; }
+    .fort, .battle, .hill, .snowman, .lie, .sit { display: none; }
   }
 </style>
 </head>
@@ -889,6 +965,58 @@
         </div>
       </div>
 
+      <!-- КОМАНДА ЛЕЖАЩИХ: повержены в бою, лежат на снегу -->
+      <div class="kid lie" style="left: 37%; --hat:#ef5350;">
+        <div class="kid-head"><span class="kid-eyes">× ×</span></div>
+        <div class="kid-body" style="background: linear-gradient(180deg, #ef5350, #b71c1c);">
+          <div class="kid-arms"><span></span><span></span></div>
+        </div>
+        <div class="kid-legs"><span></span><span></span></div>
+        <div class="lump"></div>
+      </div>
+      <div class="kid lie" style="left: 45%; --hat:#42a5f5;">
+        <div class="kid-head"><span class="kid-eyes">× ×</span></div>
+        <div class="kid-body" style="background: linear-gradient(180deg, #42a5f5, #1565c0);">
+          <div class="kid-arms"><span></span><span></span></div>
+        </div>
+        <div class="kid-legs"><span></span><span></span></div>
+        <div class="lump"></div>
+      </div>
+      <div class="kid lie" style="left: 60%; --hat:#26c6da;">
+        <div class="kid-head"><span class="kid-eyes">× ×</span></div>
+        <div class="kid-body" style="background: linear-gradient(180deg, #26c6da, #00838f);">
+          <div class="kid-arms"><span></span><span></span></div>
+        </div>
+        <div class="kid-legs"><span></span><span></span></div>
+        <div class="lump"></div>
+      </div>
+
+      <!-- КОМАНДА СИДЯЩИХ: отдыхают на снегу между крепостью и ёлкой -->
+      <div class="kid sit" id="sit1" style="left: 41%; --hat:#ab47bc;">
+        <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
+        <div class="kid-body" style="background: linear-gradient(180deg, #ce93d8, #6a1b9a);">
+          <div class="kid-arms"><span></span><span></span></div>
+        </div>
+        <div class="kid-legs"><span></span><span></span></div>
+        <div class="lump"></div>
+      </div>
+      <div class="kid sit" id="sit2" style="left: 47%; --hat:#66bb6a;">
+        <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
+        <div class="kid-body" style="background: linear-gradient(180deg, #9ccc65, #558b2f);">
+          <div class="kid-arms"><span></span><span></span></div>
+        </div>
+        <div class="kid-legs"><span></span><span></span></div>
+        <div class="lump"></div>
+      </div>
+      <div class="kid sit" id="sit3" style="left: 52%; --hat:#ffa726;">
+        <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
+        <div class="kid-body" style="background: linear-gradient(180deg, #ffcc80, #e65100);">
+          <div class="kid-arms"><span></span><span></span></div>
+        </div>
+        <div class="kid-legs"><span></span><span></span></div>
+        <div class="lump"></div>
+      </div>
+
       <!-- Зрители -->
       <div class="kid stand" style="left: 17%; bottom: 16px; --hat:#00897b;">
         <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
@@ -897,7 +1025,7 @@
         </div>
         <div class="kid-legs"><span></span><span></span></div>
       </div>
-      <div class="kid stand" style="left: 63%; bottom: 16px; --hat:#7cb342;">
+      <div class="kid stand" style="left: 66%; bottom: 16px; --hat:#7cb342;">
         <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
         <div class="kid-body" style="background: linear-gradient(180deg, #9ccc65, #558b2f);">
           <div class="kid-arms"><span></span><span></span></div>
@@ -938,7 +1066,7 @@
 
     <!-- Бой: снежки летят из крепости, при попадании разлетаются на частицы -->
     <div class="battle" id="battle">
-      <div class="kid dodgeFort" id="targetKid" style="left: 54%; bottom: 56px; --hat:#f9a825;">
+      <div class="kid dodgeFort" id="targetKid" style="left: 55%; bottom: 56px; --hat:#f9a825;">
         <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
         <div class="kid-body" style="background: linear-gradient(180deg, #ffee58, #f9a825);">
           <div class="kid-arms"><span></span><span></span></div>
@@ -1181,16 +1309,22 @@
     });
   }
 
-  // ===== СНЕЖКОВЫЙ БОЙ: ПОЛЁТ И РАЗЛЁТ НА ЧАСТИЦЫ =====
-  // Точки, откуда бросают бойцы (над стеной крепости), — по их позициям в стене
-  const THROWER_XS = [-60, -134, -210];   // от правого края сцены
-  const THROW_Y = 100;                     // высота над низом сцены
-  const TARGET_X_FRAC = 0.545;             // где стоит мальчик (54% + центр)
-  const TARGET_Y = 92;                     // высота попадания (грудь/голова)
+  // ===== СНЕЖКОВЫЙ БОЙ =====
+  const THROWER_XS = [-60, -134, -210];
+  const THROW_Y = 100;
+  const TARGET_X_FRAC = 0.555;
+  const TARGET_Y = 92;
 
   const projectiles = [];
   const particles = [];
   let lastTime = performance.now();
+
+  // Сидящие — их может «уронить» снежок
+  const sitters = [
+    document.getElementById('sit1'),
+    document.getElementById('sit2'),
+    document.getElementById('sit3')
+  ];
 
   function launchSnowball() {
     const sw = scene.clientWidth;
@@ -1219,15 +1353,14 @@
       p.t += dt / p.dur;
 
       if (p.t >= 1) {
-        // Попадание! Убираем снежок и взрываем его на частицы
         p.el.remove();
         projectiles.splice(i, 1);
         spawnBurst(p.endX, p.endY);
         hitTargetKid();
+        knockDownSitter();
         continue;
       }
 
-      // Параболическая траектория: линейное смещение + дуга вверх
       const x = p.startX + (p.endX - p.startX) * p.t;
       const arc = Math.sin(Math.PI * p.t) * 72;
       const y = p.startY + (p.endY - p.startY) * p.t + arc;
@@ -1235,7 +1368,6 @@
       p.el.style.left = (x - 5) + 'px';
       p.el.style.bottom = (y - 5) + 'px';
 
-      // Тающий след за снежком
       p.trailTimer += dt;
       if (p.trailTimer > 0.05) {
         p.trailTimer = 0;
@@ -1244,9 +1376,7 @@
     }
   }
 
-  // Разлёт снежка на частицы
   function spawnBurst(x, y) {
-    // Снежное облачко в точке удара
     const puff = document.createElement('div');
     puff.className = 'puff';
     puff.style.left = (x - 17) + 'px';
@@ -1254,7 +1384,6 @@
     battle.appendChild(puff);
     setTimeout(() => puff.remove(), 600);
 
-    // 14 осколков, разлетающихся веером вверх и в стороны
     const n = 12 + Math.floor(Math.random() * 5);
     for (let i = 0; i < n; i++) {
       const el = document.createElement('div');
@@ -1263,7 +1392,7 @@
       el.style.width = el.style.height = r + 'px';
       battle.appendChild(el);
 
-      const ang = (Math.random() * 0.9 + 0.1) * Math.PI; // верхний полукруг
+      const ang = (Math.random() * 0.9 + 0.1) * Math.PI;
       const speed = 70 + Math.random() * 150;
       particles.push({
         el,
@@ -1277,7 +1406,6 @@
     }
   }
 
-  // Маленькая частица (для следа)
   function spawnChip(x, y, vx, vy, r, ttl, opacity) {
     const el = document.createElement('div');
     el.className = 'chip';
@@ -1299,12 +1427,10 @@
         continue;
       }
 
-      // Гравитация тянет вниз
       p.vy -= 300 * dt;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
 
-      // Отскок от снега с потерей энергии
       if (p.y < 2) {
         p.y = 2;
         p.vy *= -0.3;
@@ -1319,20 +1445,39 @@
 
   function hitTargetKid() {
     targetKid.classList.remove('hit');
-    // форсируем рестарт анимации
     void targetKid.offsetWidth;
     targetKid.classList.add('hit');
     setTimeout(() => targetKid.classList.remove('hit'), 500);
   }
 
-  // Броски каждые ~1.4 секунды с лёгким разбросом
+  // Сидящего снежок валит с ног: падает, лежит, встаёт
+  function knockDownSitter() {
+    const free = sitters.filter(s => !s.classList.contains('down') && !s.classList.contains('fall'));
+    if (!free.length) return;
+
+    const victim = free[Math.floor(Math.random() * free.length)];
+
+    victim.classList.remove('getup');
+    victim.classList.add('fall');
+
+    setTimeout(() => {
+      victim.classList.remove('fall');
+      victim.classList.add('down');
+    }, 560);
+
+    setTimeout(() => {
+      victim.classList.remove('down');
+      victim.classList.add('getup');
+      setTimeout(() => victim.classList.remove('getup'), 720);
+    }, 4600);
+  }
+
   function throwLoop() {
     launchSnowball();
     setTimeout(throwLoop, 1200 + Math.random() * 600);
   }
   setTimeout(throwLoop, 800);
 
-  // Общий игровой цикл: физика частиц и полётов
   function gameLoop(now) {
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
