@@ -3,29 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Адвент-домик 🎄</title>
+<title>Адвент-домик (31 день)</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   body {
     font-family: 'Segoe UI', sans-serif;
     min-height: 100vh;
-    background: linear-gradient(160deg, #0f1b22, #1a2a3a);
-    color: #fff;
+    background: #0f1b22;
+    color: white;
     text-align: center;
     padding: 20px;
-    overflow-x: hidden;
   }
+  h1 { font-size: 2rem; margin-bottom: 5px; text-shadow: 0 0 20px rgba(255,215,0,0.5); }
+  .subtitle { color: #aaa; margin-bottom: 30px; }
 
-  h1 {
-    font-size: 2rem;
-    margin-bottom: 10px;
-    text-shadow: 0 0 15px rgba(255,215,0,.6);
-  }
-
-  .subtitle { opacity: .8; margin-bottom: 30px; }
-
-  .house-container {
+  /* Контейнер домика */
+  .house-wrapper {
     position: relative;
     max-width: 800px;
     margin: 0 auto;
@@ -34,40 +27,34 @@
     align-items: center;
   }
 
-  /* Крыша */
+  /* Крыша (рисуем треугольником через CSS) */
   .roof {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 10px;
+    width: 420px;
+    height: 210px;
+    background-color: #8b0000;
+    clip-path: polygon(50% 0, 0% 100%, 100% 100%);
+    border: 4px solid #ffd700;
+    box-shadow: -5px -5px 15px rgba(0,0,0,0.6), 5px 5px 15px rgba(0,0,0,0.3);
+    margin-bottom: -110px; /* наезжает на стены */
+    z-index: 2;
   }
 
-  .triangle {
-    width: 60px;
-    height: 60px;
-    background: #b71c1c;
-    cursor: pointer;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    font-weight: bold;
-    color: white;
-    border-bottom: 3px solid #ffd700;
-    clip-path: polygon(50% 0, 0 100%, 100% 100%);
-    transition: background .3s, transform .3s;
-  }
-
-  .triangle:hover { background: #d32f2f; transform: translateY(-3px); }
-  .triangle.open  { background: #fffbe6; color: #333; }
-
-  /* Стены */
+  /* Стены (основной блок с окошками) */
   .walls {
+    width: 420px;
+    background: #5c1a1a;
+    border: 4px solid #ffd700;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.7);
+    position: relative;
+    z-index: 1;
+    /* Сетка: 7 колонок, 5 рядов = 35 ячеек, нам хватит для 31 */
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 10px;
-    width: 100%;
-    max-width: 600px;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    padding: 8px;
   }
 
+  /* Окошко/дверца */
   .door {
     aspect-ratio: 1;
     perspective: 600px;
@@ -78,220 +65,104 @@
   .door-inner {
     width: 100%;
     height: 100%;
-    transition: transform .6s;
+    transition: transform 0.6s;
     transform-style: preserve-3d;
   }
 
   .door.open .door-inner { transform: rotateY(180deg); }
 
-  .door-front, .door-back {
+  .front, .back {
     position: absolute;
     inset: 0;
     backface-visibility: hidden;
-    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.8rem;
     font-weight: bold;
+    font-size: 1.2rem;
+    border-radius: 4px;
   }
 
-  .door-front {
-    background: linear-gradient(145deg, #d32f2f, #8e0000);
-    border: 3px solid #ffd700;
-    box-shadow: 0 4px 10px rgba(0,0,0,.4);
+  .front {
+    background: linear-gradient(to bottom, #c0392b, #8e0000);
+    border: 2px solid #fff;
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.4);
   }
 
-  .door-back {
-    transform: rotateY(180deg);
+  .back {
     background: #fffbe6;
     color: #333;
-    font-size: 2.2rem;
+    transform: rotateY(180deg);
+    font-size: 1.4rem;
   }
 
-  /* Фундамент с гирляндой */
+  /* Фундамент/гирлянда */
   .foundation {
     margin-top: 20px;
     display: flex;
-    justify-content: center;
-    gap: 10px;
+    gap: 12px;
     flex-wrap: wrap;
+    justify-content: center;
   }
-
   .light {
-    width: 15px;
-    height: 15px;
-    background: #ffd700;
+    width: 16px; height: 16px;
+    background: gold;
     border-radius: 50%;
-    box-shadow: 0 0 10px #ffd700;
-    animation: pulse 2s infinite;
+    box-shadow: 0 0 12px gold;
+    animation: pulse 1.5s infinite;
   }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: .5; transform: scale(1.1); }
-  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
 
   .message {
     margin-top: 30px;
-    min-height: 40px;
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     color: #ffd700;
-    text-shadow: 0 0 5px rgba(255,215,0,.5);
+    min-height: 30px;
   }
 
-  /* Canvas со снегом — поверх всего, но клики проходят сквозь */
   #snow {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 9999;
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 9998;
   }
 </style>
 </head>
 <body>
 
-  <h1>🎄 Домик Адвента 🎄</h1>
-  <p class="subtitle">Открывай окошки — внутри волшебство!</p>
+  <h1>🎄 Домик Адвента</h1>
+  <p class="subtitle">31 окошко — открывай каждый день!</p>
 
-  <div class="house-container">
-    <div class="roof" id="roof"></div>
-    <div class="walls" id="walls"></div>
+  <div class="house-wrapper">
+    <div class="roof"></div>
+    <div class="walls" id="grid"></div>
     <div class="foundation">
+      <!-- 7 лампочек -->
       <div class="light"></div><div class="light"></div><div class="light"></div>
       <div class="light"></div><div class="light"></div><div class="light"></div>
-      <div class="light"></div><div class="light"></div><div class="light"></div>
+      <div class="light"></div>
     </div>
   </div>
 
-  <div class="message" id="message"></div>
-
+  <div class="message" id="msg">Выбери окошко</div>
   <canvas id="snow"></canvas>
 
 <script>
-  const surprises = ["🍬","🧸","⭐","🎁","❄️","🍪","🕯️","🔔","🎈","🍭","🦌","☕",
-                     "🎉","🥳","🍫","🎭","🧦","🪅","🌟","💌","🧁","🎊","🎆","🎅"];
+  // Сюрпризы (можно заменить на свои)
+  const surprises = [
+    "🍪", "🧸", "⭐", "🎁", "❄️", "☕", "🕯️",
+    "🔔", "🎈", "🍭", "🦌", "🎉", "🥳", "🍫",
+    "🎭", "🧦", "🪅", "🌟", "💌", "🧁", "🎊",
+    "🎆", "🎅", "🧣", "🧊", "🥧", "🍿", "🎮",
+    "🎨", "📖", "🎶"
+  ];
 
-  // ===== ДОМИК =====
-  const roofEl = document.getElementById('roof');
-  const wallsEl = document.getElementById('walls');
-  const message = document.getElementById('message');
+  const grid = document.getElementById('grid');
+  const msg = document.getElementById('msg');
 
-  function makeWindow(i, className, html) {
-    const el = document.createElement('div');
-    el.className = className;
-    el.innerHTML = html;
-    el.onclick = () => {
-      const opened = el.classList.toggle('open');
-      if (opened) {
-        message.textContent = 'Окошко №' + (i + 1) + ': твой сюрприз — ' + surprises[i];
-      }
-    };
-    return el;
-  }
+  // Создаем 31 окошко
+  for (let i = 0; i < 31; i++) {
+    const n = i + 1; // номер от 1 до 31
+    const surprise = surprises[i % surprises.length]; // если сюрпризов меньше 31, зациклим
 
-  for (let i = 0; i < 6; i++) {
-    roofEl.appendChild(makeWindow(i, 'triangle', `<span>${i + 1}</span>`));
-  }
-
-  for (let i = 6; i < 24; i++) {
-    wallsEl.appendChild(makeWindow(i, 'door', `
-      <div class="door-inner">
-        <div class="door-front">${i + 1}</div>
-        <div class="door-back">${surprises[i]}</div>
-      </div>`));
-  }
-
-  // ===== РЕАЛИСТИЧНЫЙ СНЕГ (canvas) =====
-  const canvas = document.getElementById('snow');
-  const ctx = canvas.getContext('2d');
-  let W, H;
-
-  function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  // Готовим мягкую текстуру снежинки один раз — так быстрее
-  function makeFlakeSprite(size) {
-    const c = document.createElement('canvas');
-    const s = size * 2;
-    c.width = c.height = s;
-    const g = c.getContext('2d');
-    const grad = g.createRadialGradient(size, size, 0, size, size, size);
-    grad.addColorStop(0, 'rgba(255,255,255,1)');
-    grad.addColorStop(0.5, 'rgba(255,255,255,.45)');
-    grad.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = grad;
-    g.beginPath();
-    g.arc(size, size, size, 0, Math.PI * 2);
-    g.fill();
-    return c;
-  }
-
-  const flakes = [];
-  const COUNT = 120;
-  let wind = 0;
-  let windTarget = 0.3;
-  let t = 0;
-
-  function spawn(anywhere) {
-    const size = 1 + Math.random() * 3.5;          // от мелкой пыли до крупной снежинки
-    return {
-      x: Math.random() * W,
-      y: anywhere ? Math.random() * H : -10,       // стартуем по всему экрану
-      size,
-      sprite: makeFlakeSprite(Math.ceil(size * 3)),
-      speed: 0.4 + size * 0.5,                     // крупные падают быстрее
-      sway: Math.random() * Math.PI * 2,           // фаза покачивания
-      swaySpeed: 0.008 + Math.random() * 0.02,
-      swayAmp: 0.4 + Math.random() * 1.2,
-      spin: (Math.random() - 0.5) * 0.02,
-      angle: Math.random() * Math.PI * 2,
-      opacity: 0.4 + Math.random() * 0.6
-    };
-  }
-
-  // Изначально распределяем снежинки по всей высоте — никто не «висит»
-  for (let i = 0; i < COUNT; i++) flakes.push(spawn(true));
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-
-    // Плавно меняющийся ветер (порывы и затишья)
-    t += 0.002;
-    windTarget = Math.sin(t * 3) * 0.5 + Math.sin(t * 1.3) * 0.4;
-    wind += (windTarget - wind) * 0.005;
-
-    for (let f of flakes) {
-      f.sway += f.swaySpeed;
-      f.angle += f.spin;
-      f.x += Math.sin(f.sway) * f.swayAmp + wind * (f.size / 3);
-      f.y += f.speed;
-      f.opacity += (Math.random() - 0.5) * 0.02;   // лёгкое мерцание
-      f.opacity = Math.max(0.25, Math.min(1, f.opacity));
-
-      // Вышла за край — рождается заново сверху (или сбоку при сильном ветре)
-      if (f.y > H + 10) Object.assign(f, spawn(false));
-      if (f.x < -20) f.x = W + 20;
-      if (f.x > W + 20) f.x = -20;
-
-      ctx.save();
-      ctx.globalAlpha = f.opacity;
-      ctx.translate(f.x, f.y);
-      ctx.rotate(f.angle);
-      ctx.drawImage(f.sprite, -f.sprite.width / 2, -f.sprite.height / 2);
-      ctx.restore();
-    }
-
-    requestAnimationFrame(draw);
-  }
-
-  draw();
-</script>
-</body>
-</html>
+    const door = document.createElement('div');
+    door.className = 'door';
+    door.innerHTML
