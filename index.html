@@ -372,10 +372,6 @@
     100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
   }
 
-  /* Проценты внутри горки считаем от её ширины */
-  .hill { --hw: 300; }
-  @media (max-width: 1150px) { .hill { --hw: 260; } }
-
   .sled {
     position: absolute;
     bottom: 0; left: 0;
@@ -436,7 +432,7 @@
   .sled-kid.s2 .kid-body { background: linear-gradient(180deg, #ec407a, #ad1457); }
   .sled-kid.s3 .kid-body { background: linear-gradient(180deg, #26c6da, #00838f); }
 
-  /* ===== МАЛЕНЬКАЯ ЁЛОЧКА (слева от большой, у хоровода) ===== */
+  /* ===== МАЛЕНЬКАЯ ЁЛОЧКА (слева от большой) ===== */
   .small-tree {
     width: 120px;
     height: 150px;
@@ -795,9 +791,6 @@
     <!-- Хоровод у маленькой ёлочки (передний слой) -->
     <div class="miniFront" id="miniFront"></div>
 
-    <!-- Хоровод у большой ёлки (задний слой) -->
-    <div class="kidsBack" id="kidsBack"></div>
-
     <div class="star">⭐</div>
     <div class="tree" id="tree"></div>
     <div class="trunk"></div>
@@ -880,9 +873,6 @@
       <div class="splash fsp2"></div>
       <div class="splash fsp3"></div>
     </div>
-
-    <!-- Хоровод у большой ёлки (передний слой) -->
-    <div class="kidsFront" id="kidsFront"></div>
   </div>
 
   <div class="status-bar">
@@ -1130,32 +1120,18 @@
     requestAnimationFrame(update);
   }
 
-  // Хоровод у большой ёлки (центр экрана) — 6 ребят
+  // Хоровод у маленькой ёлочки — 6 ребят
   createOrbit({
     n: 6,
     colors: ['#ef5350', '#42a5f5', '#66bb6a', '#ffa726', '#ab47bc', '#26c6da'],
-    back: document.getElementById('kidsBack'),
-    front: document.getElementById('kidsFront'),
-    cx: sw => sw / 2,
-    Rx: sw => Math.min(300, sw * 0.22),
-    Ry: 46,
-    baseY: () => 700,
-    minS: 0.72, maxS: 1.07,
-    speed: 0.008
-  });
-
-  // Хоровод у маленькой ёлочки (левее центра) — 4 малыша
-  createOrbit({
-    n: 4,
-    colors: ['#f06292', '#4dd0e1', '#aed581', '#ffb74d'],
     back: document.getElementById('miniBack'),
     front: document.getElementById('miniFront'),
-    cx: sw => Math.max(140, sw * 0.21),
-    Rx: () => 58,
-    Ry: 12,
+    cx: sw => Math.max(150, sw * 0.21),
+    Rx: () => 66,
+    Ry: 14,
     baseY: sh => sh - 84,
-    minS: 0.42, maxS: 0.58,
-    speed: 0.013
+    minS: 0.46, maxS: 0.64,
+    speed: 0.011
   });
 
   // ===== ПЕРЕКЛЮЧЕНИЕ ТЕМ =====
