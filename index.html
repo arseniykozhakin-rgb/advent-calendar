@@ -209,7 +209,6 @@
     position: relative;
     width: min(460px, 60vw);
     height: 620px;
-    /* Объём: светлее слева (луна), темнее справа, тёмный «низ» веток */
     background:
       radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.10), transparent 55%),
       repeating-linear-gradient(
@@ -241,7 +240,6 @@
     box-shadow: 0 0 12px currentColor, 0 0 4px currentColor;
   }
 
-  /* Световой ореол лампочки — мягкое пятно на ветках */
   .bulb::after {
     content: '';
     position: absolute;
@@ -295,7 +293,6 @@
     font-weight: 900; font-size: 1.25rem;
   }
 
-  /* Стеклянный блеск: два блика, как у настоящего шарика */
   .front {
     color: #fff;
     text-shadow: 1px 1px 3px rgba(0,0,0,.6);
@@ -358,14 +355,6 @@
   .drift.d3 { width: 120px; height: 48px; left: 34%;   bottom: -10px; opacity: .8; }
   .drift.d4 { width: 130px; height: 54px; right: 36%;  bottom: -12px; opacity: .8; }
 
-  /* Тень под персонажами */
-  .shadow {
-    position: absolute;
-    width: 34px; height: 9px;
-    background: radial-gradient(ellipse, rgba(60,90,130,.4), transparent 70%);
-    border-radius: 50%;
-  }
-
   /* ===== ГОРКА: ЛЕВЫЙ УГОЛ ===== */
   .hill {
     position: absolute;
@@ -377,7 +366,6 @@
     pointer-events: none;
   }
 
-  /* Склон: объёмный, с блеском накатанного льда */
   .hill .slope {
     position: absolute;
     inset: 0;
@@ -388,7 +376,6 @@
     box-shadow: inset -8px 0 12px rgba(160,190,220,.35);
   }
 
-  /* Дорожка наката — залоснённый след от санок */
   .hill .slope::after {
     content: '';
     position: absolute;
@@ -503,7 +490,6 @@
     pointer-events: none;
   }
 
-  /* Стена из снежных блоков: каждый блок слегка отличается */
   .fort .wall {
     position: relative;
     height: 58px;
@@ -526,7 +512,6 @@
     background: repeating-linear-gradient(90deg, #ffffff 0 26px, transparent 26px 44px);
   }
 
-  /* Снежная «шапка» на зубцах */
   .fort .wall::after {
     content: '';
     position: absolute;
@@ -562,7 +547,6 @@
     margin: 0 auto;
   }
 
-  /* Лицо: глазки и румянец */
   .p-head::before {
     content: '';
     position: absolute;
@@ -605,6 +589,16 @@
     100%     { transform: translateY(0) rotate(0); }
   }
 
+  /* Вздрагивание при прямом попадании */
+  .kid.hit { animation: hitShake .45s ease-out; }
+  @keyframes hitShake {
+    0%   { transform: translate(0,0) rotate(0); }
+    25%  { transform: translate(-7px,-6px) rotate(-14deg); }
+    55%  { transform: translate(5px,0) rotate(9deg); }
+    80%  { transform: translate(-3px,-2px) rotate(-5deg); }
+    100% { transform: translate(0,0) rotate(0); }
+  }
+
   .kid-head {
     width: 20px; height: 20px;
     background: #ffd9b3;
@@ -634,7 +628,6 @@
     box-shadow: 0 0 5px rgba(255,255,255,.8);
   }
 
-  /* Глаза и румянец на лице */
   .kid-eyes {
     position: absolute;
     top: 8px; left: 0; right: 0;
@@ -675,7 +668,6 @@
     box-shadow: 0 1px 2px rgba(0,0,0,.3);
   }
 
-  /* Руки-варежки */
   .kid-arms {
     position: absolute;
     top: 8px; left: -4px; right: -4px;
@@ -689,7 +681,6 @@
     border-radius: 4px;
     position: relative;
   }
-  /* Варежка */
   .kid-arms span::after {
     content: '';
     position: absolute;
@@ -712,7 +703,6 @@
     border-radius: 2px 2px 1px 1px;
   }
 
-  /* Валенки */
   .kid-legs span::after {
     content: '';
     position: absolute;
@@ -723,64 +713,41 @@
     border-radius: 3px 3px 2px 2px;
   }
 
-  /* ===== СНЕЖКИ ИЗ КРЕПОСТИ ===== */
+  /* ===== СНЕЖОК И ЧАСТИЦЫ ===== */
   .snowball {
     position: absolute;
     width: 10px; height: 10px;
     background: radial-gradient(circle at 35% 30%, #fff, #cfe4f7);
     border-radius: 50%;
     box-shadow: 0 0 6px rgba(255,255,255,.8);
-    opacity: 0;
-    z-index: 9;
+    z-index: 10;
+    pointer-events: none;
   }
 
-  .snowball.fb { animation: fortArc 2.1s linear infinite; }
-  .snowball.fb.f2 { animation-delay: -.7s; }
-  .snowball.fb.f3 { animation-delay: -1.4s; }
-
-  @keyframes fortArc {
-    0%   { left: 92%; bottom: 100px; opacity: 0; transform: scale(.6) rotate(0deg); }
-    8%   { opacity: 1; }
-    45%  { left: 74%; bottom: 156px; }
-    90%  { opacity: 1; }
-    100% { left: 56%; bottom: 58px; opacity: 0; transform: scale(1) rotate(360deg); }
-  }
-
-  /* Снежная пыльца за летящим снежком */
-  .trail {
+  /* Осколок снега при разлёте */
+  .chip {
     position: absolute;
     width: 4px; height: 4px;
-    background: rgba(255,255,255,.7);
+    background: radial-gradient(circle at 35% 30%, #fff, #dcebfa);
     border-radius: 50%;
-    opacity: 0;
-    animation: trailFade 2.1s linear infinite;
-  }
-  .trail.t2 { animation-delay: -.7s; }
-  .trail.t3 { animation-delay: -1.4s; }
-
-  @keyframes trailFade {
-    0%, 6%   { opacity: 0; }
-    12%, 88% { opacity: .5; }
-    100%     { opacity: 0; }
+    box-shadow: 0 0 4px rgba(255,255,255,.9);
+    z-index: 11;
+    pointer-events: none;
   }
 
-  .splash {
+  /* Снежное облачко при ударе */
+  .puff {
     position: absolute;
-    width: 18px; height: 7px;
-    background: #fff;
+    width: 34px; height: 14px;
+    background: radial-gradient(ellipse, rgba(255,255,255,.95), rgba(255,255,255,0) 70%);
     border-radius: 50%;
-    opacity: 0;
-    animation: splashAnim 2.1s infinite;
-    filter: blur(.5px);
+    z-index: 10;
+    pointer-events: none;
+    animation: puffFade .55s ease-out forwards;
   }
-  .splash.fsp1 { left: 52%; bottom: 50px; animation-delay: 2.0s; }
-  .splash.fsp2 { left: 52%; bottom: 50px; animation-delay: 0.6s; }
-  .splash.fsp3 { left: 52%; bottom: 50px; animation-delay: 1.3s; }
-
-  @keyframes splashAnim {
-    0%, 92% { opacity: 0; transform: scaleX(.4); }
-    96%     { opacity: .9; transform: scaleX(1); }
-    100%    { opacity: 0; transform: scaleX(1.4); }
+  @keyframes puffFade {
+    0%   { opacity: .95; transform: scale(.4) translateX(-4px); }
+    100% { opacity: 0;   transform: scale(1.7) translateX(6px); }
   }
 
   /* ===== СНЕГОВИК ===== */
@@ -835,7 +802,6 @@
     border-radius: 3px 3px 0 0;
   }
 
-  /* Шарфик снеговику */
   .snowman .sm-scarf {
     width: 20px; height: 4px;
     background: #c62828;
@@ -868,7 +834,6 @@
     z-index: 9998;
   }
 
-  /* На узких экранах прячем боковые аттракционы */
   @media (max-width: 760px) {
     .fort, .battle, .hill, .snowman { display: none; }
   }
@@ -971,24 +936,15 @@
       </div>
     </div>
 
-    <!-- Бой: снежки летят из крепости в нападающего -->
-    <div class="battle">
-      <div class="kid dodgeFort" style="left: 54%; bottom: 56px; --hat:#f9a825;">
+    <!-- Бой: снежки летят из крепости, при попадании разлетаются на частицы -->
+    <div class="battle" id="battle">
+      <div class="kid dodgeFort" id="targetKid" style="left: 54%; bottom: 56px; --hat:#f9a825;">
         <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
         <div class="kid-body" style="background: linear-gradient(180deg, #ffee58, #f9a825);">
           <div class="kid-arms"><span></span><span></span></div>
         </div>
         <div class="kid-legs"><span></span><span></span></div>
       </div>
-      <div class="snowball fb f1"></div>
-      <div class="snowball fb f2"></div>
-      <div class="snowball fb f3"></div>
-      <div class="trail t1" style="left: 70%; bottom: 140px;"></div>
-      <div class="trail t2" style="left: 70%; bottom: 140px;"></div>
-      <div class="trail t3" style="left: 70%; bottom: 140px;"></div>
-      <div class="splash fsp1"></div>
-      <div class="splash fsp2"></div>
-      <div class="splash fsp3"></div>
     </div>
   </div>
 
@@ -1028,6 +984,9 @@
 
   const tree = document.getElementById('tree');
   const msg = document.getElementById('msg');
+  const scene = document.querySelector('.scene');
+  const battle = document.getElementById('battle');
+  const targetKid = document.getElementById('targetKid');
 
   // ===== ЗВЁЗДНОЕ НЕБО И ЛУНА =====
   const sky = document.createElement('div');
@@ -1037,7 +996,6 @@
   `;
   document.body.prepend(sky);
 
-  // Луна с мягким ореолом
   const moon = document.createElement('div');
   moon.style.cssText = `
     position: absolute; top: 8%; right: 10%;
@@ -1047,8 +1005,6 @@
   `;
   sky.appendChild(moon);
 
-  // Звёзды мерцают
-  const stars = [];
   for (let i = 0; i < 90; i++) {
     const s = document.createElement('div');
     const size = 1 + Math.random() * 2;
@@ -1064,7 +1020,6 @@
       animation-delay: ${(Math.random() * 3).toFixed(2)}s;
     `;
     sky.appendChild(s);
-    stars.push(s);
   }
 
   // ===== СЧЁТЧИК ДО НОВОГО ГОДА =====
@@ -1225,6 +1180,167 @@
       tree.appendChild(ball);
     });
   }
+
+  // ===== СНЕЖКОВЫЙ БОЙ: ПОЛЁТ И РАЗЛЁТ НА ЧАСТИЦЫ =====
+  // Точки, откуда бросают бойцы (над стеной крепости), — по их позициям в стене
+  const THROWER_XS = [-60, -134, -210];   // от правого края сцены
+  const THROW_Y = 100;                     // высота над низом сцены
+  const TARGET_X_FRAC = 0.545;             // где стоит мальчик (54% + центр)
+  const TARGET_Y = 92;                     // высота попадания (грудь/голова)
+
+  const projectiles = [];
+  const particles = [];
+  let lastTime = performance.now();
+
+  function launchSnowball() {
+    const sw = scene.clientWidth;
+
+    const startX = sw + THROWER_XS[Math.floor(Math.random() * THROWER_XS.length)];
+    const endX = sw * TARGET_X_FRAC;
+
+    const el = document.createElement('div');
+    el.className = 'snowball';
+    battle.appendChild(el);
+
+    projectiles.push({
+      el,
+      startX, endX,
+      startY: THROW_Y,
+      endY: TARGET_Y,
+      t: 0,
+      dur: 1.05 + Math.random() * 0.2,
+      trailTimer: 0
+    });
+  }
+
+  function updateProjectiles(dt) {
+    for (let i = projectiles.length - 1; i >= 0; i--) {
+      const p = projectiles[i];
+      p.t += dt / p.dur;
+
+      if (p.t >= 1) {
+        // Попадание! Убираем снежок и взрываем его на частицы
+        p.el.remove();
+        projectiles.splice(i, 1);
+        spawnBurst(p.endX, p.endY);
+        hitTargetKid();
+        continue;
+      }
+
+      // Параболическая траектория: линейное смещение + дуга вверх
+      const x = p.startX + (p.endX - p.startX) * p.t;
+      const arc = Math.sin(Math.PI * p.t) * 72;
+      const y = p.startY + (p.endY - p.startY) * p.t + arc;
+
+      p.el.style.left = (x - 5) + 'px';
+      p.el.style.bottom = (y - 5) + 'px';
+
+      // Тающий след за снежком
+      p.trailTimer += dt;
+      if (p.trailTimer > 0.05) {
+        p.trailTimer = 0;
+        spawnChip(x, y, 0, -6, 1.5, 0.45, 0.4);
+      }
+    }
+  }
+
+  // Разлёт снежка на частицы
+  function spawnBurst(x, y) {
+    // Снежное облачко в точке удара
+    const puff = document.createElement('div');
+    puff.className = 'puff';
+    puff.style.left = (x - 17) + 'px';
+    puff.style.bottom = (y - 7) + 'px';
+    battle.appendChild(puff);
+    setTimeout(() => puff.remove(), 600);
+
+    // 14 осколков, разлетающихся веером вверх и в стороны
+    const n = 12 + Math.floor(Math.random() * 5);
+    for (let i = 0; i < n; i++) {
+      const el = document.createElement('div');
+      el.className = 'chip';
+      const r = 1.5 + Math.random() * 2.5;
+      el.style.width = el.style.height = r + 'px';
+      battle.appendChild(el);
+
+      const ang = (Math.random() * 0.9 + 0.1) * Math.PI; // верхний полукруг
+      const speed = 70 + Math.random() * 150;
+      particles.push({
+        el,
+        x, y,
+        vx: Math.cos(ang) * speed * (Math.random() < 0.5 ? -1 : 1) * 0.8,
+        vy: Math.sin(ang) * speed,
+        life: 0,
+        ttl: 0.6 + Math.random() * 0.5,
+        r
+      });
+    }
+  }
+
+  // Маленькая частица (для следа)
+  function spawnChip(x, y, vx, vy, r, ttl, opacity) {
+    const el = document.createElement('div');
+    el.className = 'chip';
+    el.style.width = el.style.height = r + 'px';
+    el.style.opacity = opacity;
+    battle.appendChild(el);
+    particles.push({ el, x, y, vx, vy, life: 0, ttl, r });
+  }
+
+  function updateParticles(dt) {
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.life += dt;
+      const k = p.life / p.ttl;
+
+      if (k >= 1) {
+        p.el.remove();
+        particles.splice(i, 1);
+        continue;
+      }
+
+      // Гравитация тянет вниз
+      p.vy -= 300 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+
+      // Отскок от снега с потерей энергии
+      if (p.y < 2) {
+        p.y = 2;
+        p.vy *= -0.3;
+        p.vx *= 0.6;
+      }
+
+      p.el.style.left = p.x + 'px';
+      p.el.style.bottom = p.y + 'px';
+      p.el.style.opacity = Math.max(0, 1 - k).toFixed(2);
+    }
+  }
+
+  function hitTargetKid() {
+    targetKid.classList.remove('hit');
+    // форсируем рестарт анимации
+    void targetKid.offsetWidth;
+    targetKid.classList.add('hit');
+    setTimeout(() => targetKid.classList.remove('hit'), 500);
+  }
+
+  // Броски каждые ~1.4 секунды с лёгким разбросом
+  function throwLoop() {
+    launchSnowball();
+    setTimeout(throwLoop, 1200 + Math.random() * 600);
+  }
+  setTimeout(throwLoop, 800);
+
+  // Общий игровой цикл: физика частиц и полётов
+  function gameLoop(now) {
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+    updateProjectiles(dt);
+    updateParticles(dt);
+    requestAnimationFrame(gameLoop);
+  }
+  requestAnimationFrame(gameLoop);
 
   // ===== ПЕРЕКЛЮЧЕНИЕ ТЕМ =====
   document.querySelectorAll('.controls .btn[data-theme]').forEach(btn => {
