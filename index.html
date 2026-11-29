@@ -521,7 +521,6 @@
     filter: blur(1px);
   }
 
-  /* Тряска стены при попадании */
   .fort.shake .wall { animation: wallShake .4s ease-out; }
   @keyframes wallShake {
     0%, 100% { transform: translateX(0); }
@@ -530,7 +529,6 @@
     80%      { transform: translateX(-2px); }
   }
 
-  /* Развалившаяся крепость */
   .fort.destroyed .wall,
   .fort.destroyed .peeker { display: none; }
 
@@ -542,7 +540,6 @@
     to { transform: rotate(82deg) translateY(28px); opacity: .75; }
   }
 
-  /* Руины: груда снежных глыб */
   .ruins {
     display: none;
     position: absolute;
@@ -567,7 +564,6 @@
   .ruins .r5 { left: 20px; bottom: 14px; width: 24px; height: 10px; transform: rotate(-18deg); }
   .ruins .r6 { left: 58px; bottom: 15px; width: 26px; height: 9px;  transform: rotate(14deg); }
 
-  /* Флажок команды над крепостью */
   .flag {
     position: absolute;
     top: -40px;
@@ -636,6 +632,7 @@
     width: 34px;
     height: 58px;
     pointer-events: none;
+    transition: opacity .35s;
   }
 
   .kid-head {
@@ -749,7 +746,7 @@
     100% { transform: rotate(14deg); }
   }
 
-  /* ===== ЛЕЖАЩИЕ НА ПОЛЕ ===== */
+  /* ===== ЛЕЖАЩИЕ (РАНЕНЫЕ) ===== */
   .kid.lie {
     transform: rotate(-90deg);
     transform-origin: 50% 92%;
@@ -760,6 +757,9 @@
     0%, 100% { transform: rotate(-90deg) translateY(0); }
     50%      { transform: rotate(-88deg) translateY(-2px); }
   }
+
+  /* Раненого тащат — перестаёт шевелиться */
+  .kid.lie.carried { animation: none; }
 
   .lump {
     display: none;
@@ -806,14 +806,6 @@
     width: 15px; height: 7px;
     border-radius: 0 4px 4px 0;
     animation: none;
-  }
-
-  /* Лечение: наклоняется к лежащему, «возится» над ним */
-  .kid.sit.heal { animation: leanHeal 2.4s ease-in-out; }
-  @keyframes leanHeal {
-    0%, 100% { transform: rotate(0) translateY(0); }
-    28%, 72% { transform: rotate(-42deg) translateY(-2px); }
-    45%, 58% { transform: rotate(-50deg) translateY(0); }
   }
 
   /* ===== ВЫБЕГАЮЩИЙ БОЕЦ ===== */
@@ -970,10 +962,10 @@
       </div>
     </div>
 
-    <!-- ПОЛЕ БОЯ: между крепостями — раненые и их «медики» -->
+    <!-- ПОЛЕ БОЯ между крепостями -->
     <div class="battle" id="battle">
-      <!-- Лежащие (раненые) -->
-      <div class="kid lie" id="lie1" style="left: 37%; bottom: 24px; --hat:#ef5350;">
+      <!-- Лежащие раненые -->
+      <div class="kid lie" id="lie1" style="bottom: 24px; --hat:#ef5350;">
         <div class="kid-head"><span class="kid-eyes">× ×</span></div>
         <div class="kid-body" style="background: linear-gradient(180deg, #ef5350, #b71c1c);">
           <div class="kid-arms"><span></span><span></span></div>
@@ -981,7 +973,7 @@
         <div class="kid-legs"><span></span><span></span></div>
         <div class="lump"></div>
       </div>
-      <div class="kid lie" id="lie2" style="left: 47%; bottom: 22px; --hat:#26c6da;">
+      <div class="kid lie" id="lie2" style="bottom: 22px; --hat:#26c6da;">
         <div class="kid-head"><span class="kid-eyes">× ×</span></div>
         <div class="kid-body" style="background: linear-gradient(180deg, #26c6da, #00838f);">
           <div class="kid-arms"><span></span><span></span></div>
@@ -990,15 +982,15 @@
         <div class="lump"></div>
       </div>
 
-      <!-- Сидящие «медики»: лечат лежащих рядом -->
-      <div class="kid sit" id="sit1" style="left: 40.5%; bottom: 12px; --hat:#ab47bc;">
+      <!-- Медики: сидят рядом, периодически утаскивают раненых в крепость -->
+      <div class="kid sit" id="med1" style="--hat:#ab47bc;">
         <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
         <div class="kid-body" style="background: linear-gradient(180deg, #ce93d8, #6a1b9a);">
           <div class="kid-arms"><span></span><span></span></div>
         </div>
         <div class="kid-legs"><span></span><span></span></div>
       </div>
-      <div class="kid sit" id="sit2" style="left: 51%; bottom: 10px; --hat:#66bb6a;">
+      <div class="kid sit" id="med2" style="--hat:#66bb6a;">
         <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
         <div class="kid-body" style="background: linear-gradient(180deg, #9ccc65, #558b2f);">
           <div class="kid-arms"><span></span><span></span></div>
@@ -1240,30 +1232,40 @@
     });
   }
 
-  // ===== СНЕЖКОВЫЙ БОЙ: КРЕПОСТИ С HP =====
-  const geoms = { sw: 0, fLExit: 0, fREntr: 0, fLcx: 0, fRcx: 0 };
+  // ===== СНЕЖКОВЫЙ БОЙ =====
+  // Геометрия: края крепостей И края ёлки — бойцы не заходят за ёлку
+  const geoms = { sw: 0, fLExit: 0, fREntr: 0, fLcx: 0, fRcx: 0, treeL: 0, treeR: 0 };
   const fortLeft = document.getElementById('fortLeft');
   const fortRight = document.getElementById('fortRight');
 
   function refreshGeoms() {
-    const sw = scene.clientWidth;
     const sRect = scene.getBoundingClientRect();
     const rl = fortLeft.getBoundingClientRect();
     const rr = fortRight.getBoundingClientRect();
-    geoms.sw = sw;
+    const tr = tree.getBoundingClientRect();
+    geoms.sw = scene.clientWidth;
     geoms.fLExit = rl.right - sRect.left - 14;
     geoms.fREntr = rr.left - sRect.left + 14;
     geoms.fLcx = rl.left - sRect.left + rl.width / 2;
     geoms.fRcx = rr.left - sRect.left + rr.width / 2;
+    geoms.treeL = tr.left - sRect.left;
+    geoms.treeR = tr.right - sRect.left;
   }
-  refreshGeoms();
-  window.addEventListener('resize', refreshGeoms);
+
+  // Зоны поля: между крепостью и ёлкой (слева) и между ёлкой и крепостью (справа)
+  const zones = { L: [0, 0], R: [0, 0] };
+
+  function refreshZones() {
+    refreshGeoms();
+    zones.L = [geoms.fLExit + 14, Math.max(geoms.fLExit + 20, geoms.treeL - 34)];
+    zones.R = [Math.min(geoms.treeR + 34, geoms.fREntr - 20), geoms.fREntr - 14];
+  }
 
   // Крепости: 5 попаданий — развалилась
   const FORT_HP = 5;
   const forts = {
-    left:  { el: fortLeft,  side: 'left',  name: 'Красная',  hp: FORT_HP, alive: true },
-    right: { el: fortRight, side: 'right', name: 'Синяя', hp: FORT_HP, alive: true }
+    left:  { el: fortLeft,  side: 'left',  name: 'Красная', hp: FORT_HP, alive: true },
+    right: { el: fortRight, side: 'right', name: 'Синяя',   hp: FORT_HP, alive: true }
   };
   function enemyFort(side) { return forts[side === 'left' ? 'right' : 'left']; }
   function fortCx(side) { return side === 'left' ? geoms.fLcx : geoms.fRcx; }
@@ -1279,7 +1281,7 @@
     el.className = 'snowball';
     battle.appendChild(el);
 
-    const p = {
+    projectiles.push({
       el,
       startX,
       startY,
@@ -1289,15 +1291,14 @@
       dur: 0.85 + Math.random() * 0.25,
       trailTimer: 0,
       target
-    };
-    projectiles.push(p);
+    });
   }
 
   function updateProjectiles(dt) {
     for (let i = projectiles.length - 1; i >= 0; i--) {
       const p = projectiles[i];
 
-      // Самонаведение на бегуна: пока он на поле, снежок летит в его текущую позицию
+      // Самонаведение на бегуна
       if (p.target.type === 'runner') {
         const r = p.target.runner;
         if (r.state === 'runOut' || r.state === 'wait' || r.state === 'runBack') {
@@ -1314,7 +1315,7 @@
 
         if (p.target.type === 'runner') {
           const r = p.target.runner;
-          // Если бегунок успел убежать или уже лежит — это просто промах в снег
+          // Если бегунок успел спрятаться за стеной — снежок рассыпается в снегу
           if (r.state === 'runOut' || r.state === 'wait' || r.state === 'runBack') {
             runnerDown(r);
             msg.textContent = '🎯 Попали в бегущего!';
@@ -1340,7 +1341,6 @@
     }
   }
 
-  // Попадание в крепость
   function hitFort(fort, x, y) {
     if (!fort.alive || gameOver) return;
 
@@ -1360,7 +1360,6 @@
     fort.el.classList.add('destroyed');
     gameOver = true;
 
-    // Большой взрыв вдоль всей стены
     const cx = fortCx(fort.side);
     for (let k = 0; k < 5; k++) {
       setTimeout(() => spawnBurst(cx - 60 + k * 30, 25 + Math.random() * 30), k * 120);
@@ -1403,9 +1402,10 @@
 
   function runnerRespawn(r) {
     if (gameOver || !forts[r.side].alive) return;
-    refreshGeoms();
+    refreshZones();
     r.homeX = r.side === 'left' ? geoms.fLExit : geoms.fREntr;
-    r.runX  = r.side === 'left' ? geoms.sw * 0.43 : geoms.sw * 0.46;
+    // Бегут ДО края ёлки, но не дальше — ёлка неприкосновенна
+    r.runX  = r.side === 'left' ? geoms.treeL - 66 : geoms.treeR + 66;
     r.x = r.homeX;
     r.state = 'runOut';
     r.el.style.display = 'block';
@@ -1429,7 +1429,6 @@
     }, 2400);
   }
 
-  // Бегунок бросает: во вражеского бегунка ИЛИ в вражескую крепость
   function runnerThrow(r) {
     if (gameOver) return;
 
@@ -1456,7 +1455,6 @@
     launchSnowball(r.x, 50, target);
   }
 
-  // Выбегание: ЧАЩЕ — каждые 1.2–2.6 секунды
   function scheduleRunner(r) {
     const delay = 1200 + Math.random() * 1400;
     setTimeout(() => {
@@ -1467,7 +1465,6 @@
   scheduleRunner(runners[0]);
   scheduleRunner(runners[1]);
 
-  // Кидок из крепости: только в бегущего ИЛИ в вражескую крепость
   function throwFromFort(side) {
     if (gameOver || !forts[side].alive) return;
 
@@ -1495,7 +1492,6 @@
     launchSnowball(startX, 70, target);
   }
 
-  // Обстрел: чаще
   function fortFireLoop() {
     const alive = Object.values(forts).filter(f => f.alive);
     if (alive.length && !gameOver) {
@@ -1509,6 +1505,11 @@
     for (const r of runners) {
       if (r.state === 'runOut') {
         r.x += r.dir * 85 * dt;
+        // Жёсткий предел: не заходим за край ёлки
+        const limit = r.side === 'left' ? geoms.treeL - 26 : geoms.treeR + 26;
+        if (r.side === 'left' && r.x >= limit) r.x = limit;
+        if (r.side === 'right' && r.x <= limit) r.x = limit;
+
         if (Math.abs(r.x - r.runX) < 8) {
           r.state = 'wait';
           runnerThrow(r);
@@ -1527,21 +1528,108 @@
     }
   }
 
-  // ===== «МЕДИКИ»: сидящие лечат лежащих =====
-  const medics = [
-    { el: document.getElementById('sit1'), patient: document.getElementById('lie1') },
-    { el: document.getElementById('sit2'), patient: document.getElementById('lie2') }
+  // ===== МЕДИКИ: утаскивают раненых в свою крепость =====
+  const patients = [
+    { el: document.getElementById('lie1'), side: 'left',  x: 0, state: 'field' },
+    { el: document.getElementById('lie2'), side: 'right', x: 0, state: 'field' }
   ];
 
-  function healLoop() {
-    const m = medics[Math.floor(Math.random() * medics.length)];
-    if (!m.el.classList.contains('heal')) {
-      m.el.classList.add('heal');
-      setTimeout(() => m.el.classList.remove('heal'), 2450);
-    }
-    setTimeout(healLoop, 2600 + Math.random() * 1800);
+  const medics = [
+    { el: document.getElementById('med1'), side: 'left',  x: 0, state: 'sit', wait: 0, goneT: 0, patient: patients[0] },
+    { el: document.getElementById('med2'), side: 'right', x: 0, state: 'sit', wait: 0, goneT: 0, patient: patients[1] }
+  ];
+
+  function placePair(m) {
+    const p = m.patient;
+    const dir = m.side === 'left' ? -1 : 1; // направление к своей крепости
+    // Медик стоит между раненым и ёлкой, раненый — ближе к крепости
+    p.el.style.left = p.x + 'px';
+    m.el.style.left = (p.x - dir * 30) + 'px';
   }
-  setTimeout(healLoop, 1500);
+
+  function respawnPair(m) {
+    refreshZones();
+    const z = m.side === 'left' ? zones.L : zones.R;
+    const p = m.patient;
+    const dir = m.side === 'left' ? -1 : 1;
+
+    p.x = z[0] + Math.random() * Math.max(20, z[1] - z[0]);
+    m.x = p.x - dir * 30;
+
+    p.el.style.opacity = '1';
+    m.el.style.opacity = '1';
+    p.el.classList.remove('carried');
+    m.el.classList.remove('runner');
+    m.el.classList.add('sit');
+
+    p.state = 'field';
+    m.state = 'sit';
+    m.wait = 4 + Math.random() * 4;
+    placePair(m);
+  }
+
+  function initField() {
+    refreshZones();
+    for (const m of medics) {
+      const z = m.side === 'left' ? zones.L : zones.R;
+      m.patient.x = z[0] + Math.random() * Math.max(20, z[1] - z[0]);
+      m.wait = 3 + Math.random() * 3;
+      m.state = 'sit';
+      placePair(m);
+    }
+  }
+
+  function updateMedics(dt) {
+    for (const m of medics) {
+      const p = m.patient;
+      const dir = m.side === 'left' ? -1 : 1;
+
+      if (m.state === 'sit') {
+        m.wait -= dt;
+        if (m.wait <= 0 && p.state === 'field' && !gameOver && forts[m.side].alive) {
+          m.el.classList.remove('sit');
+          m.el.classList.add('runner');
+          p.el.classList.add('carried');
+          m.state = 'drag';
+        }
+      }
+
+      else if (m.state === 'drag') {
+        // Тащим раненого к своей крепости
+        p.x += dir * 70 * dt;
+        m.x = p.x - dir * 30;
+
+        const edge = m.side === 'left' ? geoms.fLExit + 6 : geoms.fREntr - 6;
+        const arrived = m.side === 'left' ? p.x <= edge : p.x >= edge;
+
+        if (arrived) {
+          // Оба уходят за крепость — растворяются
+          p.el.style.opacity = '0';
+          m.el.style.opacity = '0';
+          p.state = 'gone';
+          m.state = 'gone';
+          m.goneT = 5 + Math.random() * 4;
+        } else {
+          placePair(m);
+        }
+      }
+
+      else if (m.state === 'gone') {
+        m.goneT -= dt;
+        if (m.goneT <= 0 && !gameOver && forts[m.side].alive) {
+          respawnPair(m);
+        }
+      }
+    }
+  }
+
+  initField();
+  window.addEventListener('resize', () => {
+    refreshZones();
+    for (const m of medics) {
+      if (m.state === 'sit' && m.patient.state === 'field') placePair(m);
+    }
+  });
 
   // ===== ЧАСТИЦЫ =====
   function spawnBurst(x, y) {
@@ -1616,6 +1704,7 @@
     lastTime = now;
     updateProjectiles(dt);
     updateRunners(dt);
+    updateMedics(dt);
     updateParticles(dt);
     requestAnimationFrame(gameLoop);
   }
