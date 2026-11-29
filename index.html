@@ -202,6 +202,25 @@
     -webkit-line-clamp: 2; -webkit-box-orient: vertical;
   }
 
+  /* ЗАКРЫТЫЙ ШАРИК: потемнел, не крутится, трясётся при попытке */
+  .ball.locked .front { filter: brightness(.62) saturate(.7); }
+  .ball.locked .front::after { opacity: .5; }
+  .ball.locked .ball-inner::after {
+    content: '🔒';
+    position: absolute;
+    bottom: -8px; right: -6px;
+    font-size: .8rem;
+    z-index: 6;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.6));
+  }
+  .ball.locked.shake { animation: ballShake .45s ease-out; }
+  @keyframes ballShake {
+    0%, 100% { transform: translateX(0) rotate(0); }
+    20%      { transform: translateX(-5px) rotate(-6deg); }
+    45%      { transform: translateX(5px) rotate(6deg); }
+    70%      { transform: translateX(-3px) rotate(-3deg); }
+  }
+
   .trunk {
     width: 70px; height: 65px;
     background:
@@ -552,7 +571,7 @@
   .gift-link:hover { background: var(--accent); color: #111; }
   .gift-link[hidden] { display: none; }
 
-  /* ===== ПОДАРКИ: НИЖНЯЯ СЕКЦИЯ ===== */
+  /* ===== ПОДАРКИ ===== */
   .gifts-section {
     margin-top: 55px;
     padding: 40px 16px 70px;
@@ -645,6 +664,26 @@
     border: 1px solid rgba(255,215,0,.3);
   }
 
+  /* ЗАКРЫТАЯ КАРТОЧКА: секретик */
+  .card.locked {
+    background: linear-gradient(160deg, #1b2a3e, #101a28);
+    border-style: dashed;
+    border-color: rgba(255,255,255,.2);
+  }
+  .card.locked:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,.45);
+    box-shadow: 0 8px 22px rgba(0,0,0,.45);
+  }
+  .card.locked .icon { filter: grayscale(1) brightness(.6); }
+  .card.locked .secret-name {
+    font-weight: 700; font-size: 1.1rem; color: #cfe0f5;
+  }
+  .card.locked .secret-date {
+    margin-top: 8px; font-size: .85rem; color: #8fa9c9;
+  }
+  .card.locked.shake { animation: ballShake .45s ease-out; }
+
   /* ===== ОВЕРЛЕЙ ===== */
   .overlay {
     position: fixed; inset: 0;
@@ -701,6 +740,16 @@
     padding: 10px 14px; border-radius: 0 10px 10px 0;
     margin-top: 12px; font-size: .96rem; line-height: 1.55;
   }
+  .panel .secret-box {
+    text-align: center;
+    background: rgba(129,212,250,.08);
+    border: 1px dashed rgba(129,212,250,.4);
+    border-radius: 14px;
+    padding: 18px 14px;
+    margin-top: 14px;
+    font-size: 1.05rem; line-height: 1.6;
+  }
+  .panel .secret-box .big { font-size: 1.6rem; }
 
   .listen-links {
     display: flex; gap: 10px; flex-wrap: wrap;
@@ -741,9 +790,9 @@
 <body class="theme-zelda">
 
   <h1 id="pageTitle">🎄 Адвент-Ёлка 🎄</h1>
-  <p class="subtitle" id="pageSubtitle">Открывай шарики — внутри задания: приготовь или послушай!</p>
+  <p class="subtitle" id="pageSubtitle">Каждый день открывается один шарик — до этого он секретик!</p>
 
-  <!-- ===== АДВЕНТ (НАЧАЛО СТРАНИЦЫ) ===== -->
+  <!-- ===== АДВЕНТ ===== -->
   <div class="countdown">
     <div class="cd-cell"><div class="cd-num" id="cdDays">0</div><div class="cd-label">дней</div></div>
     <div class="cd-cell"><div class="cd-num" id="cdHours">0</div><div class="cd-label">часов</div></div>
@@ -754,7 +803,6 @@
   <div class="controls">
     <button class="btn active" data-theme="theme-zelda">🗡️ Zelda: OoT 2026</button>
     <button class="btn" data-theme="theme-hp">⚡ Harry Potter</button>
-    <button class="btn" id="resetBtn">🔄 Сбросить</button>
   </div>
 
   <div class="scene">
@@ -841,10 +889,10 @@
     <span id="giftLink" class="gift-link" hidden></span>
   </div>
 
-  <!-- ===== ПОДАРКИ (НИЖЕ, ЧТОБЫ ВЫБИРАТЬ) ===== -->
+  <!-- ===== ПОДАРКИ ===== -->
   <div class="gifts-section" id="gifts">
     <h2>🎁 Подарки</h2>
-    <p class="g-sub">Выбери вкладку: кулинария — рецепты из шариков, музыка — песни с авторами и лучшими местами для прослушивания.</p>
+    <p class="g-sub">Открываются только те дни, которые уже наступили. Будущие — секретики!</p>
 
     <div class="tabs">
       <button class="tab active" data-tab="cook">🍰 Кулинария</button>
@@ -1037,14 +1085,14 @@
   const themes = {
     'theme-zelda': {
       title: '🗡️ Ёлка Хайрула 🗡️',
-      subtitle: '31 задание — приготовь и послушай!',
+      subtitle: 'Каждый день открывается один шарик — до этого он секретик!',
       palette: ['#1b5e20', '#ffd700', '#2e7d32', '#c9a227', '#0e3312'],
       garlandColors: ['#ffd700', '#69f0ae', '#4fc3f7', '#ff5252', '#ffab40', '#e0e0e0'],
       finish: '🎉 ХАЙРУЛ СПАСЁН! Все 31 задание открыто! 🎉'
     },
     'theme-hp': {
       title: '⚡ Ёлка Хогвартса ⚡',
-      subtitle: '31 задание — магия скрыта в каждом!',
+      subtitle: 'Каждый день открывается один шарик — до этого он секретик!',
       palette: ['#7b1113', '#e0b050', '#3b0d0d', '#1a1a2e', '#5c1a1a'],
       garlandColors: ['#e0b050', '#ff5252', '#4fc3f7', '#b388ff', '#ffd700', '#69f0ae'],
       finish: '🎉 Все 31 задание открыто! Волшебство сработало! 🎉'
@@ -1067,6 +1115,16 @@
   const overlay = document.getElementById('overlay');
   const panel = document.getElementById('panel');
   const tabHint = document.getElementById('tabHint');
+
+  // ===== КАКОЙ СЕГОДНЯ ДЕНЬ АДВЕНТА =====
+  // В декабре — сегодняшнее число. До декабря все шарики закрыты (0).
+  // Раскомментируй строку ниже, если хочешь проверить всю ёлку прямо сейчас:
+  // const FORCED_DAY = 31; // убери комметарий, чтобы открыть все дни
+  function adventDay() {
+    // if (typeof FORCED_DAY === 'number') return FORCED_DAY;
+    const now = new Date();
+    return now.getMonth() === 11 ? now.getDate() : 0;
+  }
 
   // ===== ЗВЁЗДНОЕ НЕБО И ЛУНА =====
   const sky = document.createElement('div');
@@ -1124,11 +1182,6 @@
   }
   tickCountdown();
   setInterval(tickCountdown, 1000);
-
-  function todayAdventNumber() {
-    const now = new Date();
-    return now.getMonth() === 11 ? now.getDate() : null;
-  }
 
   function shuffledNums() {
     const nums = Array.from({length: 31}, (_, i) => i + 1);
@@ -1213,6 +1266,12 @@
     tree.appendChild(svg);
   }
 
+  function pluralDays(n) {
+    if (n % 10 === 1 && n % 100 !== 11) return n + ' день';
+    if ([2,3,4].includes(n % 10) && ![12,13,14].includes(n % 100)) return n + ' дня';
+    return n + ' дней';
+  }
+
   function buildTree() {
     tree.innerHTML = '';
     openedCount = 0;
@@ -1220,7 +1279,7 @@
 
     const t = themes[currentTheme];
     const scale = tree.clientWidth / TREE_W;
-    const todayNum = todayAdventNumber();
+    const adv = adventDay();
 
     buildGarlands(scale, t.garlandColors);
 
@@ -1230,21 +1289,35 @@
     nums.forEach((n, idx) => {
       const p = positions[idx];
       const task = TASKS[n - 1];
+      const locked = n > adv;
 
       const ball = document.createElement('div');
-      ball.className = 'ball';
+      ball.className = 'ball' + (locked ? ' locked' : '');
       ball.style.left = (p.x * scale) + 'px';
       ball.style.top = (p.y * scale) + 'px';
 
-      if (n === todayNum) ball.classList.add('today');
+      if (n === adv) ball.classList.add('today');
 
+      // У закрытых шариков не показываем задание на обратной стороне
       ball.innerHTML = `
         <div class="ball-inner">
           <div class="face front" style="background:${ballColor(t.palette)}">${n}</div>
-          <div class="face back">${task.i}<div class="bt">${task.n}</div></div>
+          ${locked
+            ? '<div class="face back">🔒</div>'
+            : `<div class="face back">${task.i}<div class="bt">${task.n}</div></div>`}
         </div>`;
 
       ball.addEventListener('click', () => {
+        if (locked) {
+          ball.classList.remove('shake');
+          void ball.offsetWidth;
+          ball.classList.add('shake');
+          setTimeout(() => ball.classList.remove('shake'), 500);
+          msg.textContent = `🔒 Секретик! Шарик №${n} откроется ${n} декабря`;
+          giftLink.hidden = true;
+          return;
+        }
+
         const wasOpen = ball.classList.contains('open');
         ball.classList.toggle('open');
         if (!wasOpen) {
@@ -1252,7 +1325,7 @@
           let label = task.t === 'music' ? '🎧 Послушать' :
                       task.t === 'recipe' ? '📖 Как приготовить' : '🎁 Открыть сюрприз';
           let text = `Задание №${n}: ${task.n}`;
-          if (n === todayNum) text = '✨ Дневное задание! ' + text;
+          if (n === adv) text = '✨ Дневное задание! ' + text;
 
           msg.textContent = text;
           giftLink.textContent = label + ' ↓';
@@ -1267,25 +1340,10 @@
     });
   }
 
-  // Клик по ссылке из шарика: прокрутка к подаркам + открытие нужного дня
-  function openFromAdvent(d) {
-    const task = TASKS[d - 1];
-    if (task.t === 'music') {
-      if (currentTab !== 'music') switchTab('music');
-      setTimeout(() => { openSong(task); }, 150);
-    } else if (task.t === 'recipe') {
-      if (currentTab !== 'cook') switchTab('cook');
-      setTimeout(() => { openRecipe(d); }, 150);
-    } else {
-      openSpecial();
-    }
-    document.getElementById('gifts').scrollIntoView({ behavior: 'smooth' });
-  }
-
-  // ===== ПОДАРКИ: ВКЛАДКИ И КАРТОЧКИ =====
+  // ===== ПОДАРКИ =====
   const HINTS = {
-    cook: 'Нажми на карточку с шариком — откроется подробный рецепт: ингредиенты и шаги.',
-    music: 'Нажми на песню — покажу автора, где лучше слушать и самый классный момент.'
+    cook: 'Открытые дни показывают рецепты. Будущие — секретики до своей даты.',
+    music: 'Открытые дни показывают песни. Будущие — секретики до своей даты.'
   };
 
   let currentTab = 'cook';
@@ -1299,33 +1357,70 @@
 
   function renderGrid(tab) {
     grid.innerHTML = '';
+    const adv = adventDay();
 
-    if (tab === 'cook') {
-      TASKS.filter(t => t.t === 'recipe').forEach(r => {
-        const card = document.createElement('div');
-        card.className = 'card';
+    const items = tab === 'cook'
+      ? TASKS.filter(t => t.t === 'recipe')
+      : SONGS.slice();
+
+    items.forEach(item => {
+      const locked = item.d > adv;
+      const card = document.createElement('div');
+      card.className = 'card' + (locked ? ' locked' : '');
+
+      if (locked) {
         card.innerHTML = `
-          <div class="day">День ${r.d}</div>
-          <div class="icon">${r.i}</div>
-          <div class="name">${r.n}</div>
-          <span class="ball-n">Шарик №${r.d}</span>`;
-        card.addEventListener('click', () => openRecipe(r.d));
-        grid.appendChild(card);
-      });
-    } else {
-      SONGS.forEach(s => {
-        const card = document.createElement('div');
-        card.className = 'card';
+          <div class="day">День ${item.d}</div>
+          <div class="icon">${item.i}</div>
+          <div class="secret-name">🔒 Секретик</div>
+          <div class="secret-date">Откроется ${item.d} декабря</div>`;
+        card.addEventListener('click', () => {
+          card.classList.remove('shake');
+          void card.offsetWidth;
+          card.classList.add('shake');
+          setTimeout(() => card.classList.remove('shake'), 500);
+          openSecret(item.d);
+        });
+      } else if (tab === 'cook') {
         card.innerHTML = `
-          <div class="day">День ${s.d}</div>
-          <div class="icon">${s.i}</div>
-          <div class="name">${s.n}</div>
-          <div class="sub">Автор: ${s.a}</div>
+          <div class="day">День ${item.d}</div>
+          <div class="icon">${item.i}</div>
+          <div class="name">${item.n}</div>
+          <span class="ball-n">Шарик №${item.d}</span>`;
+        card.addEventListener('click', () => openRecipe(item.d));
+      } else {
+        card.innerHTML = `
+          <div class="day">День ${item.d}</div>
+          <div class="icon">${item.i}</div>
+          <div class="name">${item.n}</div>
+          <div class="sub">Автор: ${item.a}</div>
           <div class="listen-tags"><span>YouTube</span><span>Яндекс Музыка</span><span>Spotify</span></div>`;
-        card.addEventListener('click', () => openSong(s));
-        grid.appendChild(card);
-      });
-    }
+        card.addEventListener('click', () => openSong(item));
+      }
+
+      grid.appendChild(card);
+    });
+  }
+
+  function openSecret(d) {
+    const adv = adventDay();
+    const wait = Math.max(0, d - adv);
+
+    panel.innerHTML = `
+      <button class="close-x" onclick="closePanel()">✕</button>
+      <div class="p-icon">🔒</div>
+      <h3 class="ptitle">Секретик!</h3>
+      <div class="p-day">День №${d} адвента</div>
+      <div class="secret-box">
+        <div class="big">🤫</div>
+        Этот подарок ещё спрятан под ёлкой.<br>
+        Откроется <b>${d} декабря</b>.<br>
+        Осталось подождать ${wait > 0 ? pluralDays(wait) : 'совсем чуть-чуть'}!
+      </div>
+      <div class="tip">💡 Каждый день адвента открывается ровно один новый секрет. Возвращайся назавтра!</div>`;
+
+    overlay.classList.add('show');
+    panel.scrollTop = 0;
   }
 
   function openRecipe(d) {
@@ -1861,8 +1956,6 @@
       buildTree();
     });
   });
-
-  document.getElementById('resetBtn').addEventListener('click', buildTree);
 
   // ===== СНЕГ =====
   const canvas = document.getElementById('snow-canvas');
