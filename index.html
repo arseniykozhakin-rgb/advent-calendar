@@ -5,33 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Адвент-Ёлка 🎄</title>
 <style>
-  /* ===== ТЕМЫ ===== */
   :root {
-    --bg1: #0c1520;
-    --bg2: #1b2f44;
-    --accent: #ffd700;
-    --text: #ffffff;
-    --needle1: #2e7d32;
-    --needle2: #17421a;
-    --trunk: #5d3a1a;
+    --bg1: #0c1520; --bg2: #1b2f44; --accent: #ffd700; --text: #ffffff;
+    --needle1: #2e7d32; --needle2: #17421a; --trunk: #5d3a1a;
   }
-
   body.theme-zelda {
-    --bg1: #0a1a12;
-    --bg2: #16402e;
-    --accent: #ffd700;
-    --text: #fff8dc;
-    --needle1: #1b5e20;
-    --needle2: #0e3312;
+    --bg1: #0a1a12; --bg2: #16402e; --accent: #ffd700; --text: #fff8dc;
+    --needle1: #1b5e20; --needle2: #0e3312;
   }
-
   body.theme-hp {
-    --bg1: #0b0b18;
-    --bg2: #2b1a3a;
-    --accent: #e0b050;
-    --text: #f3e9d2;
-    --needle1: #1f4d2b;
-    --needle2: #0d2614;
+    --bg1: #0b0b18; --bg2: #2b1a3a; --accent: #e0b050; --text: #f3e9d2;
+    --needle1: #1f4d2b; --needle2: #0d2614;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
@@ -48,92 +32,50 @@
   }
 
   h1 {
-    font-size: 2.2rem;
-    margin-bottom: 5px;
-    letter-spacing: 2px;
+    font-size: 2.2rem; margin-bottom: 5px; letter-spacing: 2px;
     text-shadow: 0 0 20px var(--accent);
   }
-
   .subtitle { opacity: .8; margin-bottom: 25px; }
 
-  /* ===== ЗИМНИЙ СЧЁТЧИК ===== */
+  /* ===== СЧЁТЧИК ===== */
   .countdown {
-    display: flex;
-    justify-content: center;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-bottom: 30px;
-    padding-top: 14px;
+    display: flex; justify-content: center; gap: 14px;
+    flex-wrap: wrap; margin-bottom: 30px; padding-top: 14px;
   }
-
   .cd-cell {
-    position: relative;
-    min-width: 96px;
-    padding: 14px 10px 10px;
+    position: relative; min-width: 96px; padding: 14px 10px 10px;
     background: linear-gradient(180deg, #3d5a80, #1c2e45);
-    border: 2px solid var(--accent);
-    border-radius: 14px;
+    border: 2px solid var(--accent); border-radius: 14px;
     box-shadow: 0 4px 15px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15);
   }
-
   .cd-cell::after {
-    content: '';
-    position: absolute;
-    inset: 3px;
-    border-radius: 10px;
-    border: 1px solid rgba(255,255,255,.25);
-    pointer-events: none;
+    content: ''; position: absolute; inset: 3px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.25); pointer-events: none;
   }
-
   .cd-cell::before {
-    content: '';
-    position: absolute;
-    top: -13px; left: -6px; right: -6px;
-    height: 18px;
+    content: ''; position: absolute;
+    top: -13px; left: -6px; right: -6px; height: 18px;
     background: #f4f9ff;
     border-radius: 14px 18px 4px 4px / 18px 14px 4px 4px;
-    box-shadow:
-      2px -3px 0 -2px #f4f9ff,
-      -4px -2px 0 -3px #eef4ff,
-      8px -1px 0 -5px #f4f9ff;
+    box-shadow: 2px -3px 0 -2px #f4f9ff, -4px -2px 0 -3px #eef4ff, 8px -1px 0 -5px #f4f9ff;
     z-index: 2;
   }
-
   .cd-num {
-    font-size: 2.2rem;
-    font-weight: 900;
-    color: var(--accent);
-    text-shadow: 0 0 12px var(--accent);
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
+    font-size: 2.2rem; font-weight: 900; color: var(--accent);
+    text-shadow: 0 0 12px var(--accent); font-variant-numeric: tabular-nums; line-height: 1;
   }
-
   .cd-label {
-    margin-top: 5px;
-    font-size: .75rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    opacity: .75;
-    color: #dfe9ff;
+    margin-top: 5px; font-size: .75rem; text-transform: uppercase;
+    letter-spacing: 1px; opacity: .75; color: #dfe9ff;
   }
 
-  .ball.today .front {
-    border: 3px solid #fff;
-    animation: todayPulse 1.4s infinite;
-  }
-
+  .ball.today .front { border: 3px solid #fff; animation: todayPulse 1.4s infinite; }
   .ball.today::after {
-    content: 'сегодня ✨';
-    position: absolute;
-    top: -20px; left: 50%;
-    transform: translateX(-50%);
-    font-size: .65rem;
-    color: #fff;
-    text-shadow: 0 0 6px #ffd700;
-    white-space: nowrap;
-    z-index: 5;
+    content: 'сегодня ✨'; position: absolute;
+    top: -20px; left: 50%; transform: translateX(-50%);
+    font-size: .65rem; color: #fff; text-shadow: 0 0 6px #ffd700;
+    white-space: nowrap; z-index: 5;
   }
-
   @keyframes todayPulse {
     0%, 100% { box-shadow: 0 0 6px 2px rgba(255,215,0,.7); }
     50%      { box-shadow: 0 0 18px 6px rgba(255,215,0,1); }
@@ -144,110 +86,66 @@
     display: flex; justify-content: center; gap: 12px;
     flex-wrap: wrap; margin-bottom: 35px;
   }
-
   .btn {
-    padding: 10px 22px;
-    border: 2px solid var(--accent);
-    background: transparent;
-    color: var(--accent);
-    font-weight: bold;
-    border-radius: 25px;
-    cursor: pointer;
-    transition: all .3s;
-    font-size: .95rem;
+    padding: 10px 22px; border: 2px solid var(--accent);
+    background: transparent; color: var(--accent);
+    font-weight: bold; border-radius: 25px; cursor: pointer;
+    transition: all .3s; font-size: .95rem;
   }
-
   .btn:hover, .btn.active {
-    background: var(--accent);
-    color: #111;
-    box-shadow: 0 0 15px var(--accent);
-    transform: translateY(-2px);
+    background: var(--accent); color: #111;
+    box-shadow: 0 0 15px var(--accent); transform: translateY(-2px);
   }
 
   /* ===== СЦЕНА ===== */
   .scene {
-    position: relative;
-    width: 100%;
-    min-height: 640px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    position: relative; width: 100%; min-height: 640px;
+    display: flex; flex-direction: column; align-items: center;
   }
-
   .battle { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
 
   .star {
-    font-size: 3.2rem;
-    z-index: 8;
+    font-size: 3.2rem; z-index: 8;
     filter: drop-shadow(0 0 15px #ffd700);
-    animation: starGlow 2.5s infinite alternate;
-    margin-bottom: -18px;
+    animation: starGlow 2.5s infinite alternate; margin-bottom: -18px;
   }
-
   @keyframes starGlow {
     0%, 100% { transform: scale(1) rotate(-3deg); }
     50%      { transform: scale(1.15) rotate(3deg); }
   }
 
   .scene::before {
-    content: '';
-    position: absolute;
-    bottom: 60px;
-    left: 50%;
+    content: ''; position: absolute; bottom: 60px; left: 50%;
     transform: translateX(-50%);
-    width: 620px;
-    height: 220px;
+    width: 620px; height: 220px;
     background: radial-gradient(ellipse at center, rgba(255,215,140,.16), transparent 70%);
-    z-index: 0;
-    pointer-events: none;
-    filter: blur(10px);
+    z-index: 0; pointer-events: none; filter: blur(10px);
   }
 
-  /* ===== БОЛЬШАЯ ЁЛКА ===== */
   .tree {
-    position: relative;
-    width: min(460px, 60vw);
-    height: 620px;
+    position: relative; width: min(460px, 60vw); height: 620px;
     background:
       radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.10), transparent 55%),
-      repeating-linear-gradient(
-        115deg,
-        rgba(255,255,255,.05) 0 2px,
-        transparent 2px 26px
-      ),
+      repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 2px, transparent 2px 26px),
       linear-gradient(180deg, var(--needle1), var(--needle2));
     clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
     filter: drop-shadow(0 24px 28px rgba(0,0,0,.65));
   }
-
   .tree .wires {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-    pointer-events: none;
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 1; pointer-events: none;
   }
-
   .bulb {
-    position: absolute;
-    width: 13px; height: 13px;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 2;
+    position: absolute; width: 13px; height: 13px; border-radius: 50%;
+    pointer-events: none; z-index: 2;
     animation: twinkle 1.8s infinite;
     box-shadow: 0 0 12px currentColor, 0 0 4px currentColor;
   }
-
   .bulb::after {
-    content: '';
-    position: absolute;
-    inset: -10px;
-    border-radius: 50%;
+    content: ''; position: absolute; inset: -10px; border-radius: 50%;
     background: radial-gradient(circle, currentColor 0%, transparent 70%);
     opacity: .35;
   }
-
   @keyframes twinkle {
     0%, 100% { opacity: 1; transform: scale(1); }
     50%      { opacity: .3; transform: scale(.85); }
@@ -255,158 +153,110 @@
 
   /* ===== ШАРИКИ ===== */
   .ball {
-    position: absolute;
-    width: 52px; height: 52px;
-    margin: -26px 0 0 -26px;
-    perspective: 700px;
-    cursor: pointer;
-    z-index: 3;
+    position: absolute; width: 52px; height: 52px;
+    margin: -26px 0 0 -26px; perspective: 700px; cursor: pointer; z-index: 3;
   }
-
   .ball::before {
-    content: '';
-    position: absolute;
-    top: -9px; left: 50%;
-    width: 2px; height: 9px;
-    background: rgba(255,255,255,.55);
-    z-index: 4;
+    content: ''; position: absolute; top: -9px; left: 50%;
+    width: 2px; height: 9px; background: rgba(255,255,255,.55); z-index: 4;
   }
-
   .ball-inner {
-    width: 100%; height: 100%;
-    border-radius: 50%;
-    position: relative;
-    transform-style: preserve-3d;
+    width: 100%; height: 100%; border-radius: 50%;
+    position: relative; transform-style: preserve-3d;
     transition: transform .65s cubic-bezier(.68,-.4,.27,1.4);
   }
-
   .ball.open .ball-inner { transform: rotateY(180deg); }
   .ball:hover .ball-inner { transform: scale(1.08); }
   .ball.open:hover .ball-inner { transform: rotateY(180deg) scale(1.08); }
 
   .face {
-    position: absolute; inset: 0;
-    border-radius: 50%;
+    position: absolute; inset: 0; border-radius: 50%;
     backface-visibility: hidden;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 900; font-size: 1.25rem;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
   }
-
   .front {
-    color: #fff;
+    color: #fff; font-weight: 900; font-size: 1.25rem;
     text-shadow: 1px 1px 3px rgba(0,0,0,.6);
     border: 2px solid rgba(255,255,255,.75);
-    box-shadow:
-      inset -6px -8px 12px rgba(0,0,0,.35),
-      inset 6px 8px 10px rgba(255,255,255,.35),
-      0 4px 8px rgba(0,0,0,.5);
+    box-shadow: inset -6px -8px 12px rgba(0,0,0,.35), inset 6px 8px 10px rgba(255,255,255,.35), 0 4px 8px rgba(0,0,0,.5);
   }
   .front::after {
-    content: '';
-    position: absolute;
-    top: 7px; left: 9px;
-    width: 12px; height: 8px;
-    background: rgba(255,255,255,.85);
-    border-radius: 50%;
-    transform: rotate(-25deg);
-    filter: blur(1px);
+    content: ''; position: absolute; top: 7px; left: 9px;
+    width: 12px; height: 8px; background: rgba(255,255,255,.85);
+    border-radius: 50%; transform: rotate(-25deg); filter: blur(1px);
   }
-
   .back {
     transform: rotateY(180deg);
     background: radial-gradient(circle at 35% 30%, #fffef2, #f0e2b6);
-    color: #333;
-    font-size: 1.6rem;
+    color: #333; font-size: 1.15rem;
     border: 2px solid var(--accent);
+    padding: 2px;
+  }
+  .back .bt {
+    font-size: .42rem; font-weight: 700; line-height: 1.15;
+    margin-top: 1px; max-width: 46px; overflow: hidden;
+    text-overflow: ellipsis; display: -webkit-box;
+    -webkit-line-clamp: 2; -webkit-box-orient: vertical;
   }
 
-  /* ===== СТВОЛ ===== */
   .trunk {
     width: 70px; height: 65px;
     background:
       repeating-linear-gradient(90deg, rgba(0,0,0,.15) 0 3px, transparent 3px 12px),
       linear-gradient(180deg, #7a4a24, var(--trunk));
     border-radius: 6px 6px 2px 2px;
-    box-shadow: 0 6px 12px rgba(0,0,0,.6);
-    z-index: 6;
+    box-shadow: 0 6px 12px rgba(0,0,0,.6); z-index: 6;
   }
 
-  /* ===== ЗЕМЛЯ ===== */
   .ground {
-    position: relative;
-    width: 100vw;
-    height: 170px;
+    position: relative; width: 100vw; height: 170px;
     background: linear-gradient(180deg, #f4f9ff 0%, #dce9fa 55%, #c3d8ef 100%);
     border-radius: 50% 50% 0 0 / 26px 26px 0 0;
-    margin-top: -10px;
-    z-index: 1;
+    margin-top: -10px; z-index: 1;
   }
-
   .drift {
-    position: absolute;
-    background: #f4f9ff;
-    border-radius: 50%;
-    filter: blur(1px);
-    box-shadow: inset 0 4px 6px rgba(160,190,220,.4);
+    position: absolute; background: #f4f9ff; border-radius: 50%;
+    filter: blur(1px); box-shadow: inset 0 4px 6px rgba(160,190,220,.4);
   }
-  .drift.d1 { width: 200px; height: 76px; left: 6%;    bottom: -20px; }
-  .drift.d2 { width: 170px; height: 64px; right: 6%;   bottom: -16px; }
-  .drift.d3 { width: 120px; height: 48px; left: 44%;   bottom: -10px; opacity: .8; }
-  .drift.d4 { width: 130px; height: 54px; left: 56%;   bottom: -12px; opacity: .8; }
+  .drift.d1 { width: 200px; height: 76px; left: 6%;  bottom: -20px; }
+  .drift.d2 { width: 170px; height: 64px; right: 6%; bottom: -16px; }
+  .drift.d3 { width: 120px; height: 48px; left: 44%; bottom: -10px; opacity: .8; }
+  .drift.d4 { width: 130px; height: 54px; left: 56%; bottom: -12px; opacity: .8; }
 
-  /* ===== ГОРКА: ЛЕВЫЙ УГОЛ ===== */
+  /* ===== ГОРКА ===== */
   .hill {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: min(280px, 24vw);
-    height: 185px;
-    z-index: 2;
-    pointer-events: none;
+    position: absolute; left: 0; bottom: 0;
+    width: min(280px, 24vw); height: 185px;
+    z-index: 2; pointer-events: none;
   }
-
   .hill .slope {
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     background:
       linear-gradient(115deg, transparent 55%, rgba(140,175,210,.28) 78%, transparent 92%),
       linear-gradient(200deg, #ffffff 8%, #eaf2fb 45%, #d4e4f4 100%);
     clip-path: polygon(0 0, 100% 100%, 0 100%);
     box-shadow: inset -8px 0 12px rgba(160,190,220,.35);
   }
-
   .hill .slope::after {
-    content: '';
-    position: absolute;
-    left: 6%;
-    bottom: 0;
-    width: 44%;
-    height: 86%;
+    content: ''; position: absolute; left: 6%; bottom: 0;
+    width: 44%; height: 86%;
     background: linear-gradient(205deg, transparent, rgba(170,200,230,.45) 70%, transparent);
     clip-path: polygon(0 0, 62% 100%, 22% 100%, 0 46%);
     filter: blur(2px);
   }
-
   .hill::before {
-    content: '';
-    position: absolute;
-    top: -14px; left: -10px;
-    width: 90px; height: 36px;
-    background: #f8fbff;
-    border-radius: 50%;
-    box-shadow: inset 0 4px 6px rgba(255,255,255,.9);
+    content: ''; position: absolute; top: -14px; left: -10px;
+    width: 90px; height: 36px; background: #f8fbff;
+    border-radius: 50%; box-shadow: inset 0 4px 6px rgba(255,255,255,.9);
   }
-
   .sled-kid {
-    position: absolute;
-    width: 40px;
-    top: 6px; left: 4px;
+    position: absolute; width: 40px; top: 6px; left: 4px;
     transform-origin: center bottom;
     animation: sledDown 4.2s linear infinite;
   }
   .sled-kid.s2 { animation-delay: -1.4s; }
   .sled-kid.s3 { animation-delay: -2.8s; }
-
   @keyframes sledDown {
     0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
     58%  { transform: translate(186px, 148px) rotate(8deg); opacity: 1; }
@@ -416,111 +266,57 @@
     90%  { transform: translate(0, 0) rotate(0deg); opacity: 1; }
     100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
   }
-
-  .sled {
-    position: absolute;
-    bottom: 0; left: 0;
-    width: 34px; height: 12px;
-  }
-
+  .sled { position: absolute; bottom: 0; left: 0; width: 34px; height: 12px; }
   .sled::before {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #c62828, #8e0000);
-    border-radius: 2px;
-    box-shadow: 0 2px 2px rgba(0,0,0,.4);
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px; background: linear-gradient(90deg, #c62828, #8e0000);
+    border-radius: 2px; box-shadow: 0 2px 2px rgba(0,0,0,.4);
   }
-
   .sled::after {
-    content: '';
-    position: absolute;
-    bottom: 0; right: -4px;
-    width: 8px; height: 8px;
-    border: 3px solid #8e0000;
-    border-left: none;
-    border-bottom: none;
-    border-top-right-radius: 8px;
+    content: ''; position: absolute; bottom: 0; right: -4px;
+    width: 8px; height: 8px; border: 3px solid #8e0000;
+    border-left: none; border-bottom: none; border-top-right-radius: 8px;
   }
-
   .sled .sled-seat {
-    position: absolute;
-    bottom: 3px; left: 2px; right: 2px;
-    height: 5px;
+    position: absolute; bottom: 3px; left: 2px; right: 2px; height: 5px;
     background: linear-gradient(180deg, #b56a3a, #8a4a20);
-    border-radius: 2px;
-    box-shadow: inset 0 1px 1px rgba(255,255,255,.3);
+    border-radius: 2px; box-shadow: inset 0 1px 1px rgba(255,255,255,.3);
   }
-
-  .sled-kid .kid-head {
-    margin: 0 0 -6px 8px;
-    transform: scale(.9);
-  }
-
+  .sled-kid .kid-head { margin: 0 0 -6px 8px; transform: scale(.9); }
   .sled-kid .kid-body {
-    width: 30px; height: 26px;
-    border-radius: 12px 12px 6px 6px;
-    margin: 0 0 -4px 2px;
-    transform: rotate(-6deg);
+    width: 30px; height: 26px; border-radius: 12px 12px 6px 6px;
+    margin: 0 0 -4px 2px; transform: rotate(-6deg);
   }
-
   .sled-kid .kid-body::after {
-    content: '';
-    position: absolute;
-    top: -10px; right: -4px;
-    width: 5px; height: 16px;
-    background: inherit;
-    border-radius: 3px;
-    transform: rotate(-35deg);
+    content: ''; position: absolute; top: -10px; right: -4px;
+    width: 5px; height: 16px; background: inherit;
+    border-radius: 3px; transform: rotate(-35deg);
   }
-
   .sled-kid.s1 .kid-body { background: linear-gradient(180deg, #7e57c2, #4527a0); }
   .sled-kid.s2 .kid-body { background: linear-gradient(180deg, #ec407a, #ad1457); }
   .sled-kid.s3 .kid-body { background: linear-gradient(180deg, #26c6da, #00838f); }
 
-  /* ===== ДВЕ МАЛЕНЬКИЕ КРЕПОСТИ ===== */
-  .fort {
-    position: absolute;
-    width: 150px;
-    z-index: 4;
-    pointer-events: none;
-  }
+  /* ===== КРЕПОСТИ ===== */
+  .fort { position: absolute; width: 150px; z-index: 4; pointer-events: none; }
   .fort-left  { left: 26%; bottom: 2px; }
   .fort-right { right: 1%; bottom: 2px; }
-
   .fort .wall {
-    position: relative;
-    height: 48px;
+    position: relative; height: 48px;
     background:
       repeating-linear-gradient(0deg, rgba(140,170,200,.22) 0 1.5px, transparent 1.5px 16px),
       repeating-linear-gradient(90deg, rgba(140,170,200,.22) 0 1.5px, transparent 1.5px 34px),
       linear-gradient(180deg, #ffffff 0%, #e8f0fa 60%, #cfdff0 100%);
     border-radius: 6px 6px 4px 4px;
-    box-shadow:
-      inset 0 8px 12px rgba(160,190,220,.45),
-      inset 0 -5px 7px rgba(120,150,185,.35),
-      0 4px 8px rgba(0,0,0,.2);
+    box-shadow: inset 0 8px 12px rgba(160,190,220,.45), inset 0 -5px 7px rgba(120,150,185,.35), 0 4px 8px rgba(0,0,0,.2);
   }
-
   .fort .wall::before {
-    content: '';
-    position: absolute;
-    top: -11px; left: 0; right: 0;
-    height: 11px;
+    content: ''; position: absolute; top: -11px; left: 0; right: 0; height: 11px;
     background: repeating-linear-gradient(90deg, #ffffff 0 22px, transparent 22px 38px);
   }
-
   .fort .wall::after {
-    content: '';
-    position: absolute;
-    top: -14px; left: 2%; right: 2%;
-    height: 6px;
-    background: #fbfdff;
-    border-radius: 6px;
-    filter: blur(1px);
+    content: ''; position: absolute; top: -14px; left: 2%; right: 2%;
+    height: 6px; background: #fbfdff; border-radius: 6px; filter: blur(1px);
   }
-
   .fort.shake .wall { animation: wallShake .4s ease-out; }
   @keyframes wallShake {
     0%, 100% { transform: translateX(0); }
@@ -528,34 +324,22 @@
     55%      { transform: translateX(4px) rotate(1deg); }
     80%      { transform: translateX(-2px); }
   }
-
   .fort.destroyed .wall,
   .fort.destroyed .peeker { display: none; }
-
   .fort.destroyed .flag {
-    animation: flagFall .8s ease-in forwards;
-    transform-origin: bottom center;
+    animation: flagFall .8s ease-in forwards; transform-origin: bottom center;
   }
   @keyframes flagFall {
     to { transform: rotate(82deg) translateY(28px); opacity: .75; }
   }
-
   .ruins {
-    display: none;
-    position: absolute;
-    bottom: 0;
-    left: 4%;
-    width: 92%;
-    height: 26px;
+    display: none; position: absolute; bottom: 0; left: 4%; width: 92%; height: 26px;
   }
   .fort.destroyed .ruins { display: block; }
-
   .ruins span {
-    position: absolute;
-    bottom: 0;
+    position: absolute; bottom: 0;
     background: linear-gradient(180deg, #ffffff, #dfe9f5);
-    border-radius: 4px;
-    box-shadow: inset 0 2px 4px rgba(160,190,220,.5);
+    border-radius: 4px; box-shadow: inset 0 2px 4px rgba(160,190,220,.5);
   }
   .ruins .r1 { left: 0;    bottom: 0;  width: 34px; height: 18px; transform: rotate(-9deg); }
   .ruins .r2 { left: 30px; bottom: -2px; width: 40px; height: 14px; transform: rotate(5deg); }
@@ -565,265 +349,158 @@
   .ruins .r6 { left: 58px; bottom: 15px; width: 26px; height: 9px;  transform: rotate(14deg); }
 
   .flag {
-    position: absolute;
-    top: -40px;
-    width: 3px; height: 24px;
-    background: #5a4a3a;
+    position: absolute; top: -40px; width: 3px; height: 24px; background: #5a4a3a;
   }
   .flag::after {
-    content: '';
-    position: absolute;
-    left: 3px; top: 1px;
-    width: 18px; height: 11px;
-    background: var(--flagc, #c62828);
+    content: ''; position: absolute; left: 3px; top: 1px;
+    width: 18px; height: 11px; background: var(--flagc, #c62828);
     clip-path: polygon(0 0, 100% 25%, 0 50%, 100% 75%, 0 100%);
   }
   .fort-left  .flag { right: 12px; }
   .fort-right .flag { left: 12px; }
 
   .peeker {
-    position: absolute;
-    bottom: 44px;
-    width: 24px;
-    transform: translateY(22px);
-    animation: peek 3.4s infinite ease-in-out;
+    position: absolute; bottom: 44px; width: 24px;
+    transform: translateY(22px); animation: peek 3.4s infinite ease-in-out;
   }
   .peeker.p1 { left: 18px; }
   .peeker.p2 { left: 78px;  animation-delay: -1.7s; }
   .peeker.p3 { left: 18px;  animation-delay: -0.8s; }
   .peeker.p4 { left: 78px;  animation-delay: -2.5s; }
-
   @keyframes peek {
     0%, 52%  { transform: translateY(22px); }
     68%, 86% { transform: translateY(0); }
     100%     { transform: translateY(22px); }
   }
-
   .p-head {
-    width: 18px; height: 18px;
-    background: #ffd9b3;
-    border-radius: 50%;
-    position: relative;
-    margin: 0 auto;
+    width: 18px; height: 18px; background: #ffd9b3;
+    border-radius: 50%; position: relative; margin: 0 auto;
   }
-
   .p-head::before {
-    content: '';
-    position: absolute;
-    top: -7px; left: -2px; right: -2px;
-    height: 9px;
-    background: var(--hat, #c62828);
-    border-radius: 8px 8px 2px 2px;
+    content: ''; position: absolute; top: -7px; left: -2px; right: -2px;
+    height: 9px; background: var(--hat, #c62828); border-radius: 8px 8px 2px 2px;
   }
-
   .p-head::after {
-    content: '';
-    position: absolute;
-    top: -11px; left: 50%;
-    transform: translateX(-50%);
-    width: 7px; height: 7px;
-    background: #fff;
-    border-radius: 50%;
+    content: ''; position: absolute; top: -11px; left: 50%;
+    transform: translateX(-50%); width: 7px; height: 7px;
+    background: #fff; border-radius: 50%;
   }
 
   /* ===== РЕБЯТА ===== */
   .kid {
-    position: absolute;
-    width: 34px;
-    height: 58px;
-    pointer-events: none;
-    transition: opacity .35s;
+    position: absolute; width: 34px; height: 58px;
+    pointer-events: none; transition: opacity .35s;
   }
-
   .kid-head {
-    width: 20px; height: 20px;
-    background: #ffd9b3;
-    border-radius: 50%;
-    margin: 0 auto 2px;
-    position: relative;
-    z-index: 2;
+    width: 20px; height: 20px; background: #ffd9b3;
+    border-radius: 50%; margin: 0 auto 2px; position: relative; z-index: 2;
   }
-
   .kid-head::before {
-    content: '';
-    position: absolute;
-    top: -8px; left: -2px; right: -2px;
-    height: 11px;
-    background: var(--hat, #c62828);
-    border-radius: 10px 10px 2px 2px;
+    content: ''; position: absolute; top: -8px; left: -2px; right: -2px;
+    height: 11px; background: var(--hat, #c62828); border-radius: 10px 10px 2px 2px;
   }
-
   .kid-head::after {
-    content: '';
-    position: absolute;
-    top: -12px; left: 50%;
-    transform: translateX(-50%);
-    width: 8px; height: 8px;
-    background: #fff;
-    border-radius: 50%;
-    box-shadow: 0 0 5px rgba(255,255,255,.8);
+    content: ''; position: absolute; top: -12px; left: 50%;
+    transform: translateX(-50%); width: 8px; height: 8px;
+    background: #fff; border-radius: 50%; box-shadow: 0 0 5px rgba(255,255,255,.8);
   }
-
   .kid-eyes {
-    position: absolute;
-    top: 8px; left: 0; right: 0;
-    font-size: 6px;
-    letter-spacing: 3px;
-    color: #3a2a1a;
-    z-index: 3;
+    position: absolute; top: 8px; left: 0; right: 0;
+    font-size: 6px; letter-spacing: 3px; color: #3a2a1a; z-index: 3;
   }
-
   .kid-cheek {
-    position: absolute;
-    top: 11px;
-    width: 5px; height: 3px;
-    background: rgba(255,120,100,.55);
-    border-radius: 50%;
-    filter: blur(1px);
-    z-index: 3;
+    position: absolute; top: 11px; width: 5px; height: 3px;
+    background: rgba(255,120,100,.55); border-radius: 50%;
+    filter: blur(1px); z-index: 3;
   }
   .kid-cheek.l { left: 1px; }
   .kid-cheek.r { right: 1px; }
-
   .kid-body {
-    position: relative;
-    width: 26px; height: 32px;
-    margin: 0 auto;
+    position: relative; width: 26px; height: 32px; margin: 0 auto;
     border-radius: 10px 10px 4px 4px;
     box-shadow: inset 0 -4px 6px rgba(0,0,0,.2), inset 0 2px 3px rgba(255,255,255,.25);
   }
-
   .kid-body::before {
-    content: '';
-    position: absolute;
-    margin-top: -4px;
-    left: 4px; right: 4px;
-    height: 5px;
-    background: linear-gradient(90deg, #ffec8a, #ffd700);
-    border-radius: 3px;
-    box-shadow: 0 1px 2px rgba(0,0,0,.3);
+    content: ''; position: absolute; margin-top: -4px; left: 4px; right: 4px;
+    height: 5px; background: linear-gradient(90deg, #ffec8a, #ffd700);
+    border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,.3);
   }
-
   .kid-arms {
-    position: absolute;
-    top: 8px; left: -4px; right: -4px;
-    height: 8px;
-    display: flex;
-    justify-content: space-between;
+    position: absolute; top: 8px; left: -4px; right: -4px; height: 8px;
+    display: flex; justify-content: space-between;
   }
   .kid-arms span {
-    width: 7px; height: 12px;
-    background: inherit;
-    border-radius: 4px;
-    position: relative;
+    width: 7px; height: 12px; background: inherit;
+    border-radius: 4px; position: relative;
   }
   .kid-arms span::after {
-    content: '';
-    position: absolute;
-    bottom: -4px; left: -1px;
-    width: 8px; height: 7px;
-    background: #c62828;
+    content: ''; position: absolute; bottom: -4px; left: -1px;
+    width: 8px; height: 7px; background: #c62828;
     border-radius: 50% 50% 40% 40%;
   }
-
-  .kid-legs {
-    display: flex;
-    justify-content: center;
-    gap: 4px;
-    margin-top: 2px;
-  }
-
+  .kid-legs { display: flex; justify-content: center; gap: 4px; margin-top: 2px; }
   .kid-legs span {
-    width: 7px; height: 14px;
-    background: #35495e;
-    border-radius: 2px 2px 1px 1px;
-    animation: legs .5s infinite alternate;
+    width: 7px; height: 14px; background: #35495e;
+    border-radius: 2px 2px 1px 1px; animation: legs .5s infinite alternate;
   }
   .kid-legs span:last-child { animation-delay: .25s; }
-
   @keyframes legs {
     0%   { transform: rotate(-14deg); }
     100% { transform: rotate(14deg); }
   }
 
-  /* ===== ЛЕЖАЩИЕ (РАНЕНЫЕ) ===== */
   .kid.lie {
-    transform: rotate(-90deg);
-    transform-origin: 50% 92%;
+    transform: rotate(-90deg); transform-origin: 50% 92%;
     animation: lieWiggle 5s infinite ease-in-out;
   }
-
   @keyframes lieWiggle {
     0%, 100% { transform: rotate(-90deg) translateY(0); }
     50%      { transform: rotate(-88deg) translateY(-2px); }
   }
-
-  /* Раненого тащат — перестаёт шевелиться */
   .kid.lie.carried { animation: none; }
 
   .lump {
-    display: none;
-    position: absolute;
-    top: 34%; left: 22%;
+    display: none; position: absolute; top: 34%; left: 22%;
     width: 15px; height: 9px;
     background: radial-gradient(circle at 35% 30%, #fff, #dcebfa);
-    border-radius: 50%;
-    box-shadow: 0 1px 3px rgba(120,150,185,.5);
-    z-index: 4;
+    border-radius: 50%; box-shadow: 0 1px 3px rgba(120,150,185,.5); z-index: 4;
   }
   .lie .lump, .down .lump { display: block; }
 
   .lie::after, .down::after {
-    content: '';
-    position: absolute;
-    bottom: -4px; left: 6%;
+    content: ''; position: absolute; bottom: -4px; left: 6%;
     width: 30px; height: 9px;
     background: radial-gradient(ellipse, rgba(210,228,248,.9), transparent 75%);
-    border-radius: 50%;
-    filter: blur(1px);
+    border-radius: 50%; filter: blur(1px);
   }
 
-  /* ===== СИДЯЩИЕ «МЕДИКИ» ===== */
   .kid.sit {
-    height: 44px;
-    bottom: 12px;
+    height: 44px; bottom: 12px;
     animation: idleBob 2.6s infinite alternate ease-in-out;
   }
-
   @keyframes idleBob {
     0%   { transform: translateY(0); }
     100% { transform: translateY(-3px); }
   }
-
   .sit .kid-legs {
-    position: absolute;
-    right: -14px;
-    bottom: 1px;
-    flex-direction: column;
-    gap: 3px;
+    position: absolute; right: -14px; bottom: 1px;
+    flex-direction: column; gap: 3px;
   }
   .sit .kid-legs span {
-    width: 15px; height: 7px;
-    border-radius: 0 4px 4px 0;
-    animation: none;
+    width: 15px; height: 7px; border-radius: 0 4px 4px 0; animation: none;
   }
 
-  /* ===== ВЫБЕГАЮЩИЙ БОЕЦ ===== */
   .kid.runner {
-    bottom: 16px;
-    animation: carouselStep .38s infinite alternate ease-in-out;
+    bottom: 16px; animation: carouselStep .38s infinite alternate ease-in-out;
   }
   @keyframes carouselStep {
     0%   { transform: translateY(0) rotate(-4deg); }
     100% { transform: translateY(-7px) rotate(4deg); }
   }
-
   .kid.runner.down {
-    animation: none;
-    transform: rotate(-86deg) translateY(9px);
+    animation: none; transform: rotate(-86deg) translateY(9px);
     transform-origin: 50% 92%;
   }
-
   .kid.getup { animation: kidGetup .7s ease-out forwards; }
   @keyframes kidGetup {
     0%   { transform: rotate(-86deg) translateY(9px); }
@@ -832,32 +509,21 @@
 
   /* ===== СНЕЖОК И ЧАСТИЦЫ ===== */
   .snowball {
-    position: absolute;
-    width: 10px; height: 10px;
+    position: absolute; width: 10px; height: 10px;
     background: radial-gradient(circle at 35% 30%, #fff, #cfe4f7);
-    border-radius: 50%;
-    box-shadow: 0 0 6px rgba(255,255,255,.8);
-    z-index: 10;
-    pointer-events: none;
+    border-radius: 50%; box-shadow: 0 0 6px rgba(255,255,255,.8);
+    z-index: 10; pointer-events: none;
   }
-
   .chip {
-    position: absolute;
-    width: 4px; height: 4px;
+    position: absolute; width: 4px; height: 4px;
     background: radial-gradient(circle at 35% 30%, #fff, #dcebfa);
-    border-radius: 50%;
-    box-shadow: 0 0 4px rgba(255,255,255,.9);
-    z-index: 11;
-    pointer-events: none;
+    border-radius: 50%; box-shadow: 0 0 4px rgba(255,255,255,.9);
+    z-index: 11; pointer-events: none;
   }
-
   .puff {
-    position: absolute;
-    width: 34px; height: 14px;
+    position: absolute; width: 34px; height: 14px;
     background: radial-gradient(ellipse, rgba(255,255,255,.95), rgba(255,255,255,0) 70%);
-    border-radius: 50%;
-    z-index: 10;
-    pointer-events: none;
+    border-radius: 50%; z-index: 10; pointer-events: none;
     animation: puffFade .55s ease-out forwards;
   }
   @keyframes puffFade {
@@ -867,25 +533,26 @@
 
   /* ===== СТАТУС ===== */
   .status-bar {
-    margin: 45px auto 30px;
-    max-width: 620px;
-    padding: 15px 20px;
-    background: rgba(0,0,0,.55);
-    border: 1px solid var(--accent);
-    border-radius: 12px;
-    font-size: 1.2rem;
-    color: var(--accent);
-    min-height: 54px;
-    backdrop-filter: blur(5px);
-    position: relative;
-    z-index: 9;
+    margin: 45px auto 30px; max-width: 640px; padding: 15px 20px;
+    background: rgba(0,0,0,.55); border: 1px solid var(--accent);
+    border-radius: 12px; font-size: 1.2rem; color: var(--accent);
+    min-height: 54px; backdrop-filter: blur(5px);
+    position: relative; z-index: 9;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    flex-wrap: wrap;
   }
+  .gift-link {
+    padding: 3px 14px; border: 1px solid var(--accent);
+    border-radius: 14px; color: var(--accent);
+    text-decoration: none; font-size: .9rem; font-weight: bold;
+    transition: all .25s;
+  }
+  .gift-link:hover { background: var(--accent); color: #111; }
+  .gift-link[hidden] { display: none; }
 
   #snow-canvas {
-    position: fixed; inset: 0;
-    width: 100%; height: 100%;
-    pointer-events: none;
-    z-index: 9998;
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 9998;
   }
 
   @media (max-width: 760px) {
@@ -896,9 +563,8 @@
 <body class="theme-zelda">
 
   <h1 id="pageTitle">🎄 Адвент-Ёлка 🎄</h1>
-  <p class="subtitle" id="pageSubtitle">Открывай шарики — внутри волшебство!</p>
+  <p class="subtitle" id="pageSubtitle">Открывай шарики — внутри задания: приготовь или послушай!</p>
 
-  <!-- ===== СЧЁТЧИК ===== -->
   <div class="countdown">
     <div class="cd-cell"><div class="cd-num" id="cdDays">0</div><div class="cd-label">дней</div></div>
     <div class="cd-cell"><div class="cd-num" id="cdHours">0</div><div class="cd-label">часов</div></div>
@@ -923,27 +589,22 @@
       <div class="drift d3"></div>
       <div class="drift d4"></div>
 
-      <!-- ГОРКА — левый угол -->
       <div class="hill">
         <div class="slope"></div>
         <div class="sled-kid s1">
-          <div class="kid-head"></div>
-          <div class="kid-body"></div>
+          <div class="kid-head"></div><div class="kid-body"></div>
           <div class="sled"><div class="sled-seat"></div></div>
         </div>
         <div class="sled-kid s2">
-          <div class="kid-head"></div>
-          <div class="kid-body"></div>
+          <div class="kid-head"></div><div class="kid-body"></div>
           <div class="sled"><div class="sled-seat"></div></div>
         </div>
         <div class="sled-kid s3">
-          <div class="kid-head"></div>
-          <div class="kid-body"></div>
+          <div class="kid-head"></div><div class="kid-body"></div>
           <div class="sled"><div class="sled-seat"></div></div>
         </div>
       </div>
 
-      <!-- КРАСНАЯ КРЕПОСТЬ -->
       <div class="fort fort-left" id="fortLeft">
         <div class="peeker p1" style="--hat:#ef5350;"><div class="p-head"></div></div>
         <div class="peeker p2" style="--hat:#ef9a9a;"><div class="p-head"></div></div>
@@ -952,7 +613,6 @@
         <div class="wall"></div>
       </div>
 
-      <!-- СИНЯЯ КРЕПОСТЬ -->
       <div class="fort fort-right" id="fortRight">
         <div class="peeker p3" style="--hat:#1565c0;"><div class="p-head"></div></div>
         <div class="peeker p4" style="--hat:#64b5f6;"><div class="p-head"></div></div>
@@ -962,9 +622,7 @@
       </div>
     </div>
 
-    <!-- ПОЛЕ БОЯ между крепостями -->
     <div class="battle" id="battle">
-      <!-- Лежащие раненые -->
       <div class="kid lie" id="lie1" style="bottom: 24px; --hat:#ef5350;">
         <div class="kid-head"><span class="kid-eyes">× ×</span></div>
         <div class="kid-body" style="background: linear-gradient(180deg, #ef5350, #b71c1c);">
@@ -982,7 +640,6 @@
         <div class="lump"></div>
       </div>
 
-      <!-- Медики: сидят рядом, периодически утаскивают раненых в крепость -->
       <div class="kid sit" id="med1" style="--hat:#ab47bc;">
         <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
         <div class="kid-body" style="background: linear-gradient(180deg, #ce93d8, #6a1b9a);">
@@ -1001,29 +658,64 @@
   </div>
 
   <div class="status-bar">
-    <span id="msg">Выбери шарик, чтобы узнать сюрприз!</span>
+    <span id="msg">Выбери шарик, чтобы узнать задание!</span>
+    <a id="giftLink" class="gift-link" href="#" target="_blank" rel="noopener" hidden></a>
   </div>
 
   <canvas id="snow-canvas"></canvas>
 
 <script>
-  // ===== ДАННЫЕ ТЕМ =====
+  // ===== ЗАДАНИЯ АДВЕНТА (общие для обеих тем) =====
+  // t: 'recipe' — рецепт, 'music' — песня, 'special' — сюрприз
+  const TASKS = [
+    { d: 1,  t: 'recipe', i: '🍫', n: 'Какао с маршмеллоу' },
+    { d: 2,  t: 'music',  i: '🎵', n: 'Sweden (Minecraft)' },
+    { d: 3,  t: 'recipe', i: '🍕', n: 'Мини-пиццы' },
+    { d: 4,  t: 'music',  i: '🎵', n: 'All I Want for Christmas' },
+    { d: 5,  t: 'recipe', i: '🥞', n: 'Панкейки с бананом' },
+    { d: 6,  t: 'music',  i: '🎵', n: 'Faded' },
+    { d: 7,  t: 'recipe', i: '🍪', n: 'Печенье-звёздочки' },
+    { d: 8,  t: 'music',  i: '🎵', n: 'Believer' },
+    { d: 9,  t: 'recipe', i: '🌯', n: 'Сэндвич-роллы' },
+    { d: 10, t: 'music',  i: '🎵', n: 'Jingle Bell Rock' },
+    { d: 11, t: 'recipe', i: '🍋', n: 'Домашний лимонад' },
+    { d: 12, t: 'music',  i: '🎵', n: 'Hedwig\u2019s Theme' },
+    { d: 13, t: 'recipe', i: '🍞', n: 'Банановый хлеб' },
+    { d: 14, t: 'music',  i: '🎵', n: 'Viva La Vida' },
+    { d: 15, t: 'recipe', i: '🧇', n: 'Вафли с ягодами' },
+    { d: 16, t: 'music',  i: '🎵', n: 'Тема Zelda' },
+    { d: 17, t: 'recipe', i: '🍎', n: 'Фруктовая ёлочка' },
+    { d: 18, t: 'music',  i: '🎵', n: 'Last Christmas' },
+    { d: 19, t: 'recipe', i: '🧀', n: 'Сырные палочки' },
+    { d: 20, t: 'music',  i: '🎵', n: 'Let It Go' },
+    { d: 21, t: 'recipe', i: '🍡', n: 'С’морс с шоколадом' },
+    { d: 22, t: 'music',  i: '🎵', n: 'Snowman' },
+    { d: 23, t: 'recipe', i: '🥐', n: 'Булочки с корицей' },
+    { d: 24, t: 'music',  i: '🎵', n: 'Коробейники (Tetris)' },
+    { d: 25, t: 'recipe', i: '🎄', n: 'Рождественские блинчики' },
+    { d: 26, t: 'music',  i: '🎵', n: 'Santa Tell Me' },
+    { d: 27, t: 'recipe', i: '🧁', n: 'Капкейки-снеговики' },
+    { d: 28, t: 'music',  i: '🎵', n: 'Wet Hands (Minecraft)' },
+    { d: 29, t: 'recipe', i: '🥤', n: 'Смузи «Снежный»' },
+    { d: 30, t: 'music',  i: '🎵', n: 'Happy New Year (ABBA)' },
+    { d: 31, t: 'special', i: '🎉', n: 'Сюрприз: вместе!' }
+  ];
+
+  // ===== ТЕМЫ =====
   const themes = {
     'theme-zelda': {
       title: '🗡️ Ёлка Хайрула 🗡️',
-      subtitle: '31 шарик — открой все, герой времени!',
+      subtitle: '31 задание — приготовь и послушай!',
       palette: ['#1b5e20', '#ffd700', '#2e7d32', '#c9a227', '#0e3312'],
       garlandColors: ['#ffd700', '#69f0ae', '#4fc3f7', '#ff5252', '#ffab40', '#e0e0e0'],
-      surprises: ['🛡️','🗡️','🧚','💎','⭐','🪈','💚','🏹','🎺','🔥','❄️','🌪️','🌌','🗝️','🥕','🐴','🎼','🏰','👑','⏳','🌙','💧','🍃','🔺','🎮','📜','🧪','🍄','⚔️','🥚','🦉'],
-      finish: '🎉 ХАЙРУЛ СПАСЁН! С Новым годом, герой! 🎉'
+      finish: '🎉 ХАЙРУЛ СПАСЁН! Все 31 задание открыто! 🎉'
     },
     'theme-hp': {
       title: '⚡ Ёлка Хогвартса ⚡',
-      subtitle: '31 шарик — магия скрыта в каждом!',
+      subtitle: '31 задание — магия скрыта в каждом!',
       palette: ['#7b1113', '#e0b050', '#3b0d0d', '#1a1a2e', '#5c1a1a'],
       garlandColors: ['#e0b050', '#ff5252', '#4fc3f7', '#b388ff', '#ffd700', '#69f0ae'],
-      surprises: ['🪄','⚡','📚','🕯️','🔮','🧹','🎩','🐸','🍫','🗝️','🦉','🍬','🧪','🐉','🦡','🦁','🦅','🐍','📜','🔔','🏰','⭐','❤️','🎄','✨','🎯','🍪','🏆','🧦','☃️','🎉'],
-      finish: '🎉 С Новым годом! Волшебство сработало! 🎉'
+      finish: '🎉 Все 31 задание открыто! Волшебство сработало! 🎉'
     }
   };
 
@@ -1036,6 +728,7 @@
 
   const tree = document.getElementById('tree');
   const msg = document.getElementById('msg');
+  const giftLink = document.getElementById('giftLink');
   const scene = document.querySelector('.scene');
   const battle = document.getElementById('battle');
 
@@ -1064,8 +757,7 @@
       left: ${Math.random() * 100}%;
       top: ${Math.random() * 55}%;
       width: ${size}px; height: ${size}px;
-      background: #fff;
-      border-radius: 50%;
+      background: #fff; border-radius: 50%;
       opacity: ${0.3 + Math.random() * 0.7};
       animation: twinkle ${(1.5 + Math.random() * 2.5).toFixed(2)}s infinite;
       animation-delay: ${(Math.random() * 3).toFixed(2)}s;
@@ -1073,7 +765,7 @@
     sky.appendChild(s);
   }
 
-  // ===== СЧЁТЧИК ДО НОВОГО ГОДА =====
+  // ===== СЧЁТЧИК =====
   function tickCountdown() {
     const now = new Date();
 
@@ -1094,7 +786,6 @@
     document.getElementById('cdMins').textContent = Math.floor(diff / 60000) % 60;
     document.getElementById('cdSecs').textContent = Math.floor(diff / 1000) % 60;
   }
-
   tickCountdown();
   setInterval(tickCountdown, 1000);
 
@@ -1103,7 +794,6 @@
     return now.getMonth() === 11 ? now.getDate() : null;
   }
 
-  // ===== ПЕРЕМЕШИВАНИЕ =====
   function shuffledNums() {
     const nums = Array.from({length: 31}, (_, i) => i + 1);
     for (let i = nums.length - 1; i > 0; i--) {
@@ -1135,7 +825,6 @@
     return `linear-gradient(145deg, ${a}, ${b})`;
   }
 
-  // ===== ГИРЛЯНДЫ =====
   function buildGarlands(scale, garlandColors) {
     const GARLANDS = [
       { yFrac: 0.20, sag: 26, step: 9 },
@@ -1191,6 +880,7 @@
   function buildTree() {
     tree.innerHTML = '';
     openedCount = 0;
+    giftLink.hidden = true;
 
     const t = themes[currentTheme];
     const scale = tree.clientWidth / TREE_W;
@@ -1203,6 +893,8 @@
 
     nums.forEach((n, idx) => {
       const p = positions[idx];
+      const task = TASKS[n - 1];
+
       const ball = document.createElement('div');
       ball.className = 'ball';
       ball.style.left = (p.x * scale) + 'px';
@@ -1213,7 +905,7 @@
       ball.innerHTML = `
         <div class="ball-inner">
           <div class="face front" style="background:${ballColor(t.palette)}">${n}</div>
-          <div class="face back">${t.surprises[n - 1]}</div>
+          <div class="face back">${task.i}<div class="bt">${task.n}</div></div>
         </div>`;
 
       ball.addEventListener('click', () => {
@@ -1221,9 +913,16 @@
         ball.classList.toggle('open');
         if (!wasOpen) {
           openedCount++;
-          let text = `Шарик №${n}: твой сюрприз — ${t.surprises[n - 1]}`;
-          if (n === todayNum) text = '✨ Дневной шарик! ' + text;
+          let label = task.t === 'music' ? '🎧 Послушать' :
+                      task.t === 'recipe' ? '📖 Как приготовить' : '🎁 Открыть сюрприз';
+          let text = `Задание №${n}: ${task.n}`;
+          if (n === todayNum) text = '✨ Дневное задание! ' + text;
+
           msg.textContent = text;
+          giftLink.textContent = label;
+          giftLink.href = 'surprises.html#day-' + n;
+          giftLink.hidden = false;
+
           if (openedCount === 31) msg.textContent = t.finish;
         }
       });
@@ -1233,7 +932,6 @@
   }
 
   // ===== СНЕЖКОВЫЙ БОЙ =====
-  // Геометрия: края крепостей И края ёлки — бойцы не заходят за ёлку
   const geoms = { sw: 0, fLExit: 0, fREntr: 0, fLcx: 0, fRcx: 0, treeL: 0, treeR: 0 };
   const fortLeft = document.getElementById('fortLeft');
   const fortRight = document.getElementById('fortRight');
@@ -1252,16 +950,13 @@
     geoms.treeR = tr.right - sRect.left;
   }
 
-  // Зоны поля: между крепостью и ёлкой (слева) и между ёлкой и крепостью (справа)
   const zones = { L: [0, 0], R: [0, 0] };
-
   function refreshZones() {
     refreshGeoms();
     zones.L = [geoms.fLExit + 14, Math.max(geoms.fLExit + 20, geoms.treeL - 34)];
     zones.R = [Math.min(geoms.treeR + 34, geoms.fREntr - 20), geoms.fREntr - 14];
   }
 
-  // Крепости: 5 попаданий — развалилась
   const FORT_HP = 5;
   const forts = {
     left:  { el: fortLeft,  side: 'left',  name: 'Красная', hp: FORT_HP, alive: true },
@@ -1282,9 +977,7 @@
     battle.appendChild(el);
 
     projectiles.push({
-      el,
-      startX,
-      startY,
+      el, startX, startY,
       endX: target.type === 'runner' ? target.runner.x : target.x,
       endY: target.type === 'runner' ? 46 : target.y,
       t: 0,
@@ -1298,7 +991,6 @@
     for (let i = projectiles.length - 1; i >= 0; i--) {
       const p = projectiles[i];
 
-      // Самонаведение на бегуна
       if (p.target.type === 'runner') {
         const r = p.target.runner;
         if (r.state === 'runOut' || r.state === 'wait' || r.state === 'runBack') {
@@ -1315,7 +1007,6 @@
 
         if (p.target.type === 'runner') {
           const r = p.target.runner;
-          // Если бегунок успел спрятаться за стеной — снежок рассыпается в снегу
           if (r.state === 'runOut' || r.state === 'wait' || r.state === 'runBack') {
             runnerDown(r);
             msg.textContent = '🎯 Попали в бегущего!';
@@ -1369,7 +1060,6 @@
     msg.textContent = `🏆 ${fort.name} крепость развалилась! Победила команда «${winner}»!`;
   }
 
-  // ===== ВЫБЕГАЮЩИЕ БОЙЦЫ =====
   function makeRunner(side, hatColor, jacket) {
     const el = document.createElement('div');
     el.className = 'kid runner';
@@ -1384,15 +1074,7 @@
       <div class="lump"></div>`;
     battle.appendChild(el);
 
-    return {
-      el,
-      side,
-      dir: side === 'left' ? 1 : -1,
-      x: 0,
-      homeX: 0,
-      runX: 0,
-      state: 'hidden'
-    };
+    return { el, side, dir: side === 'left' ? 1 : -1, x: 0, homeX: 0, runX: 0, state: 'hidden' };
   }
 
   const runners = [
@@ -1404,7 +1086,6 @@
     if (gameOver || !forts[r.side].alive) return;
     refreshZones();
     r.homeX = r.side === 'left' ? geoms.fLExit : geoms.fREntr;
-    // Бегут ДО края ёлки, но не дальше — ёлка неприкосновенна
     r.runX  = r.side === 'left' ? geoms.treeL - 66 : geoms.treeR + 66;
     r.x = r.homeX;
     r.state = 'runOut';
@@ -1442,12 +1123,7 @@
     if (enemyRunner && Math.random() < 0.6) {
       target = { type: 'runner', runner: enemyRunner };
     } else if (enemyF.alive) {
-      target = {
-        type: 'fort',
-        fort: enemyF,
-        x: fortCx(enemyF.side) + (Math.random() * 80 - 40),
-        y: 30 + Math.random() * 22
-      };
+      target = { type: 'fort', fort: enemyF, x: fortCx(enemyF.side) + (Math.random() * 80 - 40), y: 30 + Math.random() * 22 };
     } else {
       return;
     }
@@ -1478,12 +1154,7 @@
     if (enemyRunner && Math.random() < 0.7) {
       target = { type: 'runner', runner: enemyRunner };
     } else if (enemyF.alive) {
-      target = {
-        type: 'fort',
-        fort: enemyF,
-        x: fortCx(enemyF.side) + (Math.random() * 80 - 40),
-        y: 30 + Math.random() * 22
-      };
+      target = { type: 'fort', fort: enemyF, x: fortCx(enemyF.side) + (Math.random() * 80 - 40), y: 30 + Math.random() * 22 };
     } else {
       return;
     }
@@ -1505,7 +1176,6 @@
     for (const r of runners) {
       if (r.state === 'runOut') {
         r.x += r.dir * 85 * dt;
-        // Жёсткий предел: не заходим за край ёлки
         const limit = r.side === 'left' ? geoms.treeL - 26 : geoms.treeR + 26;
         if (r.side === 'left' && r.x >= limit) r.x = limit;
         if (r.side === 'right' && r.x <= limit) r.x = limit;
@@ -1528,12 +1198,11 @@
     }
   }
 
-  // ===== МЕДИКИ: утаскивают раненых в свою крепость =====
+  // ===== МЕДИКИ =====
   const patients = [
     { el: document.getElementById('lie1'), side: 'left',  x: 0, state: 'field' },
     { el: document.getElementById('lie2'), side: 'right', x: 0, state: 'field' }
   ];
-
   const medics = [
     { el: document.getElementById('med1'), side: 'left',  x: 0, state: 'sit', wait: 0, goneT: 0, patient: patients[0] },
     { el: document.getElementById('med2'), side: 'right', x: 0, state: 'sit', wait: 0, goneT: 0, patient: patients[1] }
@@ -1541,8 +1210,7 @@
 
   function placePair(m) {
     const p = m.patient;
-    const dir = m.side === 'left' ? -1 : 1; // направление к своей крепости
-    // Медик стоит между раненым и ёлкой, раненый — ближе к крепости
+    const dir = m.side === 'left' ? -1 : 1;
     p.el.style.left = p.x + 'px';
     m.el.style.left = (p.x - dir * 30) + 'px';
   }
@@ -1595,7 +1263,6 @@
       }
 
       else if (m.state === 'drag') {
-        // Тащим раненого к своей крепости
         p.x += dir * 70 * dt;
         m.x = p.x - dir * 30;
 
@@ -1603,7 +1270,6 @@
         const arrived = m.side === 'left' ? p.x <= edge : p.x >= edge;
 
         if (arrived) {
-          // Оба уходят за крепость — растворяются
           p.el.style.opacity = '0';
           m.el.style.opacity = '0';
           p.state = 'gone';
@@ -1651,8 +1317,7 @@
       const ang = (Math.random() * 0.9 + 0.1) * Math.PI;
       const speed = 70 + Math.random() * 150;
       particles.push({
-        el,
-        x, y,
+        el, x, y,
         vx: Math.cos(ang) * speed * (Math.random() < 0.5 ? -1 : 1) * 0.8,
         vy: Math.sin(ang) * speed,
         life: 0,
@@ -1798,7 +1463,6 @@
   }
   draw();
 
-  // ===== СТАРТ =====
   buildTree();
 </script>
 </body>
