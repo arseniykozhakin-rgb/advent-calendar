@@ -3,1393 +3,497 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Адвент-Ёлка 🎄</title>
+<title>🎁 Подарки Адвента</title>
 <style>
   :root {
     --bg1: #0c1520; --bg2: #1b2f44; --accent: #ffd700; --text: #ffffff;
-    --needle1: #2e7d32; --needle2: #17421a; --trunk: #5d3a1a;
-  }
-  body.theme-zelda {
-    --bg1: #0a1a12; --bg2: #16402e; --accent: #ffd700; --text: #fff8dc;
-    --needle1: #1b5e20; --needle2: #0e3312;
-  }
-  body.theme-hp {
-    --bg1: #0b0b18; --bg2: #2b1a3a; --accent: #e0b050; --text: #f3e9d2;
-    --needle1: #1f4d2b; --needle2: #0d2614;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
     font-family: 'Segoe UI', sans-serif;
     min-height: 100vh;
-    background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 70%, #3a5a78 100%);
+    background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 60%, #2e4a66 100%);
     color: var(--text);
     text-align: center;
-    padding: 20px 0 0;
-    overflow-x: hidden;
-    transition: background 1.2s;
+    padding: 30px 16px 80px;
   }
 
   h1 {
-    font-size: 2.2rem; margin-bottom: 5px; letter-spacing: 2px;
+    font-size: 2.1rem; margin-bottom: 6px; letter-spacing: 1px;
     text-shadow: 0 0 20px var(--accent);
   }
-  .subtitle { opacity: .8; margin-bottom: 25px; }
 
-  /* ===== СЧЁТЧИК ===== */
-  .countdown {
-    display: flex; justify-content: center; gap: 14px;
-    flex-wrap: wrap; margin-bottom: 30px; padding-top: 14px;
+  .back-link {
+    display: inline-block; margin-top: 10px;
+    color: #bcd3ee; text-decoration: none; font-size: .95rem;
+    border: 1px solid rgba(255,255,255,.25);
+    padding: 7px 18px; border-radius: 20px; transition: all .25s;
   }
-  .cd-cell {
-    position: relative; min-width: 96px; padding: 14px 10px 10px;
-    background: linear-gradient(180deg, #3d5a80, #1c2e45);
-    border: 2px solid var(--accent); border-radius: 14px;
-    box-shadow: 0 4px 15px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15);
-  }
-  .cd-cell::after {
-    content: ''; position: absolute; inset: 3px; border-radius: 10px;
-    border: 1px solid rgba(255,255,255,.25); pointer-events: none;
-  }
-  .cd-cell::before {
-    content: ''; position: absolute;
-    top: -13px; left: -6px; right: -6px; height: 18px;
-    background: #f4f9ff;
-    border-radius: 14px 18px 4px 4px / 18px 14px 4px 4px;
-    box-shadow: 2px -3px 0 -2px #f4f9ff, -4px -2px 0 -3px #eef4ff, 8px -1px 0 -5px #f4f9ff;
-    z-index: 2;
-  }
-  .cd-num {
-    font-size: 2.2rem; font-weight: 900; color: var(--accent);
-    text-shadow: 0 0 12px var(--accent); font-variant-numeric: tabular-nums; line-height: 1;
-  }
-  .cd-label {
-    margin-top: 5px; font-size: .75rem; text-transform: uppercase;
-    letter-spacing: 1px; opacity: .75; color: #dfe9ff;
-  }
+  .back-link:hover { background: rgba(255,255,255,.12); color: #fff; }
 
-  .ball.today .front { border: 3px solid #fff; animation: todayPulse 1.4s infinite; }
-  .ball.today::after {
-    content: 'сегодня ✨'; position: absolute;
-    top: -20px; left: 50%; transform: translateX(-50%);
-    font-size: .65rem; color: #fff; text-shadow: 0 0 6px #ffd700;
-    white-space: nowrap; z-index: 5;
-  }
-  @keyframes todayPulse {
-    0%, 100% { box-shadow: 0 0 6px 2px rgba(255,215,0,.7); }
-    50%      { box-shadow: 0 0 18px 6px rgba(255,215,0,1); }
-  }
-
-  /* ===== КНОПКИ ===== */
-  .controls {
+  /* ===== ВКЛАДКИ ПОДАРКОВ ===== */
+  .tabs {
     display: flex; justify-content: center; gap: 12px;
-    flex-wrap: wrap; margin-bottom: 35px;
+    flex-wrap: wrap; margin: 28px 0;
   }
-  .btn {
-    padding: 10px 22px; border: 2px solid var(--accent);
+  .tab {
+    padding: 10px 28px; border: 2px solid var(--accent);
     background: transparent; color: var(--accent);
     font-weight: bold; border-radius: 25px; cursor: pointer;
-    transition: all .3s; font-size: .95rem;
+    transition: all .3s; font-size: 1.05rem;
   }
-  .btn:hover, .btn.active {
+  .tab:hover { transform: translateY(-2px); }
+  .tab.active {
     background: var(--accent); color: #111;
-    box-shadow: 0 0 15px var(--accent); transform: translateY(-2px);
+    box-shadow: 0 0 15px var(--accent);
   }
 
-  /* ===== СЦЕНА ===== */
-  .scene {
-    position: relative; width: 100%; min-height: 640px;
-    display: flex; flex-direction: column; align-items: center;
-  }
-  .battle { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
-
-  .star {
-    font-size: 3.2rem; z-index: 8;
-    filter: drop-shadow(0 0 15px #ffd700);
-    animation: starGlow 2.5s infinite alternate; margin-bottom: -18px;
-  }
-  @keyframes starGlow {
-    0%, 100% { transform: scale(1) rotate(-3deg); }
-    50%      { transform: scale(1.15) rotate(3deg); }
+  .tab-hint {
+    max-width: 640px; margin: -14px auto 26px;
+    color: #9db7d6; font-size: .95rem; line-height: 1.5;
   }
 
-  .scene::before {
-    content: ''; position: absolute; bottom: 60px; left: 50%;
-    transform: translateX(-50%);
-    width: 620px; height: 220px;
-    background: radial-gradient(ellipse at center, rgba(255,215,140,.16), transparent 70%);
-    z-index: 0; pointer-events: none; filter: blur(10px);
+  /* ===== СЕТКА КАРТОЧЕК ===== */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+    max-width: 1050px;
+    margin: 0 auto;
   }
 
-  .tree {
-    position: relative; width: min(460px, 60vw); height: 620px;
-    background:
-      radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.10), transparent 55%),
-      repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 2px, transparent 2px 26px),
-      linear-gradient(180deg, var(--needle1), var(--needle2));
-    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-    filter: drop-shadow(0 24px 28px rgba(0,0,0,.65));
+  .card {
+    position: relative;
+    background: linear-gradient(160deg, #24405e, #16283e);
+    border: 1px solid rgba(255,215,0,.35);
+    border-radius: 16px;
+    padding: 18px 14px 14px;
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+    text-align: center;
   }
-  .tree .wires {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    z-index: 1; pointer-events: none;
-  }
-  .bulb {
-    position: absolute; width: 13px; height: 13px; border-radius: 50%;
-    pointer-events: none; z-index: 2;
-    animation: twinkle 1.8s infinite;
-    box-shadow: 0 0 12px currentColor, 0 0 4px currentColor;
-  }
-  .bulb::after {
-    content: ''; position: absolute; inset: -10px; border-radius: 50%;
-    background: radial-gradient(circle, currentColor 0%, transparent 70%);
-    opacity: .35;
-  }
-  @keyframes twinkle {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50%      { opacity: .3; transform: scale(.85); }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 22px rgba(0,0,0,.45);
   }
 
-  /* ===== ШАРИКИ ===== */
-  .ball {
-    position: absolute; width: 52px; height: 52px;
-    margin: -26px 0 0 -26px; perspective: 700px; cursor: pointer; z-index: 3;
+  .card .day {
+    position: absolute; top: -10px; left: 12px;
+    background: var(--accent); color: #111;
+    font-weight: 900; font-size: .8rem;
+    padding: 2px 10px; border-radius: 12px;
   }
-  .ball::before {
-    content: ''; position: absolute; top: -9px; left: 50%;
-    width: 2px; height: 9px; background: rgba(255,255,255,.55); z-index: 4;
-  }
-  .ball-inner {
-    width: 100%; height: 100%; border-radius: 50%;
-    position: relative; transform-style: preserve-3d;
-    transition: transform .65s cubic-bezier(.68,-.4,.27,1.4);
-  }
-  .ball.open .ball-inner { transform: rotateY(180deg); }
-  .ball:hover .ball-inner { transform: scale(1.08); }
-  .ball.open:hover .ball-inner { transform: rotateY(180deg) scale(1.08); }
 
-  .face {
-    position: absolute; inset: 0; border-radius: 50%;
-    backface-visibility: hidden;
-    display: flex; flex-direction: column;
+  .card .icon { font-size: 2.6rem; margin: 6px 0 8px; }
+  .card .name { font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+  .card .sub {
+    margin-top: 6px; font-size: .88rem; color: #b9cde8; line-height: 1.4;
+  }
+
+  /* Музыкальная карточка: автор и где слушать */
+  .card .listen-tags {
+    display: flex; justify-content: center; gap: 6px;
+    flex-wrap: wrap; margin-top: 10px;
+  }
+  .listen-tags span {
+    font-size: .72rem; padding: 3px 10px; border-radius: 10px;
+    background: rgba(129,212,250,.16); color: #a8dcfa;
+    border: 1px solid rgba(129,212,250,.25);
+  }
+
+  /* Кулинарная карточка: номер шарика */
+  .card .ball-n {
+    display: inline-block; margin-top: 10px;
+    font-size: .78rem; font-weight: 700;
+    padding: 4px 14px; border-radius: 12px;
+    background: rgba(255,215,0,.15); color: var(--accent);
+    border: 1px solid rgba(255,215,0,.3);
+  }
+
+  /* ===== ДЕТАЛИ ===== */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(5,10,18,.75);
+    backdrop-filter: blur(4px);
+    display: none;
     align-items: center; justify-content: center;
+    z-index: 50; padding: 20px;
   }
-  .front {
-    color: #fff; font-weight: 900; font-size: 1.25rem;
-    text-shadow: 1px 1px 3px rgba(0,0,0,.6);
-    border: 2px solid rgba(255,255,255,.75);
-    box-shadow: inset -6px -8px 12px rgba(0,0,0,.35), inset 6px 8px 10px rgba(255,255,255,.35), 0 4px 8px rgba(0,0,0,.5);
-  }
-  .front::after {
-    content: ''; position: absolute; top: 7px; left: 9px;
-    width: 12px; height: 8px; background: rgba(255,255,255,.85);
-    border-radius: 50%; transform: rotate(-25deg); filter: blur(1px);
-  }
-  .back {
-    transform: rotateY(180deg);
-    background: radial-gradient(circle at 35% 30%, #fffef2, #f0e2b6);
-    color: #333; font-size: 1.15rem;
+  .overlay.show { display: flex; }
+
+  .panel {
+    background: linear-gradient(170deg, #223a56, #14243a);
     border: 2px solid var(--accent);
-    padding: 2px;
-  }
-  .back .bt {
-    font-size: .42rem; font-weight: 700; line-height: 1.15;
-    margin-top: 1px; max-width: 46px; overflow: hidden;
-    text-overflow: ellipsis; display: -webkit-box;
-    -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-  }
-
-  .trunk {
-    width: 70px; height: 65px;
-    background:
-      repeating-linear-gradient(90deg, rgba(0,0,0,.15) 0 3px, transparent 3px 12px),
-      linear-gradient(180deg, #7a4a24, var(--trunk));
-    border-radius: 6px 6px 2px 2px;
-    box-shadow: 0 6px 12px rgba(0,0,0,.6); z-index: 6;
+    border-radius: 20px;
+    max-width: 580px; width: 100%;
+    max-height: 84vh; overflow-y: auto;
+    padding: 30px 28px 26px;
+    text-align: left;
+    box-shadow: 0 18px 50px rgba(0,0,0,.6);
   }
 
-  .ground {
-    position: relative; width: 100vw; height: 170px;
-    background: linear-gradient(180deg, #f4f9ff 0%, #dce9fa 55%, #c3d8ef 100%);
-    border-radius: 50% 50% 0 0 / 26px 26px 0 0;
-    margin-top: -10px; z-index: 1;
+  .panel .p-icon { font-size: 3rem; text-align: center; }
+  .panel h2 {
+    text-align: center; color: var(--accent);
+    font-size: 1.45rem; margin: 8px 0 2px;
   }
-  .drift {
-    position: absolute; background: #f4f9ff; border-radius: 50%;
-    filter: blur(1px); box-shadow: inset 0 4px 6px rgba(160,190,220,.4);
-  }
-  .drift.d1 { width: 200px; height: 76px; left: 6%;  bottom: -20px; }
-  .drift.d2 { width: 170px; height: 64px; right: 6%; bottom: -16px; }
-  .drift.d3 { width: 120px; height: 48px; left: 44%; bottom: -10px; opacity: .8; }
-  .drift.d4 { width: 130px; height: 54px; left: 56%; bottom: -12px; opacity: .8; }
+  .panel .p-day { text-align: center; color: #9db7d6; font-size: .9rem; margin-bottom: 14px; }
 
-  /* ===== ГОРКА ===== */
-  .hill {
-    position: absolute; left: 0; bottom: 0;
-    width: min(280px, 24vw); height: 185px;
-    z-index: 2; pointer-events: none;
+  .panel h3 {
+    color: #a8dcfa; font-size: .95rem;
+    text-transform: uppercase; letter-spacing: 1px;
+    margin: 16px 0 8px;
   }
-  .hill .slope {
-    position: absolute; inset: 0;
-    background:
-      linear-gradient(115deg, transparent 55%, rgba(140,175,210,.28) 78%, transparent 92%),
-      linear-gradient(200deg, #ffffff 8%, #eaf2fb 45%, #d4e4f4 100%);
-    clip-path: polygon(0 0, 100% 100%, 0 100%);
-    box-shadow: inset -8px 0 12px rgba(160,190,220,.35);
-  }
-  .hill .slope::after {
-    content: ''; position: absolute; left: 6%; bottom: 0;
-    width: 44%; height: 86%;
-    background: linear-gradient(205deg, transparent, rgba(170,200,230,.45) 70%, transparent);
-    clip-path: polygon(0 0, 62% 100%, 22% 100%, 0 46%);
-    filter: blur(2px);
-  }
-  .hill::before {
-    content: ''; position: absolute; top: -14px; left: -10px;
-    width: 90px; height: 36px; background: #f8fbff;
-    border-radius: 50%; box-shadow: inset 0 4px 6px rgba(255,255,255,.9);
-  }
-  .sled-kid {
-    position: absolute; width: 40px; top: 6px; left: 4px;
-    transform-origin: center bottom;
-    animation: sledDown 4.2s linear infinite;
-  }
-  .sled-kid.s2 { animation-delay: -1.4s; }
-  .sled-kid.s3 { animation-delay: -2.8s; }
-  @keyframes sledDown {
-    0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
-    58%  { transform: translate(186px, 148px) rotate(8deg); opacity: 1; }
-    70%  { transform: translate(226px, 164px) rotate(14deg); opacity: 1; }
-    84%  { transform: translate(248px, 160px) rotate(6deg); opacity: 0; }
-    86%  { transform: translate(0, 0) rotate(0deg); opacity: 0; }
-    90%  { transform: translate(0, 0) rotate(0deg); opacity: 1; }
-    100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
-  }
-  .sled { position: absolute; bottom: 0; left: 0; width: 34px; height: 12px; }
-  .sled::before {
-    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
-    height: 3px; background: linear-gradient(90deg, #c62828, #8e0000);
-    border-radius: 2px; box-shadow: 0 2px 2px rgba(0,0,0,.4);
-  }
-  .sled::after {
-    content: ''; position: absolute; bottom: 0; right: -4px;
-    width: 8px; height: 8px; border: 3px solid #8e0000;
-    border-left: none; border-bottom: none; border-top-right-radius: 8px;
-  }
-  .sled .sled-seat {
-    position: absolute; bottom: 3px; left: 2px; right: 2px; height: 5px;
-    background: linear-gradient(180deg, #b56a3a, #8a4a20);
-    border-radius: 2px; box-shadow: inset 0 1px 1px rgba(255,255,255,.3);
-  }
-  .sled-kid .kid-head { margin: 0 0 -6px 8px; transform: scale(.9); }
-  .sled-kid .kid-body {
-    width: 30px; height: 26px; border-radius: 12px 12px 6px 6px;
-    margin: 0 0 -4px 2px; transform: rotate(-6deg);
-  }
-  .sled-kid .kid-body::after {
-    content: ''; position: absolute; top: -10px; right: -4px;
-    width: 5px; height: 16px; background: inherit;
-    border-radius: 3px; transform: rotate(-35deg);
-  }
-  .sled-kid.s1 .kid-body { background: linear-gradient(180deg, #7e57c2, #4527a0); }
-  .sled-kid.s2 .kid-body { background: linear-gradient(180deg, #ec407a, #ad1457); }
-  .sled-kid.s3 .kid-body { background: linear-gradient(180deg, #26c6da, #00838f); }
+  .panel ul, .panel ol { margin-left: 22px; line-height: 1.65; font-size: .98rem; }
+  .panel li { margin-bottom: 4px; }
 
-  /* ===== КРЕПОСТИ ===== */
-  .fort { position: absolute; width: 150px; z-index: 4; pointer-events: none; }
-  .fort-left  { left: 26%; bottom: 2px; }
-  .fort-right { right: 1%; bottom: 2px; }
-  .fort .wall {
-    position: relative; height: 48px;
-    background:
-      repeating-linear-gradient(0deg, rgba(140,170,200,.22) 0 1.5px, transparent 1.5px 16px),
-      repeating-linear-gradient(90deg, rgba(140,170,200,.22) 0 1.5px, transparent 1.5px 34px),
-      linear-gradient(180deg, #ffffff 0%, #e8f0fa 60%, #cfdff0 100%);
-    border-radius: 6px 6px 4px 4px;
-    box-shadow: inset 0 8px 12px rgba(160,190,220,.45), inset 0 -5px 7px rgba(120,150,185,.35), 0 4px 8px rgba(0,0,0,.2);
+  .panel .time-chip {
+    display: inline-block;
+    background: rgba(255,215,0,.14); color: var(--accent);
+    padding: 4px 14px; border-radius: 14px;
+    font-size: .88rem; font-weight: 600; margin-bottom: 4px;
   }
-  .fort .wall::before {
-    content: ''; position: absolute; top: -11px; left: 0; right: 0; height: 11px;
-    background: repeating-linear-gradient(90deg, #ffffff 0 22px, transparent 22px 38px);
+  .panel .why {
+    background: rgba(129,212,250,.08);
+    border-left: 3px solid #81d4fa;
+    padding: 10px 14px; border-radius: 0 10px 10px 0;
+    margin-top: 6px; font-size: .96rem; line-height: 1.55;
   }
-  .fort .wall::after {
-    content: ''; position: absolute; top: -14px; left: 2%; right: 2%;
-    height: 6px; background: #fbfdff; border-radius: 6px; filter: blur(1px);
-  }
-  .fort.shake .wall { animation: wallShake .4s ease-out; }
-  @keyframes wallShake {
-    0%, 100% { transform: translateX(0); }
-    25%      { transform: translateX(-4px) rotate(-1deg); }
-    55%      { transform: translateX(4px) rotate(1deg); }
-    80%      { transform: translateX(-2px); }
-  }
-  .fort.destroyed .wall,
-  .fort.destroyed .peeker { display: none; }
-  .fort.destroyed .flag {
-    animation: flagFall .8s ease-in forwards; transform-origin: bottom center;
-  }
-  @keyframes flagFall {
-    to { transform: rotate(82deg) translateY(28px); opacity: .75; }
-  }
-  .ruins {
-    display: none; position: absolute; bottom: 0; left: 4%; width: 92%; height: 26px;
-  }
-  .fort.destroyed .ruins { display: block; }
-  .ruins span {
-    position: absolute; bottom: 0;
-    background: linear-gradient(180deg, #ffffff, #dfe9f5);
-    border-radius: 4px; box-shadow: inset 0 2px 4px rgba(160,190,220,.5);
-  }
-  .ruins .r1 { left: 0;    bottom: 0;  width: 34px; height: 18px; transform: rotate(-9deg); }
-  .ruins .r2 { left: 30px; bottom: -2px; width: 40px; height: 14px; transform: rotate(5deg); }
-  .ruins .r3 { left: 66px; bottom: 0;  width: 30px; height: 20px; transform: rotate(-4deg); }
-  .ruins .r4 { left: 92px; bottom: -3px; width: 38px; height: 13px; transform: rotate(10deg); }
-  .ruins .r5 { left: 20px; bottom: 14px; width: 24px; height: 10px; transform: rotate(-18deg); }
-  .ruins .r6 { left: 58px; bottom: 15px; width: 26px; height: 9px;  transform: rotate(14deg); }
-
-  .flag {
-    position: absolute; top: -40px; width: 3px; height: 24px; background: #5a4a3a;
-  }
-  .flag::after {
-    content: ''; position: absolute; left: 3px; top: 1px;
-    width: 18px; height: 11px; background: var(--flagc, #c62828);
-    clip-path: polygon(0 0, 100% 25%, 0 50%, 100% 75%, 0 100%);
-  }
-  .fort-left  .flag { right: 12px; }
-  .fort-right .flag { left: 12px; }
-
-  .peeker {
-    position: absolute; bottom: 44px; width: 24px;
-    transform: translateY(22px); animation: peek 3.4s infinite ease-in-out;
-  }
-  .peeker.p1 { left: 18px; }
-  .peeker.p2 { left: 78px;  animation-delay: -1.7s; }
-  .peeker.p3 { left: 18px;  animation-delay: -0.8s; }
-  .peeker.p4 { left: 78px;  animation-delay: -2.5s; }
-  @keyframes peek {
-    0%, 52%  { transform: translateY(22px); }
-    68%, 86% { transform: translateY(0); }
-    100%     { transform: translateY(22px); }
-  }
-  .p-head {
-    width: 18px; height: 18px; background: #ffd9b3;
-    border-radius: 50%; position: relative; margin: 0 auto;
-  }
-  .p-head::before {
-    content: ''; position: absolute; top: -7px; left: -2px; right: -2px;
-    height: 9px; background: var(--hat, #c62828); border-radius: 8px 8px 2px 2px;
-  }
-  .p-head::after {
-    content: ''; position: absolute; top: -11px; left: 50%;
-    transform: translateX(-50%); width: 7px; height: 7px;
-    background: #fff; border-radius: 50%;
+  .panel .tip {
+    background: rgba(255,215,0,.08);
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px; border-radius: 0 10px 10px 0;
+    margin-top: 12px; font-size: .96rem; line-height: 1.55;
   }
 
-  /* ===== РЕБЯТА ===== */
-  .kid {
-    position: absolute; width: 34px; height: 58px;
-    pointer-events: none; transition: opacity .35s;
+  /* Где слушать */
+  .listen-links {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    justify-content: center; margin-top: 18px;
   }
-  .kid-head {
-    width: 20px; height: 20px; background: #ffd9b3;
-    border-radius: 50%; margin: 0 auto 2px; position: relative; z-index: 2;
+  .listen-links a {
+    padding: 10px 20px;
+    border-radius: 25px; text-decoration: none;
+    font-weight: bold; font-size: .95rem;
+    transition: transform .2s, box-shadow .2s;
   }
-  .kid-head::before {
-    content: ''; position: absolute; top: -8px; left: -2px; right: -2px;
-    height: 11px; background: var(--hat, #c62828); border-radius: 10px 10px 2px 2px;
-  }
-  .kid-head::after {
-    content: ''; position: absolute; top: -12px; left: 50%;
-    transform: translateX(-50%); width: 8px; height: 8px;
-    background: #fff; border-radius: 50%; box-shadow: 0 0 5px rgba(255,255,255,.8);
-  }
-  .kid-eyes {
-    position: absolute; top: 8px; left: 0; right: 0;
-    font-size: 6px; letter-spacing: 3px; color: #3a2a1a; z-index: 3;
-  }
-  .kid-cheek {
-    position: absolute; top: 11px; width: 5px; height: 3px;
-    background: rgba(255,120,100,.55); border-radius: 50%;
-    filter: blur(1px); z-index: 3;
-  }
-  .kid-cheek.l { left: 1px; }
-  .kid-cheek.r { right: 1px; }
-  .kid-body {
-    position: relative; width: 26px; height: 32px; margin: 0 auto;
-    border-radius: 10px 10px 4px 4px;
-    box-shadow: inset 0 -4px 6px rgba(0,0,0,.2), inset 0 2px 3px rgba(255,255,255,.25);
-  }
-  .kid-body::before {
-    content: ''; position: absolute; margin-top: -4px; left: 4px; right: 4px;
-    height: 5px; background: linear-gradient(90deg, #ffec8a, #ffd700);
-    border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,.3);
-  }
-  .kid-arms {
-    position: absolute; top: 8px; left: -4px; right: -4px; height: 8px;
-    display: flex; justify-content: space-between;
-  }
-  .kid-arms span {
-    width: 7px; height: 12px; background: inherit;
-    border-radius: 4px; position: relative;
-  }
-  .kid-arms span::after {
-    content: ''; position: absolute; bottom: -4px; left: -1px;
-    width: 8px; height: 7px; background: #c62828;
-    border-radius: 50% 50% 40% 40%;
-  }
-  .kid-legs { display: flex; justify-content: center; gap: 4px; margin-top: 2px; }
-  .kid-legs span {
-    width: 7px; height: 14px; background: #35495e;
-    border-radius: 2px 2px 1px 1px; animation: legs .5s infinite alternate;
-  }
-  .kid-legs span:last-child { animation-delay: .25s; }
-  @keyframes legs {
-    0%   { transform: rotate(-14deg); }
-    100% { transform: rotate(14deg); }
-  }
+  .listen-links a:hover { transform: translateY(-2px); box-shadow: 0 0 16px rgba(255,255,255,.25); }
+  .ll-yt  { background: #ff3d34; color: #fff; }
+  .ll-ym  { background: #ffcc00; color: #111; }
+  .ll-sp  { background: #1db954; color: #fff; }
 
-  .kid.lie {
-    transform: rotate(-90deg); transform-origin: 50% 92%;
-    animation: lieWiggle 5s infinite ease-in-out;
+  .close-x {
+    position: sticky; top: 0;
+    float: right; margin: -14px -8px 0 0;
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.3);
+    background: rgba(0,0,0,.35); color: #fff;
+    font-size: 1.1rem; cursor: pointer;
   }
-  @keyframes lieWiggle {
-    0%, 100% { transform: rotate(-90deg) translateY(0); }
-    50%      { transform: rotate(-88deg) translateY(-2px); }
-  }
-  .kid.lie.carried { animation: none; }
-
-  .lump {
-    display: none; position: absolute; top: 34%; left: 22%;
-    width: 15px; height: 9px;
-    background: radial-gradient(circle at 35% 30%, #fff, #dcebfa);
-    border-radius: 50%; box-shadow: 0 1px 3px rgba(120,150,185,.5); z-index: 4;
-  }
-  .lie .lump, .down .lump { display: block; }
-
-  .lie::after, .down::after {
-    content: ''; position: absolute; bottom: -4px; left: 6%;
-    width: 30px; height: 9px;
-    background: radial-gradient(ellipse, rgba(210,228,248,.9), transparent 75%);
-    border-radius: 50%; filter: blur(1px);
-  }
-
-  .kid.sit {
-    height: 44px; bottom: 12px;
-    animation: idleBob 2.6s infinite alternate ease-in-out;
-  }
-  @keyframes idleBob {
-    0%   { transform: translateY(0); }
-    100% { transform: translateY(-3px); }
-  }
-  .sit .kid-legs {
-    position: absolute; right: -14px; bottom: 1px;
-    flex-direction: column; gap: 3px;
-  }
-  .sit .kid-legs span {
-    width: 15px; height: 7px; border-radius: 0 4px 4px 0; animation: none;
-  }
-
-  .kid.runner {
-    bottom: 16px; animation: carouselStep .38s infinite alternate ease-in-out;
-  }
-  @keyframes carouselStep {
-    0%   { transform: translateY(0) rotate(-4deg); }
-    100% { transform: translateY(-7px) rotate(4deg); }
-  }
-  .kid.runner.down {
-    animation: none; transform: rotate(-86deg) translateY(9px);
-    transform-origin: 50% 92%;
-  }
-  .kid.getup { animation: kidGetup .7s ease-out forwards; }
-  @keyframes kidGetup {
-    0%   { transform: rotate(-86deg) translateY(9px); }
-    100% { transform: rotate(0) translateY(0); }
-  }
-
-  /* ===== СНЕЖОК И ЧАСТИЦЫ ===== */
-  .snowball {
-    position: absolute; width: 10px; height: 10px;
-    background: radial-gradient(circle at 35% 30%, #fff, #cfe4f7);
-    border-radius: 50%; box-shadow: 0 0 6px rgba(255,255,255,.8);
-    z-index: 10; pointer-events: none;
-  }
-  .chip {
-    position: absolute; width: 4px; height: 4px;
-    background: radial-gradient(circle at 35% 30%, #fff, #dcebfa);
-    border-radius: 50%; box-shadow: 0 0 4px rgba(255,255,255,.9);
-    z-index: 11; pointer-events: none;
-  }
-  .puff {
-    position: absolute; width: 34px; height: 14px;
-    background: radial-gradient(ellipse, rgba(255,255,255,.95), rgba(255,255,255,0) 70%);
-    border-radius: 50%; z-index: 10; pointer-events: none;
-    animation: puffFade .55s ease-out forwards;
-  }
-  @keyframes puffFade {
-    0%   { opacity: .95; transform: scale(.4); }
-    100% { opacity: 0;   transform: scale(1.7); }
-  }
-
-  /* ===== СТАТУС ===== */
-  .status-bar {
-    margin: 45px auto 30px; max-width: 640px; padding: 15px 20px;
-    background: rgba(0,0,0,.55); border: 1px solid var(--accent);
-    border-radius: 12px; font-size: 1.2rem; color: var(--accent);
-    min-height: 54px; backdrop-filter: blur(5px);
-    position: relative; z-index: 9;
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    flex-wrap: wrap;
-  }
-  .gift-link {
-    padding: 3px 14px; border: 1px solid var(--accent);
-    border-radius: 14px; color: var(--accent);
-    text-decoration: none; font-size: .9rem; font-weight: bold;
-    transition: all .25s;
-  }
-  .gift-link:hover { background: var(--accent); color: #111; }
-  .gift-link[hidden] { display: none; }
+  .close-x:hover { background: rgba(255,255,255,.15); }
 
   #snow-canvas {
     position: fixed; inset: 0; width: 100%; height: 100%;
     pointer-events: none; z-index: 9998;
   }
-
-  @media (max-width: 760px) {
-    .fort, .battle, .hill { display: none; }
-  }
 </style>
 </head>
-<body class="theme-zelda">
+<body>
 
-  <h1 id="pageTitle">🎄 Адвент-Ёлка 🎄</h1>
-  <p class="subtitle" id="pageSubtitle">Открывай шарики — внутри задания: приготовь или послушай!</p>
+  <h1>🎁 Подарки Адвента 🎁</h1>
+  <p style="opacity:.75; max-width: 620px; margin: 0 auto;">Выбери вкладку: кулинария — там рецепты из шариков, музыка — песни с авторами и лучшими местами для прослушивания.</p>
+  <a class="back-link" href="index.html">🎄 ← Вернуться к ёлке</a>
 
-  <div class="countdown">
-    <div class="cd-cell"><div class="cd-num" id="cdDays">0</div><div class="cd-label">дней</div></div>
-    <div class="cd-cell"><div class="cd-num" id="cdHours">0</div><div class="cd-label">часов</div></div>
-    <div class="cd-cell"><div class="cd-num" id="cdMins">0</div><div class="cd-label">минут</div></div>
-    <div class="cd-cell"><div class="cd-num" id="cdSecs">0</div><div class="cd-label">секунд</div></div>
+  <div class="tabs">
+    <button class="tab active" data-tab="cook">🍰 Кулинария</button>
+    <button class="tab" data-tab="music">🎧 Музыка</button>
   </div>
 
-  <div class="controls">
-    <button class="btn active" data-theme="theme-zelda">🗡️ Zelda: OoT 2026</button>
-    <button class="btn" data-theme="theme-hp">⚡ Harry Potter</button>
-    <button class="btn" id="resetBtn">🔄 Сбросить</button>
-  </div>
+  <p class="tab-hint" id="tabHint"></p>
 
-  <div class="scene">
-    <div class="star">⭐</div>
-    <div class="tree" id="tree"></div>
-    <div class="trunk"></div>
+  <div class="grid" id="grid"></div>
 
-    <div class="ground">
-      <div class="drift d1"></div>
-      <div class="drift d2"></div>
-      <div class="drift d3"></div>
-      <div class="drift d4"></div>
-
-      <div class="hill">
-        <div class="slope"></div>
-        <div class="sled-kid s1">
-          <div class="kid-head"></div><div class="kid-body"></div>
-          <div class="sled"><div class="sled-seat"></div></div>
-        </div>
-        <div class="sled-kid s2">
-          <div class="kid-head"></div><div class="kid-body"></div>
-          <div class="sled"><div class="sled-seat"></div></div>
-        </div>
-        <div class="sled-kid s3">
-          <div class="kid-head"></div><div class="kid-body"></div>
-          <div class="sled"><div class="sled-seat"></div></div>
-        </div>
-      </div>
-
-      <div class="fort fort-left" id="fortLeft">
-        <div class="peeker p1" style="--hat:#ef5350;"><div class="p-head"></div></div>
-        <div class="peeker p2" style="--hat:#ef9a9a;"><div class="p-head"></div></div>
-        <div class="flag" style="--flagc:#c62828;"></div>
-        <div class="ruins"><span class="r1"></span><span class="r2"></span><span class="r3"></span><span class="r4"></span><span class="r5"></span><span class="r6"></span></div>
-        <div class="wall"></div>
-      </div>
-
-      <div class="fort fort-right" id="fortRight">
-        <div class="peeker p3" style="--hat:#1565c0;"><div class="p-head"></div></div>
-        <div class="peeker p4" style="--hat:#64b5f6;"><div class="p-head"></div></div>
-        <div class="flag" style="--flagc:#1565c0;"></div>
-        <div class="ruins"><span class="r1"></span><span class="r2"></span><span class="r3"></span><span class="r4"></span><span class="r5"></span><span class="r6"></span></div>
-        <div class="wall"></div>
-      </div>
-    </div>
-
-    <div class="battle" id="battle">
-      <div class="kid lie" id="lie1" style="bottom: 24px; --hat:#ef5350;">
-        <div class="kid-head"><span class="kid-eyes">× ×</span></div>
-        <div class="kid-body" style="background: linear-gradient(180deg, #ef5350, #b71c1c);">
-          <div class="kid-arms"><span></span><span></span></div>
-        </div>
-        <div class="kid-legs"><span></span><span></span></div>
-        <div class="lump"></div>
-      </div>
-      <div class="kid lie" id="lie2" style="bottom: 22px; --hat:#26c6da;">
-        <div class="kid-head"><span class="kid-eyes">× ×</span></div>
-        <div class="kid-body" style="background: linear-gradient(180deg, #26c6da, #00838f);">
-          <div class="kid-arms"><span></span><span></span></div>
-        </div>
-        <div class="kid-legs"><span></span><span></span></div>
-        <div class="lump"></div>
-      </div>
-
-      <div class="kid sit" id="med1" style="--hat:#ab47bc;">
-        <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
-        <div class="kid-body" style="background: linear-gradient(180deg, #ce93d8, #6a1b9a);">
-          <div class="kid-arms"><span></span><span></span></div>
-        </div>
-        <div class="kid-legs"><span></span><span></span></div>
-      </div>
-      <div class="kid sit" id="med2" style="--hat:#66bb6a;">
-        <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
-        <div class="kid-body" style="background: linear-gradient(180deg, #9ccc65, #558b2f);">
-          <div class="kid-arms"><span></span><span></span></div>
-        </div>
-        <div class="kid-legs"><span></span><span></span></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="status-bar">
-    <span id="msg">Выбери шарик, чтобы узнать задание!</span>
-    <a id="giftLink" class="gift-link" href="#" target="_blank" rel="noopener" hidden></a>
+  <div class="overlay" id="overlay">
+    <div class="panel" id="panel"></div>
   </div>
 
   <canvas id="snow-canvas"></canvas>
 
 <script>
-  // ===== ЗАДАНИЯ АДВЕНТА (общие для обеих тем) =====
-  // t: 'recipe' — рецепт, 'music' — песня, 'special' — сюрприз
-  const TASKS = [
-    { d: 1,  t: 'recipe', i: '🍫', n: 'Какао с маршмеллоу' },
-    { d: 2,  t: 'music',  i: '🎵', n: 'Sweden (Minecraft)' },
-    { d: 3,  t: 'recipe', i: '🍕', n: 'Мини-пиццы' },
-    { d: 4,  t: 'music',  i: '🎵', n: 'All I Want for Christmas' },
-    { d: 5,  t: 'recipe', i: '🥞', n: 'Панкейки с бананом' },
-    { d: 6,  t: 'music',  i: '🎵', n: 'Faded' },
-    { d: 7,  t: 'recipe', i: '🍪', n: 'Печенье-звёздочки' },
-    { d: 8,  t: 'music',  i: '🎵', n: 'Believer' },
-    { d: 9,  t: 'recipe', i: '🌯', n: 'Сэндвич-роллы' },
-    { d: 10, t: 'music',  i: '🎵', n: 'Jingle Bell Rock' },
-    { d: 11, t: 'recipe', i: '🍋', n: 'Домашний лимонад' },
-    { d: 12, t: 'music',  i: '🎵', n: 'Hedwig\u2019s Theme' },
-    { d: 13, t: 'recipe', i: '🍞', n: 'Банановый хлеб' },
-    { d: 14, t: 'music',  i: '🎵', n: 'Viva La Vida' },
-    { d: 15, t: 'recipe', i: '🧇', n: 'Вафли с ягодами' },
-    { d: 16, t: 'music',  i: '🎵', n: 'Тема Zelda' },
-    { d: 17, t: 'recipe', i: '🍎', n: 'Фруктовая ёлочка' },
-    { d: 18, t: 'music',  i: '🎵', n: 'Last Christmas' },
-    { d: 19, t: 'recipe', i: '🧀', n: 'Сырные палочки' },
-    { d: 20, t: 'music',  i: '🎵', n: 'Let It Go' },
-    { d: 21, t: 'recipe', i: '🍡', n: 'С’морс с шоколадом' },
-    { d: 22, t: 'music',  i: '🎵', n: 'Snowman' },
-    { d: 23, t: 'recipe', i: '🥐', n: 'Булочки с корицей' },
-    { d: 24, t: 'music',  i: '🎵', n: 'Коробейники (Tetris)' },
-    { d: 25, t: 'recipe', i: '🎄', n: 'Рождественские блинчики' },
-    { d: 26, t: 'music',  i: '🎵', n: 'Santa Tell Me' },
-    { d: 27, t: 'recipe', i: '🧁', n: 'Капкейки-снеговики' },
-    { d: 28, t: 'music',  i: '🎵', n: 'Wet Hands (Minecraft)' },
-    { d: 29, t: 'recipe', i: '🥤', n: 'Смузи «Снежный»' },
-    { d: 30, t: 'music',  i: '🎵', n: 'Happy New Year (ABBA)' },
-    { d: 31, t: 'special', i: '🎉', n: 'Сюрприз: вместе!' }
+  // ===== КУЛИНАРИЯ: шариковые дни с рецептами =====
+  const RECIPES = [
+    { d: 1,  i: '🍫', n: 'Какао с маршмеллоу' },
+    { d: 3,  i: '🍕', n: 'Мини-пиццы' },
+    { d: 5,  i: '🥞', n: 'Панкейки с бананом' },
+    { d: 7,  i: '🍪', n: 'Печенье-звёздочки' },
+    { d: 9,  i: '🌯', n: 'Сэндвич-роллы' },
+    { d: 11, i: '🍋', n: 'Домашний лимонад' },
+    { d: 13, i: '🍞', n: 'Банановый хлеб' },
+    { d: 15, i: '🧇', n: 'Вафли с ягодами' },
+    { d: 17, i: '🍎', n: 'Фруктовая ёлочка' },
+    { d: 19, i: '🧀', n: 'Сырные палочки' },
+    { d: 21, i: '🍡', n: 'Сморс с шоколадом' },
+    { d: 23, i: '🥐', n: 'Булочки с корицей' },
+    { d: 25, i: '🎄', n: 'Рождественские блинчики' },
+    { d: 27, i: '🧁', n: 'Капкейки-снеговики' },
+    { d: 29, i: '🥤', n: 'Смузи «Снежный»' }
   ];
 
-  // ===== ТЕМЫ =====
-  const themes = {
-    'theme-zelda': {
-      title: '🗡️ Ёлка Хайрула 🗡️',
-      subtitle: '31 задание — приготовь и послушай!',
-      palette: ['#1b5e20', '#ffd700', '#2e7d32', '#c9a227', '#0e3312'],
-      garlandColors: ['#ffd700', '#69f0ae', '#4fc3f7', '#ff5252', '#ffab40', '#e0e0e0'],
-      finish: '🎉 ХАЙРУЛ СПАСЁН! Все 31 задание открыто! 🎉'
-    },
-    'theme-hp': {
-      title: '⚡ Ёлка Хогвартса ⚡',
-      subtitle: '31 задание — магия скрыта в каждом!',
-      palette: ['#7b1113', '#e0b050', '#3b0d0d', '#1a1a2e', '#5c1a1a'],
-      garlandColors: ['#e0b050', '#ff5252', '#4fc3f7', '#b388ff', '#ffd700', '#69f0ae'],
-      finish: '🎉 Все 31 задание открыто! Волшебство сработало! 🎉'
-    }
+  const RECIPE_DETAILS = {
+    1:  { time: '10 минут',
+          ing: ['Молоко — 2 стакана', 'Какао-порошок — 2 ст. ложки', 'Сахар — 1–2 ч. ложки', 'Маршмеллоу — горсть'],
+          steps: ['Нагрей молоко в кастрюле на среднем огне — не доводи до кипения.',
+                  'Вмешай какао и сахар, размешай до полного растворения.',
+                  'Разлей по кружкам.',
+                  'Сверху положи маршмеллоу и щепотку корицы.'],
+          tip: 'Нагревай молоко вместе со взрослым. Идеально к печенью из дня №7!' },
+    3:  { time: '25 минут',
+          ing: ['Готовое тесто для пиццы', 'Томатный соус — 3 ст. ложки', 'Сыр — 100 г', 'Начинка: колбаса, помидоры, кукуруза'],
+          steps: ['Разогрей духовку до 200 °C (со взрослым).',
+                  'Раскатай тесто и вырежи кружки стаканом.',
+                  'Смажь соусом, посыпь сыром, разложи начинку.',
+                  'Выпекай 10–12 минут до золотистого сыра.'],
+          tip: 'Нет духовки? Приготовь на сухой сковороде под крышкой на маленьком огне.' },
+    5:  { time: '20 минут',
+          ing: ['Мука — 200 г', 'Молоко — 250 мл', 'Яйцо — 1 шт.', 'Сахар — 2 ст. ложки', 'Разрыхлитель — 1 ч. ложка', 'Банан и мёд — для подачи'],
+          steps: ['Смешай муку, сахар и разрыхлитель.',
+                  'Вбей яйцо, влей молоко и размешай до однородности.',
+                  'Пеки на сухой сковороде по 1–2 минуты с каждой стороны.',
+                  'Подавай с кружочками банана и мёдом.'],
+          tip: 'Переворачивай, когда на поверхности появятся пузырьки.' },
+    7:  { time: '30 минут + выпечка',
+          ing: ['Сливочное масло — 100 г', 'Сахар — 100 г', 'Мука — 180 г', 'Желток — 1 шт.', 'Сахарная пудра и лимонный сок — для глазури'],
+          steps: ['Разотри мягкое масло с сахаром.',
+                  'Добавь желток и муку, замеси тесто.',
+                  'Раскатай и вырежи звёздочки формочками.',
+                  'Выпекай 10–12 минут при 180 °C (со взрослым).',
+                  'Остуди и распиши глазурью.'],
+          tip: 'Глазурь: пудра + пара капель лимонного сока. Посыпь цветной присыпкой!' },
+    9:  { time: '10 минут',
+          ing: ['Лаваш или ломтики хлеба', 'Сыр — 2 ломтика', 'Огурец — половинка', 'Ветчина или курица — по желанию'],
+          steps: ['Разложи лаваш на столе.',
+                  'Выложи начинку ближе к одному краю.',
+                  'Плотно скрути в рулет.',
+                  'Разрежь на кусочки по 3 см.'],
+          tip: 'Рулетики удобно скрепить шпажкой или тонкой полоской сыра.' },
+    11: { time: '10 минут',
+          ing: ['Лимоны — 2 шт.', 'Сахар — 3 ст. ложки', 'Вода — 1 литр', 'Мята — пара листиков', 'Лёд'],
+          steps: ['Выжми сок из лимонов.',
+                  'Раствори сахар в тёплой воде.',
+                  'Смешай всё в кувшине и долей холодную воду.',
+                  'Добавь лёд и мяту.'],
+          tip: 'Долей газированную воду — получится шипучка.' },
+    13: { time: '15 минут + 45 минут в духовке',
+          ing: ['Спелые бананы — 2–3 шт.', 'Яйцо — 1 шт.', 'Сахар — 80 г', 'Мука — 180 г', 'Разрыхлитель — 1 ч. ложка', 'Сливочное масло — 50 г'],
+          steps: ['Разомни бананы вилкой в пюре.',
+                  'Вмешай яйцо, сахар и растопленное масло.',
+                  'Добавь муку с разрыхлителем, перемешай.',
+                  'Вылей в форму и выпекай 45 минут при 180 °C (обязательно со взрослым).'],
+          tip: 'Готовность проверь зубочисткой: она должна выходить сухой.' },
+    15: { time: '15 минут',
+          ing: ['Тесто как на панкейки (день №5)', 'Ягоды или варенье', 'Сахарная пудра'],
+          steps: ['Замеси тесто как для панкейков.',
+                  'Разогрей вафельницу и слегка смажь маслом.',
+                  'Выпекай вафли до золотистого цвета.',
+                  'Укрась ягодами и присыпь пудрой.'],
+          tip: 'Нет вафельницы? Сделай тосты с бананом и мёдом.' },
+    17: { time: '15 минут',
+          ing: ['Клубника — 8–10 шт.', 'Зелёный виноград — горсть', 'Банан — 1 шт.', 'Мандарины — 2 шт.', 'Шпажки'],
+          steps: ['Нарежь фрукты кружочками.',
+                  'На большой тарелке выложи ёлку: снизу мандарины, выше — виноград, ещё выше — бананы.',
+                  'На макушку — звезда из клубники.',
+                  'Ешь сразу!'],
+          tip: 'Съедобная ёлка исчезает быстрее обычной.' },
+    19: { time: '15 минут',
+          ing: ['Лаваш — 1 лист', 'Сыр — 100 г', 'Соль и сушёные травы'],
+          steps: ['Нарежь лаваш полосками.',
+                  'Посыпь сыром и травами.',
+                  'Скрути в трубочки.',
+                  'Запеки 8–10 минут при 200 °C (со взрослым).'],
+          tip: 'Хрустят как чипсы, только вкуснее!' },
+    21: { time: '5 минут',
+          ing: ['Маршмеллоу — 4–6 шт.', 'Плитка шоколада', 'Печенье — 4 шт.'],
+          steps: ['Положи маршмеллоу и кусочек шоколада между двумя печеньями.',
+                  'Отправь в микроволновку на 10 секунд.',
+                  'Достань (осторожно, горячо!) и слегка прижми.'],
+          tip: 'Идеально с какао из дня №1.' },
+    23: { time: '30 минут + выпечка',
+          ing: ['Готовое слоёное тесто — 1 упаковка', 'Сахар — 3 ст. ложки', 'Корица — 1 ч. ложка', 'Сливочное масло — 30 г'],
+          steps: ['Раскатай тесто и смажь маслом.',
+                  'Смешай сахар с корицей и посыпь ровным слоем.',
+                  'Скрути в рулет и нарежь кружками по 3 см.',
+                  'Выпекай 15–20 минут при 200 °C (со взрослым).'],
+          tip: 'Пока горячие — весь дом пахнет как пекарня.' },
+    25: { time: '25 минут',
+          ing: ['Мука — 200 г', 'Молоко — 300 мл', 'Яйца — 2 шт.', 'Сахар — 1 ст. ложка', 'Сгущёнка и ягоды'],
+          steps: ['Взбей яйца с сахаром.',
+                  'Добавь муку и молоко, размешай до жидкого теста.',
+                  'Пеки тонкие блинчики с двух сторон.',
+                  'Сверни конвертиком, полей сгущёнкой, добавь ягоды.'],
+          tip: 'Рождественский завтрак на сам праздник — день №25!' },
+    27: { time: '20 минут',
+          ing: ['Капкейки или кексики — готовые', 'Крем: масло + сахарная пудра', 'Маршмеллоу — 1 шт.', 'Шоколадные крошки — глазки'],
+          steps: ['Смажь капкейк кремом.',
+                  'Сверху посади маршмеллоу — это голова снеговика.',
+                  'Прилепи глазки из шоколадных крошек.',
+                  'По желанию добавь носик из апельсиновой глазури.'],
+          tip: 'Есть снеговика не стыдно — он целиком из сладкого!' },
+    29: { time: '5 минут',
+          ing: ['Банан — 1 шт.', 'Молоко или йогурт — стакан', 'Мёд — 1 ч. ложка', 'Кокосовая стружка'],
+          steps: ['Порежь банан.',
+                  'Взбей всё блендером (со взрослым).',
+                  'Разлей по стаканам.',
+                  'Присыпь сверху кокосовой стружкой — это «снег».'],
+          tip: 'Добавь горсть замороженной клубники — смузи станет розовым.' }
   };
 
-  const TREE_W = 460;
-  const TREE_H = 620;
-  const ROWS = [2, 3, 5, 6, 7, 8];
+  // ===== МУЗЫКА: автор + где слушать =====
+  const SONGS = [
+    { d: 2,  i: '🎵', n: 'Sweden (Minecraft)',                 a: 'C418',           where: ['YouTube', 'Яндекс Музыка', 'Spotify'], best: 'Вечером, при выключенном свете — как снег за окном.' },
+    { d: 4,  i: '🎵', n: 'All I Want for Christmas Is You',   a: 'Mariah Carey',   where: ['YouTube', 'Яндекс Музыка', 'Spotify'], best: 'Всюду в декабре! Подпевать обязательно.' },
+    { d: 6,  i: '🎵', n: 'Faded',                              a: 'Alan Walker',    where: ['YouTube', 'Яндекс Музыка', 'Spotify'], best: 'Клип с холодными пейзажами — как в кино.' },
+    { d: 8,  i: '🎵', n: 'Believer',                           a: 'Imagine Dragons',where: ['YouTube', 'Яндекс Музыка', 'Spotify'], best: 'Припев — как метель, которая разгоняется.' },
+    { d: 10, i: '🎵', n: 'Jingle Bell Rock',                   a: 'Bobby Helms',    where: ['YouTube', 'Яндекс Музыка', 'Spotify'], best: 'Классика из каждого новогоднего фильма.' },
+    { d: 12, i: '🎵', n: 'Hedwig’s Theme',                     a: 'Джон Уильямс (Гарри Поттер)', where: ['YouTube', 'Яндекс Музыка', 'Spotify'], best: 'С закрытыми глазами: звенят колокольчики чар.' },
+    { d: 14, i: '🎵', n: 'Viva La Vida',                       a: 'Coldplay',       where: ['YouTube', 'Яндекс Музыка', 'Spotify'], best: 'Строчка «I used to rule the world» — момент мощи.' },
+    { d: 16, i: '🎵', n: 'Main Theme (Zelda)',                 a: 'Koji Kondo',     where: ['YouTube', 'Spotify'], best: 'Найти оркестровую версию — звучит эпично.' },
+    { d: 18, i: '🎵', n: 'Last Christmas',                     a: 'Wham!',          where: ['YouTube', 'Яндекс Музыка', 'Spotify'], best: 'Сорок лет подряд звучит каждый декабрь.' },
+    { d: 20, i: '🎵', n: 'Let It Go',                          a: 'Из «Холодного сердца»', where: ['YouTube', 'Яндекс Музыка', 'Spotify'], best: 'Момент, когда строится ледяной замок.' },
+    { d: 22, i: '🎵', n: 'Snowman',                            a: 'Sia',            where: ['YouTube', 'Яндекс Музыка', 'Spotify'], best: 'Тихо перед сном.' },
+    { d: 24, i: '🎵', n: 'Коробейники (тема Тетриса)',         a: 'Русская народная', where: ['YouTube', 'Яндекс Музыка'], best: 'Челлендж: кто дольше протанцует, не остановившись.' },
+    { d: 26, i: '🎵', n: 'Santa Tell Me',                      a: 'Ariana Grande',  where: ['YouTube', 'Яндекс Музыка', 'Spotify'], best: 'Припев со звоном колокольчиков.' },
+    { d: 28, i: '🎵', n: 'Wet Hands (Minecraft)',              a: 'C418',           where: ['YouTube', 'Яндекс Музыка', 'Spotify'], best: 'Под какао из дня №1 — уютно, как плед.' },
+    { d: 30, i: '🎵', n: 'Happy New Year',                     a: 'ABBA',           where: ['YouTube', 'Яндекс Музыка', 'Spotify'], best: 'Последний куплет — петь хором!' }
+  ];
 
-  let currentTheme = 'theme-zelda';
-  let openedCount = 0;
+  // ===== РЕНДЕР =====
+  const grid = document.getElementById('grid');
+  const overlay = document.getElementById('overlay');
+  const panel = document.getElementById('panel');
+  const tabHint = document.getElementById('tabHint');
 
-  const tree = document.getElementById('tree');
-  const msg = document.getElementById('msg');
-  const giftLink = document.getElementById('giftLink');
-  const scene = document.querySelector('.scene');
-  const battle = document.getElementById('battle');
+  const HINTS = {
+    cook: 'Нажми на шарик с номером дня — откроется подробный рецепт: ингредиенты и шаги.',
+    music: 'Нажми на песню — покажу автора, где лучше слушать и самый классный момент.'
+  };
 
-  // ===== ЗВЁЗДНОЕ НЕБО И ЛУНА =====
-  const sky = document.createElement('div');
-  sky.style.cssText = `
-    position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    overflow: hidden;
-  `;
-  document.body.prepend(sky);
+  let currentTab = 'cook';
 
-  const moon = document.createElement('div');
-  moon.style.cssText = `
-    position: absolute; top: 8%; right: 10%;
-    width: 64px; height: 64px; border-radius: 50%;
-    background: radial-gradient(circle at 38% 35%, #fffdf2, #e8e2c8 70%, #cfc8a8);
-    box-shadow: 0 0 30px rgba(255,250,220,.55), 0 0 80px rgba(255,250,220,.25);
-  `;
-  sky.appendChild(moon);
+  function renderGrid(tab) {
+    currentTab = tab;
+    tabHint.textContent = HINTS[tab];
+    grid.innerHTML = '';
 
-  for (let i = 0; i < 90; i++) {
-    const s = document.createElement('div');
-    const size = 1 + Math.random() * 2;
-    s.style.cssText = `
-      position: absolute;
-      left: ${Math.random() * 100}%;
-      top: ${Math.random() * 55}%;
-      width: ${size}px; height: ${size}px;
-      background: #fff; border-radius: 50%;
-      opacity: ${0.3 + Math.random() * 0.7};
-      animation: twinkle ${(1.5 + Math.random() * 2.5).toFixed(2)}s infinite;
-      animation-delay: ${(Math.random() * 3).toFixed(2)}s;
-    `;
-    sky.appendChild(s);
-  }
-
-  // ===== СЧЁТЧИК =====
-  function tickCountdown() {
-    const now = new Date();
-
-    if (now.getMonth() === 0 && now.getDate() === 1) {
-      document.getElementById('cdDays').textContent = '🎉';
-      document.getElementById('cdHours').textContent = 'С';
-      document.getElementById('cdMins').textContent = 'НГ';
-      document.getElementById('cdSecs').textContent = '!';
-      return;
-    }
-
-    const target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
-    let diff = target - now;
-    if (diff < 0) diff = 0;
-
-    document.getElementById('cdDays').textContent = Math.floor(diff / 86400000);
-    document.getElementById('cdHours').textContent = Math.floor(diff / 3600000) % 24;
-    document.getElementById('cdMins').textContent = Math.floor(diff / 60000) % 60;
-    document.getElementById('cdSecs').textContent = Math.floor(diff / 1000) % 60;
-  }
-  tickCountdown();
-  setInterval(tickCountdown, 1000);
-
-  function todayAdventNumber() {
-    const now = new Date();
-    return now.getMonth() === 11 ? now.getDate() : null;
-  }
-
-  function shuffledNums() {
-    const nums = Array.from({length: 31}, (_, i) => i + 1);
-    for (let i = nums.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [nums[i], nums[j]] = [nums[j], nums[i]];
-    }
-    return nums;
-  }
-
-  function ballPositions() {
-    const positions = [];
-    const usableTop = 0.12;
-    for (let r = 0; r < ROWS.length; r++) {
-      const count = ROWS[r];
-      const yFrac = usableTop + (r + 0.55) / ROWS.length * (1 - usableTop - 0.06);
-      const y = yFrac * TREE_H;
-      const halfW = (TREE_W / 2) * yFrac * 0.82;
-      for (let k = 0; k < count; k++) {
-        const x = TREE_W / 2 + (k - (count - 1) / 2) * (2 * halfW / Math.max(count, 1));
-        positions.push({ x, y });
-      }
-    }
-    return positions;
-  }
-
-  function ballColor(palette) {
-    const a = palette[Math.floor(Math.random() * palette.length)];
-    let b = palette[Math.floor(Math.random() * palette.length)];
-    return `linear-gradient(145deg, ${a}, ${b})`;
-  }
-
-  function buildGarlands(scale, garlandColors) {
-    const GARLANDS = [
-      { yFrac: 0.20, sag: 26, step: 9 },
-      { yFrac: 0.34, sag: 30, step: 9 },
-      { yFrac: 0.48, sag: 34, step: 10 },
-      { yFrac: 0.62, sag: 38, step: 10 },
-      { yFrac: 0.76, sag: 42, step: 11 },
-      { yFrac: 0.90, sag: 46, step: 11 }
-    ];
-
-    const svgNS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(svgNS, 'svg');
-    svg.setAttribute('viewBox', `0 0 ${TREE_W} ${TREE_H}`);
-    svg.setAttribute('class', 'wires');
-    svg.setAttribute('preserveAspectRatio', 'none');
-
-    GARLANDS.forEach((g, gi) => {
-      const color = garlandColors[gi % garlandColors.length];
-      const y = g.yFrac * TREE_H;
-      const halfW = (TREE_W / 2) * g.yFrac * 0.97;
-      const x0 = TREE_W / 2 - halfW;
-      const x1 = TREE_W / 2 + halfW;
-      const cy = y + g.sag;
-
-      const path = document.createElementNS(svgNS, 'path');
-      path.setAttribute('d', `M ${x0} ${y} Q ${TREE_W / 2} ${cy} ${x1} ${y}`);
-      path.setAttribute('fill', 'none');
-      path.setAttribute('stroke', 'rgba(40,40,40,.55)');
-      path.setAttribute('stroke-width', '2');
-      svg.appendChild(path);
-
-      const n = Math.max(4, Math.round(halfW / (g.step * 1.4)));
-      for (let k = 0; k <= n; k++) {
-        const t = k / n;
-        const bx = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * (TREE_W / 2) + t * t * x1;
-        const by = (1 - t) * (1 - t) * y  + 2 * (1 - t) * t * cy            + t * t * y;
-
-        const bulb = document.createElement('div');
-        bulb.className = 'bulb';
-        bulb.style.left = (bx * scale - 6.5) + 'px';
-        bulb.style.top  = (by * scale - 6.5) + 'px';
-        bulb.style.background = color;
-        bulb.style.color = color;
-        bulb.style.animationDelay = (Math.random() * 1.8).toFixed(2) + 's';
-        bulb.style.animationDuration = (1.4 + Math.random() * 1.2).toFixed(2) + 's';
-        tree.appendChild(bulb);
-      }
-    });
-
-    tree.appendChild(svg);
-  }
-
-  function buildTree() {
-    tree.innerHTML = '';
-    openedCount = 0;
-    giftLink.hidden = true;
-
-    const t = themes[currentTheme];
-    const scale = tree.clientWidth / TREE_W;
-    const todayNum = todayAdventNumber();
-
-    buildGarlands(scale, t.garlandColors);
-
-    const nums = shuffledNums();
-    const positions = ballPositions();
-
-    nums.forEach((n, idx) => {
-      const p = positions[idx];
-      const task = TASKS[n - 1];
-
-      const ball = document.createElement('div');
-      ball.className = 'ball';
-      ball.style.left = (p.x * scale) + 'px';
-      ball.style.top = (p.y * scale) + 'px';
-
-      if (n === todayNum) ball.classList.add('today');
-
-      ball.innerHTML = `
-        <div class="ball-inner">
-          <div class="face front" style="background:${ballColor(t.palette)}">${n}</div>
-          <div class="face back">${task.i}<div class="bt">${task.n}</div></div>
-        </div>`;
-
-      ball.addEventListener('click', () => {
-        const wasOpen = ball.classList.contains('open');
-        ball.classList.toggle('open');
-        if (!wasOpen) {
-          openedCount++;
-          let label = task.t === 'music' ? '🎧 Послушать' :
-                      task.t === 'recipe' ? '📖 Как приготовить' : '🎁 Открыть сюрприз';
-          let text = `Задание №${n}: ${task.n}`;
-          if (n === todayNum) text = '✨ Дневное задание! ' + text;
-
-          msg.textContent = text;
-          giftLink.textContent = label;
-          giftLink.href = 'surprises.html#day-' + n;
-          giftLink.hidden = false;
-
-          if (openedCount === 31) msg.textContent = t.finish;
-        }
+    if (tab === 'cook') {
+      RECIPES.forEach(r => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="day">День ${r.d}</div>
+          <div class="icon">${r.i}</div>
+          <div class="name">${r.n}</div>
+          <span class="ball-n">Шарик №${r.d}</span>`;
+        card.addEventListener('click', () => openRecipe(r.d));
+        grid.appendChild(card);
       });
-
-      tree.appendChild(ball);
-    });
-  }
-
-  // ===== СНЕЖКОВЫЙ БОЙ =====
-  const geoms = { sw: 0, fLExit: 0, fREntr: 0, fLcx: 0, fRcx: 0, treeL: 0, treeR: 0 };
-  const fortLeft = document.getElementById('fortLeft');
-  const fortRight = document.getElementById('fortRight');
-
-  function refreshGeoms() {
-    const sRect = scene.getBoundingClientRect();
-    const rl = fortLeft.getBoundingClientRect();
-    const rr = fortRight.getBoundingClientRect();
-    const tr = tree.getBoundingClientRect();
-    geoms.sw = scene.clientWidth;
-    geoms.fLExit = rl.right - sRect.left - 14;
-    geoms.fREntr = rr.left - sRect.left + 14;
-    geoms.fLcx = rl.left - sRect.left + rl.width / 2;
-    geoms.fRcx = rr.left - sRect.left + rr.width / 2;
-    geoms.treeL = tr.left - sRect.left;
-    geoms.treeR = tr.right - sRect.left;
-  }
-
-  const zones = { L: [0, 0], R: [0, 0] };
-  function refreshZones() {
-    refreshGeoms();
-    zones.L = [geoms.fLExit + 14, Math.max(geoms.fLExit + 20, geoms.treeL - 34)];
-    zones.R = [Math.min(geoms.treeR + 34, geoms.fREntr - 20), geoms.fREntr - 14];
-  }
-
-  const FORT_HP = 5;
-  const forts = {
-    left:  { el: fortLeft,  side: 'left',  name: 'Красная', hp: FORT_HP, alive: true },
-    right: { el: fortRight, side: 'right', name: 'Синяя',   hp: FORT_HP, alive: true }
-  };
-  function enemyFort(side) { return forts[side === 'left' ? 'right' : 'left']; }
-  function fortCx(side) { return side === 'left' ? geoms.fLcx : geoms.fRcx; }
-
-  let gameOver = false;
-
-  const projectiles = [];
-  const particles = [];
-  let lastTime = performance.now();
-
-  function launchSnowball(startX, startY, target) {
-    const el = document.createElement('div');
-    el.className = 'snowball';
-    battle.appendChild(el);
-
-    projectiles.push({
-      el, startX, startY,
-      endX: target.type === 'runner' ? target.runner.x : target.x,
-      endY: target.type === 'runner' ? 46 : target.y,
-      t: 0,
-      dur: 0.85 + Math.random() * 0.25,
-      trailTimer: 0,
-      target
-    });
-  }
-
-  function updateProjectiles(dt) {
-    for (let i = projectiles.length - 1; i >= 0; i--) {
-      const p = projectiles[i];
-
-      if (p.target.type === 'runner') {
-        const r = p.target.runner;
-        if (r.state === 'runOut' || r.state === 'wait' || r.state === 'runBack') {
-          p.endX = r.x;
-        }
-      }
-
-      p.t += dt / p.dur;
-
-      if (p.t >= 1) {
-        p.el.remove();
-        projectiles.splice(i, 1);
-        spawnBurst(p.endX, p.endY);
-
-        if (p.target.type === 'runner') {
-          const r = p.target.runner;
-          if (r.state === 'runOut' || r.state === 'wait' || r.state === 'runBack') {
-            runnerDown(r);
-            msg.textContent = '🎯 Попали в бегущего!';
-          }
-        } else {
-          hitFort(p.target.fort, p.endX, p.endY);
-        }
-        continue;
-      }
-
-      const x = p.startX + (p.endX - p.startX) * p.t;
-      const arc = Math.sin(Math.PI * p.t) * (60 + Math.abs(p.endX - p.startX) * 0.12);
-      const y = p.startY + (p.endY - p.startY) * p.t + arc;
-
-      p.el.style.left = (x - 5) + 'px';
-      p.el.style.bottom = (y - 5) + 'px';
-
-      p.trailTimer += dt;
-      if (p.trailTimer > 0.05) {
-        p.trailTimer = 0;
-        spawnChip(x, y, 0, -6, 1.5, 0.45, 0.4);
-      }
+    } else {
+      SONGS.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="day">День ${s.d}</div>
+          <div class="icon">${s.i}</div>
+          <div class="name">${s.n}</div>
+          <div class="sub">Автор: ${s.a}</div>
+          <div class="listen-tags">${s.where.map(w => `<span>${w}</span>`).join('')}</div>`;
+        card.addEventListener('click', () => openSong(s));
+        grid.appendChild(card);
+      });
     }
   }
 
-  function hitFort(fort, x, y) {
-    if (!fort.alive || gameOver) return;
+  function openRecipe(d) {
+    const r = RECIPES.find(x => x.d === d);
+    const det = RECIPE_DETAILS[d];
 
-    fort.hp--;
-    fort.el.classList.remove('shake');
-    void fort.el.offsetWidth;
-    fort.el.classList.add('shake');
-    setTimeout(() => fort.el.classList.remove('shake'), 450);
+    panel.innerHTML = `
+      <button class="close-x" onclick="closePanel()">✕</button>
+      <div class="p-icon">${r.i}</div>
+      <h2>${r.n}</h2>
+      <div class="p-day">Шарик №${d} адвента</div>
+      <span class="time-chip">⏱ ${det.time}</span>
+      <h3>Что понадобится</h3>
+      <ul>${det.ing.map(x => `<li>${x}</li>`).join('')}</ul>
+      <h3>Как готовить</h3>
+      <ol>${det.steps.map(x => `<li>${x}</li>`).join('')}</ol>
+      <div class="tip">💡 ${det.tip}</div>`;
 
-    msg.textContent = `💥 Попадание в ${fort.name.toLowerCase()} крепость! ${fort.hp}/5`;
-
-    if (fort.hp <= 0) destroyFort(fort);
+    overlay.classList.add('show');
+    panel.scrollTop = 0;
   }
 
-  function destroyFort(fort) {
-    fort.alive = false;
-    fort.el.classList.add('destroyed');
-    gameOver = true;
+  function openSong(s) {
+    const q = encodeURIComponent(s.a + ' ' + s.n);
 
-    const cx = fortCx(fort.side);
-    for (let k = 0; k < 5; k++) {
-      setTimeout(() => spawnBurst(cx - 60 + k * 30, 25 + Math.random() * 30), k * 120);
-    }
+    panel.innerHTML = `
+      <button class="close-x" onclick="closePanel()">✕</button>
+      <div class="p-icon">${s.i}</div>
+      <h2>${s.n}</h2>
+      <div class="p-day">День №${s.d} адвента · автор: ${s.a}</div>
 
-    const winner = enemyFort(fort.side).name;
-    msg.textContent = `🏆 ${fort.name} крепость развалилась! Победила команда «${winner}»!`;
-  }
-
-  function makeRunner(side, hatColor, jacket) {
-    const el = document.createElement('div');
-    el.className = 'kid runner';
-    el.style.display = 'none';
-    el.style.setProperty('--hat', hatColor);
-    el.innerHTML = `
-      <div class="kid-head"><span class="kid-eyes">••</span><span class="kid-cheek l"></span><span class="kid-cheek r"></span></div>
-      <div class="kid-body" style="background: ${jacket};">
-        <div class="kid-arms"><span></span><span></span></div>
+      <h3>Где лучше слушать</h3>
+      <div class="listen-links">
+        <a class="ll-yt" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ YouTube</a>
+        <a class="ll-ym" href="https://music.yandex.ru/search?text=${q}" target="_blank" rel="noopener">Яндекс Музыка</a>
+        <a class="ll-sp" href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Spotify</a>
       </div>
-      <div class="kid-legs"><span></span><span></span></div>
-      <div class="lump"></div>`;
-    battle.appendChild(el);
 
-    return { el, side, dir: side === 'left' ? 1 : -1, x: 0, homeX: 0, runX: 0, state: 'hidden' };
+      <h3>Лучший момент</h3>
+      <div class="why">${s.best}</div>`;
+
+    overlay.classList.add('show');
+    panel.scrollTop = 0;
   }
 
-  const runners = [
-    makeRunner('left',  '#ef9a9a', 'linear-gradient(180deg, #ef5350, #b71c1c)'),
-    makeRunner('right', '#64b5f6', 'linear-gradient(180deg, #42a5f5, #1565c0)')
-  ];
-
-  function runnerRespawn(r) {
-    if (gameOver || !forts[r.side].alive) return;
-    refreshZones();
-    r.homeX = r.side === 'left' ? geoms.fLExit : geoms.fREntr;
-    r.runX  = r.side === 'left' ? geoms.treeL - 66 : geoms.treeR + 66;
-    r.x = r.homeX;
-    r.state = 'runOut';
-    r.el.style.display = 'block';
+  function closePanel() {
+    overlay.classList.remove('show');
   }
 
-  function runnerDown(r) {
-    if (r.state === 'down') return;
-    r.state = 'down';
-    r.el.classList.remove('runner');
-    r.el.classList.add('down');
-
-    setTimeout(() => {
-      if (r.state !== 'down') return;
-      r.el.classList.remove('down');
-      r.el.classList.add('getup');
-      setTimeout(() => {
-        r.el.classList.remove('getup');
-        r.el.classList.add('runner');
-        r.state = 'runBack';
-      }, 750);
-    }, 2400);
-  }
-
-  function runnerThrow(r) {
-    if (gameOver) return;
-
-    const enemyRunner = runners.find(o =>
-      o !== r && o.side !== r.side &&
-      (o.state === 'runOut' || o.state === 'wait' || o.state === 'runBack')
-    );
-    const enemyF = enemyFort(r.side);
-
-    let target;
-    if (enemyRunner && Math.random() < 0.6) {
-      target = { type: 'runner', runner: enemyRunner };
-    } else if (enemyF.alive) {
-      target = { type: 'fort', fort: enemyF, x: fortCx(enemyF.side) + (Math.random() * 80 - 40), y: 30 + Math.random() * 22 };
-    } else {
-      return;
-    }
-
-    launchSnowball(r.x, 50, target);
-  }
-
-  function scheduleRunner(r) {
-    const delay = 1200 + Math.random() * 1400;
-    setTimeout(() => {
-      if (r.state === 'hidden') runnerRespawn(r);
-      scheduleRunner(r);
-    }, delay);
-  }
-  scheduleRunner(runners[0]);
-  scheduleRunner(runners[1]);
-
-  function throwFromFort(side) {
-    if (gameOver || !forts[side].alive) return;
-
-    const enemyRunner = runners.find(o =>
-      o.side !== side &&
-      (o.state === 'runOut' || o.state === 'wait' || o.state === 'runBack')
-    );
-    const enemyF = enemyFort(side);
-
-    let target;
-    if (enemyRunner && Math.random() < 0.7) {
-      target = { type: 'runner', runner: enemyRunner };
-    } else if (enemyF.alive) {
-      target = { type: 'fort', fort: enemyF, x: fortCx(enemyF.side) + (Math.random() * 80 - 40), y: 30 + Math.random() * 22 };
-    } else {
-      return;
-    }
-
-    const startX = side === 'left' ? geoms.fLExit : geoms.fREntr;
-    launchSnowball(startX, 70, target);
-  }
-
-  function fortFireLoop() {
-    const alive = Object.values(forts).filter(f => f.alive);
-    if (alive.length && !gameOver) {
-      throwFromFort(alive[Math.floor(Math.random() * alive.length)].side);
-    }
-    setTimeout(fortFireLoop, 800 + Math.random() * 700);
-  }
-  setTimeout(fortFireLoop, 700);
-
-  function updateRunners(dt) {
-    for (const r of runners) {
-      if (r.state === 'runOut') {
-        r.x += r.dir * 85 * dt;
-        const limit = r.side === 'left' ? geoms.treeL - 26 : geoms.treeR + 26;
-        if (r.side === 'left' && r.x >= limit) r.x = limit;
-        if (r.side === 'right' && r.x <= limit) r.x = limit;
-
-        if (Math.abs(r.x - r.runX) < 8) {
-          r.state = 'wait';
-          runnerThrow(r);
-          setTimeout(() => {
-            if (r.state === 'wait') r.state = 'runBack';
-          }, 700 + Math.random() * 400);
-        }
-      } else if (r.state === 'runBack') {
-        r.x -= r.dir * 85 * dt;
-        if (r.side === 'left' ? r.x <= r.homeX : r.x >= r.homeX) {
-          r.state = 'hidden';
-          r.el.style.display = 'none';
-        }
-      }
-      r.el.style.left = r.x + 'px';
-    }
-  }
-
-  // ===== МЕДИКИ =====
-  const patients = [
-    { el: document.getElementById('lie1'), side: 'left',  x: 0, state: 'field' },
-    { el: document.getElementById('lie2'), side: 'right', x: 0, state: 'field' }
-  ];
-  const medics = [
-    { el: document.getElementById('med1'), side: 'left',  x: 0, state: 'sit', wait: 0, goneT: 0, patient: patients[0] },
-    { el: document.getElementById('med2'), side: 'right', x: 0, state: 'sit', wait: 0, goneT: 0, patient: patients[1] }
-  ];
-
-  function placePair(m) {
-    const p = m.patient;
-    const dir = m.side === 'left' ? -1 : 1;
-    p.el.style.left = p.x + 'px';
-    m.el.style.left = (p.x - dir * 30) + 'px';
-  }
-
-  function respawnPair(m) {
-    refreshZones();
-    const z = m.side === 'left' ? zones.L : zones.R;
-    const p = m.patient;
-    const dir = m.side === 'left' ? -1 : 1;
-
-    p.x = z[0] + Math.random() * Math.max(20, z[1] - z[0]);
-    m.x = p.x - dir * 30;
-
-    p.el.style.opacity = '1';
-    m.el.style.opacity = '1';
-    p.el.classList.remove('carried');
-    m.el.classList.remove('runner');
-    m.el.classList.add('sit');
-
-    p.state = 'field';
-    m.state = 'sit';
-    m.wait = 4 + Math.random() * 4;
-    placePair(m);
-  }
-
-  function initField() {
-    refreshZones();
-    for (const m of medics) {
-      const z = m.side === 'left' ? zones.L : zones.R;
-      m.patient.x = z[0] + Math.random() * Math.max(20, z[1] - z[0]);
-      m.wait = 3 + Math.random() * 3;
-      m.state = 'sit';
-      placePair(m);
-    }
-  }
-
-  function updateMedics(dt) {
-    for (const m of medics) {
-      const p = m.patient;
-      const dir = m.side === 'left' ? -1 : 1;
-
-      if (m.state === 'sit') {
-        m.wait -= dt;
-        if (m.wait <= 0 && p.state === 'field' && !gameOver && forts[m.side].alive) {
-          m.el.classList.remove('sit');
-          m.el.classList.add('runner');
-          p.el.classList.add('carried');
-          m.state = 'drag';
-        }
-      }
-
-      else if (m.state === 'drag') {
-        p.x += dir * 70 * dt;
-        m.x = p.x - dir * 30;
-
-        const edge = m.side === 'left' ? geoms.fLExit + 6 : geoms.fREntr - 6;
-        const arrived = m.side === 'left' ? p.x <= edge : p.x >= edge;
-
-        if (arrived) {
-          p.el.style.opacity = '0';
-          m.el.style.opacity = '0';
-          p.state = 'gone';
-          m.state = 'gone';
-          m.goneT = 5 + Math.random() * 4;
-        } else {
-          placePair(m);
-        }
-      }
-
-      else if (m.state === 'gone') {
-        m.goneT -= dt;
-        if (m.goneT <= 0 && !gameOver && forts[m.side].alive) {
-          respawnPair(m);
-        }
-      }
-    }
-  }
-
-  initField();
-  window.addEventListener('resize', () => {
-    refreshZones();
-    for (const m of medics) {
-      if (m.state === 'sit' && m.patient.state === 'field') placePair(m);
-    }
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) closePanel();
   });
 
-  // ===== ЧАСТИЦЫ =====
-  function spawnBurst(x, y) {
-    const puff = document.createElement('div');
-    puff.className = 'puff';
-    puff.style.left = (x - 17) + 'px';
-    puff.style.bottom = (y - 7) + 'px';
-    battle.appendChild(puff);
-    setTimeout(() => puff.remove(), 600);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closePanel();
+  });
 
-    const n = 12 + Math.floor(Math.random() * 5);
-    for (let i = 0; i < n; i++) {
-      const el = document.createElement('div');
-      el.className = 'chip';
-      const r = 1.5 + Math.random() * 2.5;
-      el.style.width = el.style.height = r + 'px';
-      battle.appendChild(el);
-
-      const ang = (Math.random() * 0.9 + 0.1) * Math.PI;
-      const speed = 70 + Math.random() * 150;
-      particles.push({
-        el, x, y,
-        vx: Math.cos(ang) * speed * (Math.random() < 0.5 ? -1 : 1) * 0.8,
-        vy: Math.sin(ang) * speed,
-        life: 0,
-        ttl: 0.6 + Math.random() * 0.5,
-        r
-      });
-    }
-  }
-
-  function spawnChip(x, y, vx, vy, r, ttl, opacity) {
-    const el = document.createElement('div');
-    el.className = 'chip';
-    el.style.width = el.style.height = r + 'px';
-    el.style.opacity = opacity;
-    battle.appendChild(el);
-    particles.push({ el, x, y, vx, vy, life: 0, ttl, r });
-  }
-
-  function updateParticles(dt) {
-    for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i];
-      p.life += dt;
-      const k = p.life / p.ttl;
-
-      if (k >= 1) {
-        p.el.remove();
-        particles.splice(i, 1);
-        continue;
-      }
-
-      p.vy -= 300 * dt;
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-
-      if (p.y < 2) {
-        p.y = 2;
-        p.vy *= -0.3;
-        p.vx *= 0.6;
-      }
-
-      p.el.style.left = p.x + 'px';
-      p.el.style.bottom = p.y + 'px';
-      p.el.style.opacity = Math.max(0, 1 - k).toFixed(2);
-    }
-  }
-
-  function gameLoop(now) {
-    const dt = Math.min((now - lastTime) / 1000, 0.05);
-    lastTime = now;
-    updateProjectiles(dt);
-    updateRunners(dt);
-    updateMedics(dt);
-    updateParticles(dt);
-    requestAnimationFrame(gameLoop);
-  }
-  requestAnimationFrame(gameLoop);
-
-  // ===== ПЕРЕКЛЮЧЕНИЕ ТЕМ =====
-  document.querySelectorAll('.controls .btn[data-theme]').forEach(btn => {
+  // Вкладки
+  document.querySelectorAll('.tab').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.controls .btn[data-theme]').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      currentTheme = btn.dataset.theme;
-      document.body.className = currentTheme;
-      const t = themes[currentTheme];
-      document.getElementById('pageTitle').textContent = t.title;
-      document.getElementById('pageSubtitle').textContent = t.subtitle;
-      buildTree();
+      renderGrid(btn.dataset.tab);
     });
   });
 
-  document.getElementById('resetBtn').addEventListener('click', buildTree);
+  // Если пришли с ёлки по якорю #day-N — открываем сразу нужное
+  const hash = location.hash.match(/day-(\d+)/);
+  if (hash) {
+    const d = parseInt(hash[1], 10);
+    const isMusic = SONGS.some(s => s.d === d);
+    if (isMusic) {
+      document.querySelector('.tab[data-tab="music"]').click();
+      setTimeout(() => openSong(SONGS.find(s => s.d === d)), 150);
+    } else {
+      document.querySelector('.tab[data-tab="cook"]').click();
+      setTimeout(() => openRecipe(d), 150);
+    }
+  } else {
+    renderGrid('cook');
+  }
 
   // ===== СНЕГ =====
   const canvas = document.getElementById('snow-canvas');
@@ -1402,7 +506,6 @@
   }
   resize();
   window.addEventListener('resize', resize);
-  window.addEventListener('resize', buildTree);
 
   function makeSprite(size) {
     const c = document.createElement('canvas');
@@ -1436,7 +539,7 @@
   }
 
   const flakes = [];
-  for (let i = 0; i < 110; i++) flakes.push(spawnFlake(true));
+  for (let i = 0; i < 80; i++) flakes.push(spawnFlake(true));
 
   let wind = 0, t = 0;
 
@@ -1462,8 +565,6 @@
     requestAnimationFrame(draw);
   }
   draw();
-
-  buildTree();
 </script>
 </body>
 </html>
